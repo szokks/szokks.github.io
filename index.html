@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Ouvre directement la bonne version : téléphone → application mobile, ordinateur ou tablette → site PC. ?choix garde cette page. */
+(function () {
+  if (/[?&]choix\b/.test(location.search)) return;
+  var ua = navigator.userAgent || '', uad = navigator.userAgentData;
+  var phone = (uad && uad.mobile) || /iPhone|iPod|Android.+Mobile|Windows Phone|Mobi/i.test(ua)
+    || (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+  location.replace(phone ? 'mobile.html' : 'pc.html');
+})();
+</script>
 <title>Cléo · prototype</title>
 <meta name="description" content="Cléo, le super comparateur des jeunes qui quittent le domicile de leurs parents : prototype site et application.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +52,7 @@ h1:hover .cleo-logo .cleo-px{animation:cturn .5s ease-in-out}
 <body>
 <main>
   <p class="tag">┌── PROTOTYPE · MASTER LEA, UNIVERSITÉ DE LORRAINE</p>
-  <h1><canvas width="480" height="240" data-dpr="3" data-kind="logo" data-cell="4" aria-hidden="true" style="flex: 0 0 auto; display: block; width: 160px; height: 80px; border-radius: 14px; box-shadow: 0 0 0 1px #1C4A46, 0 0 28px rgba(42,157,143,0.22)"></canvas><span style="color: #FCF5ED">Cléo<span>.</span></span></h1>
+  <h1><svg class="cleo-key" viewBox="0 -410 6813 1470" height="64" role="img" aria-label="Cléo" shape-rendering="geometricPrecision" style="display: block; overflow: visible"><defs><linearGradient id="ck-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><filter id="ck-b" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="77.3"/></filter><clipPath id="ck-c"><rect x="4399.4" y="-610" width="6813.1" height="1870"/></clipPath><clipPath id="ck-k"><path d="M3976.5 339.5 H6620.6 A132.5 132.5 0 0 1 6620.6 604.5 H3976.5 Z M5825.7 603.5 V740.9 A128.5 128.5 0 0 0 6082.7 740.9 V603.5 Z M6267.3 603.5 V829.3 A128.5 128.5 0 0 0 6524.3 829.3 V603.5 Z"/></clipPath></defs><g clip-path="url(#ck-c)"><g transform="translate(-2208 0)"><animateTransform attributeName="transform" type="translate" from="-2208 0" to="0 0" dur="1.1s" begin="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><path d="M3976.5 339.5 H6620.6 A132.5 132.5 0 0 1 6620.6 604.5 H3976.5 Z M5825.7 603.5 V740.9 A128.5 128.5 0 0 0 6082.7 740.9 V603.5 Z M6267.3 603.5 V829.3 A128.5 128.5 0 0 0 6524.3 829.3 V603.5 Z" fill="#5CC4B5" filter="url(#ck-b)" opacity="0"><animate attributeName="opacity" values="0;0.95;0;0" keyTimes="0;0.14;0.32;1" dur="5.5s" begin="1.7s" repeatCount="indefinite"/></path><path d="M3976.5 339.5 H6620.6 A132.5 132.5 0 0 1 6620.6 604.5 H3976.5 Z M5825.7 603.5 V740.9 A128.5 128.5 0 0 0 6082.7 740.9 V603.5 Z M6267.3 603.5 V829.3 A128.5 128.5 0 0 0 6524.3 829.3 V603.5 Z" fill="#2A9D8F"/><path d="M3976.5 339.5 H6620.6 A132.5 132.5 0 0 1 6620.6 604.5 H3976.5 Z M5825.7 603.5 V740.9 A128.5 128.5 0 0 0 6082.7 740.9 V603.5 Z M6267.3 603.5 V829.3 A128.5 128.5 0 0 0 6524.3 829.3 V603.5 Z" fill="#5CC4B5" opacity="0"><animate attributeName="opacity" values="0;0.85;0;0" keyTimes="0;0.14;0.32;1" dur="5.5s" begin="1.7s" repeatCount="indefinite"/></path><g clip-path="url(#ck-k)"><rect x="3203.7" y="-632.0" width="772.8" height="2208.0" fill="url(#ck-g)"><animateTransform attributeName="transform" type="translate" values="0 0;3549 0;3549 0" keyTimes="0;0.28;1" dur="5.5s" begin="1.7s" repeatCount="indefinite"/></rect></g></g></g><g fill="#FCF5ED"><path transform="translate(0.0 1000) scale(1.060 -1)" d="M770.9003295898438 -24Q566.520263671875 -24 406.3904724121094 69.37020874023438Q246.26068115234375 162.74041748046875 154.63088989257812 335.16046142578125Q63.0010986328125 507.58050537109375 63.0010986328125 744Q63.0010986328125 982.4194946289062 154.40087890625 1155.1095275878906Q245.8006591796875 1327.799560546875 406.16046142578125 1420.8997802734375Q566.520263671875 1514 770.9003295898438 1514Q901.9397583007812 1514 1013.8893737792969 1475.2201538085938Q1125.8389892578125 1436.4403076171875 1212.1987915039062 1364.2705383300781Q1298.55859375 1292.1007690429688 1353.9085388183594 1191.0010986328125Q1409.2584838867188 1089.9014282226562 1427.0186157226562 964.8017578125H1116.123779296875Q1102.9835815429688 1030.682373046875 1072.8932189941406 1082.3428344726562Q1042.8028564453125 1134.0032958984375 998.682373046875 1169.6736145019531Q954.5618896484375 1205.3439331054688 898.101318359375 1223.8340759277344Q841.6407470703125 1242.32421875 775.2201538085938 1242.32421875Q648.4589233398438 1242.32421875 558.4879455566406 1181.2135925292969Q468.5169677734375 1120.1029663085938 420.556396484375 1008.3619995117188Q372.5958251953125 896.6210327148438 372.5958251953125 744Q372.5958251953125 592.3789672851562 420.2864074707031 481.13800048828125Q467.97698974609375 369.89703369140625 558.2179565429688 308.7864074707031Q648.4589233398438 247.67578125 775.2201538085938 247.67578125Q841.6407470703125 247.67578125 897.601318359375 265.89593505859375Q953.5618896484375 284.1160888671875 997.682373046875 319.8263854980469Q1041.8028564453125 355.53668212890625 1072.1232299804688 406.6971435546875Q1102.443603515625 457.85760498046875 1116.5838012695312 523.1982421875H1427.0186157226562Q1409.1785278320312 398.55859375 1353.8685607910156 297.7289123535156Q1298.55859375 196.89923095703125 1211.9288024902344 124.95947265625Q1125.2990112304688 53.01971435546875 1013.619384765625 14.509857177734375Q901.9397583007812 -24 770.9003295898438 -24Z" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="0.05s" fill="freeze"/></path><path transform="translate(1582.2 1000) scale(1.060 -1)" d="M398.5958251953125 1490V0H104.40087890625V1490Z" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="0.12s" fill="freeze"/></path><path transform="translate(2121.4 1000) scale(1.060 -1)" d="M586.2990112304688 -24Q426.439208984375 -24 307.4895935058594 46.730010986328125Q188.53997802734375 117.46002197265625 123.25027465820312 242.23001098632812Q57.9605712890625 367 57.9605712890625 527.0799560546875Q57.9605712890625 688.6199340820312 124.3603515625 813.3499450683594Q190.7601318359375 938.0799560546875 307.6697692871094 1009.0399780273438Q424.57940673828125 1080 576.4589233398438 1080Q692.9386596679688 1080 788.1883850097656 1040.2699890136719Q883.4381103515625 1000.5399780273438 952.3778686523438 927.3499450683594Q1021.317626953125 854.159912109375 1058.5974731445312 754.0098571777344Q1095.8773193359375 653.8598022460938 1095.8773193359375 533.0197143554688V453.62103271484375H163.0799560546875V641.7393188476562H953.8992309570312L820.961669921875 597.2190551757812Q820.961669921875 677.1401977539062 791.9112854003906 735.0410766601562Q762.8609008789062 792.9419555664062 709.6002197265625 824.2924499511719Q656.3395385742188 855.6429443359375 582.398681640625 855.6429443359375Q509.45782470703125 855.6429443359375 456.15716552734375 824.2924499511719Q402.85650634765625 792.9419555664062 373.8061218261719 735.0410766601562Q344.7557373046875 677.1401977539062 344.7557373046875 597.2190551757812V468.5213623046875Q344.7557373046875 387.06024169921875 374.15606689453125 325.73931884765625Q403.556396484375 264.41839599609375 459.6270446777344 230.68783569335938Q515.6976928710938 196.957275390625 594.9386596679688 196.957275390625Q652.6593627929688 196.957275390625 697.5098571777344 213.70755004882812Q742.3603515625 230.45782470703125 772.5706481933594 260.8482971191406Q802.7809448242188 291.23876953125 816.0810546875 331.65936279296875H1085.43701171875Q1065.9769897460938 226.8795166015625 995.957275390625 146.86965942382812Q925.9375610351562 66.85980224609375 820.0980224609375 21.429901123046875Q714.2584838867188 -24 586.2990112304688 -24ZM458.8006591796875 1186.0602416992188 632.279296875 1499.1796264648438H920.2354736328125L666.677978515625 1186.0602416992188Z" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="0.19s" fill="freeze"/></path><path transform="translate(3346.4 1000) scale(1.060 -1)" d="M594.398681640625 -24Q434.89923095703125 -24 313.8696594238281 44.88006591796875Q192.840087890625 113.7601318359375 125.40032958984375 237.7601318359375Q57.9605712890625 361.7601318359375 57.9605712890625 527.0799560546875Q57.9605712890625 692.8598022460938 125.40032958984375 817.0498352050781Q192.840087890625 941.2398681640625 313.8696594238281 1010.6199340820312Q434.89923095703125 1080 594.398681640625 1080Q754.8981323242188 1080 875.4277038574219 1010.6199340820312Q995.957275390625 941.2398681640625 1063.3970336914062 817.0498352050781Q1130.8367919921875 692.8598022460938 1130.8367919921875 527.0799560546875Q1130.8367919921875 361.7601318359375 1063.3970336914062 237.7601318359375Q995.957275390625 113.7601318359375 875.4277038574219 44.88006591796875Q754.8981323242188 -24 594.398681640625 -24ZM594.398681640625 215.3165283203125Q666.31982421875 215.3165283203125 720.04052734375 252.43701171875Q773.76123046875 289.5574951171875 803.6615600585938 359.6182861328125Q833.5618896484375 429.6790771484375 833.5618896484375 527.0799560546875Q833.5618896484375 625.9408569335938 803.6615600585938 695.7316589355469Q773.76123046875 765.5224609375 720.04052734375 803.1029663085938Q666.31982421875 840.6834716796875 594.398681640625 840.6834716796875Q523.4775390625 840.6834716796875 469.2568359375 803.3329772949219Q415.0361328125 765.9824829101562 385.13580322265625 695.961669921875Q355.2354736328125 625.9408569335938 355.2354736328125 527.0799560546875Q355.2354736328125 429.21905517578125 385.13580322265625 359.3882751464844Q415.0361328125 289.5574951171875 469.0268249511719 252.43701171875Q523.0175170898438 215.3165283203125 594.398681640625 215.3165283203125Z" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.6s" begin="0.26s" fill="freeze"/></path></g><circle cx="3976.5" cy="472.0" r="203.1" fill="#FFC858" filter="url(#ck-b)" opacity="0"><animate attributeName="opacity" values="0;0.9;0;0" keyTimes="0;0.1;0.26;1" dur="5.5s" begin="1.7s" repeatCount="indefinite"/></circle><circle cx="3976.5" cy="472.0" r="0" fill="#FFC858"><animate attributeName="r" values="0;158.7;127.0" keyTimes="0;0.7;1" dur="0.5s" begin="0.45s" fill="freeze"/></circle></svg></h1>
   <p class="lead">Le super comparateur des jeunes qui quittent le domicile de leurs parents&nbsp;: logement, contrats et démarches, en un seul parcours. Nancy, décembre 2026.</p>
   <div class="grid">
     <a class="card" href="pc.html">
@@ -59,203 +69,8 @@ h1:hover .cleo-logo .cleo-px{animation:cturn .5s ease-in-out}
     </a>
   </div>
   <footer>Projet de groupe du cours d’e-commerce&nbsp;: Abdoul Karim Kante, Francesca Russo, Arianna Usai, Marco Vergon-Kowalska.<br>
-  Prototype étudiant. Annonces de l’agence Place Privée et prix des fournisseurs relevés en décembre 2026, sans partenariat&nbsp;; commissions hypothétiques. Adresses&nbsp;: Base Adresse Nationale (Licence Ouverte).</footer>
+  Prototype étudiant. Annonces de l’agence Place Privée et prix des fournisseurs relevés en décembre 2026, sans partenariat&nbsp;; commissions hypothétiques. Adresses&nbsp;: Base Adresse Nationale (Licence Ouverte). Carte&nbsp;: © OpenStreetMap, © CARTO.<br>
+  Ton appareil est reconnu automatiquement&nbsp;: cette page n’apparaît que si tu l’ouvres avec <code>?choix</code>.</footer>
 </main>
-<script>document.querySelectorAll("canvas[data-kind]").forEach((function () {
-  // Logo Cléo en ASCII haute résolution : une scène (ciel, étoiles, silhouette de Nancy, maison et clé dorée)
-  // dessinée en vectoriel puis convertie en caractères colorés, avec un flou de profondeur en haut de l'image.
-  var C = {
-    bg0: [2, 22, 21], bg1: [10, 46, 44], glow: [42, 157, 143], star: [252, 245, 237], sky2: [24, 84, 78],
-    wall: [42, 157, 143], wallL: [92, 196, 181], wallD: [30, 111, 102], roof: [255, 130, 67], roofL: [255, 165, 110],
-    roofD: [181, 80, 31], gold: [255, 200, 88], goldL: [255, 227, 161], goldD: [201, 143, 46], door: [11, 43, 41],
-    smoke: [169, 197, 195], ground: [15, 57, 54], orange: [255, 130, 67], dark: [18, 63, 59], darkL: [30, 111, 102]
-  };
-  var rgb = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')'; };
-  var RAMP = ' .:-=+*#%@';
-  var GLYPH = '01/\\|-=+*#%@';
-  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-
-  function scene(g, w, h, t, kind, state) {
-    var grd = g.createLinearGradient(0, 0, 0, h);
-    grd.addColorStop(0, rgb(C.bg0)); grd.addColorStop(0.7, rgb(C.bg1)); grd.addColorStop(1, rgb(C.bg0));
-    g.fillStyle = grd; g.fillRect(0, 0, w, h);
-    var hx = h * 0.44, hy = h * 0.5;
-    var rg = g.createRadialGradient(hx, hy, 0, hx, hy, h * 0.9);
-    rg.addColorStop(0, rgb(C.glow, 0.32)); rg.addColorStop(1, rgb(C.glow, 0));
-    g.fillStyle = rg; g.fillRect(0, 0, w, h);
-    // étoiles
-    var n = Math.round(w / h * 14);
-    for (var i = 0; i < n; i++) {
-      var sx = rnd(i) * w, sy = rnd(i + 50) * h * 0.55, tw = 0.35 + 0.65 * Math.abs(Math.sin(t * (0.6 + rnd(i + 9)) + i));
-      g.fillStyle = rgb(i % 5 === 0 ? C.gold : C.star, tw * 0.9);
-      g.beginPath(); g.arc(sx, sy, h * 0.012 * (0.6 + rnd(i + 3)), 0, 7); g.fill();
-    }
-    // silhouette lointaine : flèches de Saint-Epvre et toits de la Ville Vieille
-    g.fillStyle = rgb(C.sky2);
-    var base = h * 0.86;
-    g.beginPath(); g.moveTo(0, base);
-    var x = h * 0.9;
-    while (x < w + h) {
-      var r = rnd(Math.floor(x));
-      if (r > 0.82) { g.lineTo(x, base - h * 0.2); g.lineTo(x + h * 0.04, base - h * 0.42); g.lineTo(x + h * 0.08, base - h * 0.2); x += h * 0.08; }
-      else { var hh = h * (0.1 + r * 0.14); g.lineTo(x, base - hh); g.lineTo(x + h * 0.1, base - hh - h * 0.05); g.lineTo(x + h * 0.2, base - hh); x += h * 0.2; }
-    }
-    g.lineTo(w, base); g.closePath(); g.fill();
-    g.fillStyle = rgb(C.ground); g.fillRect(0, base, w, h - base);
-    // fumée
-    for (var k = 0; k < 5; k++) {
-      var p = ((t * 0.28 + k / 5) % 1);
-      g.fillStyle = rgb(C.smoke, 0.55 * (1 - p));
-      g.beginPath(); g.arc(h * 0.6 + p * h * 0.16 + Math.sin(p * 6 + k) * h * 0.03, h * 0.16 - p * h * 0.3, h * (0.03 + p * 0.06), 0, 7); g.fill();
-    }
-    // cheminée
-    g.fillStyle = rgb(C.wallD); g.fillRect(h * 0.55, h * 0.13, h * 0.09, h * 0.26);
-    g.fillStyle = rgb(C.wallL); g.fillRect(h * 0.535, h * 0.11, h * 0.12, h * 0.035);
-    // murs
-    var wg = g.createLinearGradient(h * 0.14, 0, h * 0.74, 0);
-    wg.addColorStop(0, rgb(C.wallL)); wg.addColorStop(0.25, rgb(C.wall)); wg.addColorStop(1, rgb(C.wallD));
-    g.fillStyle = wg; g.fillRect(h * 0.14, h * 0.45, h * 0.6, h * 0.41);
-    // toit
-    var tg = g.createLinearGradient(h * 0.06, 0, h * 0.82, 0);
-    tg.addColorStop(0, rgb(C.roofL)); tg.addColorStop(0.45, rgb(C.roof)); tg.addColorStop(1, rgb(C.roofD));
-    g.fillStyle = tg; g.beginPath(); g.moveTo(h * 0.04, h * 0.48); g.lineTo(h * 0.44, h * 0.1); g.lineTo(h * 0.84, h * 0.48); g.closePath(); g.fill();
-    g.strokeStyle = rgb(C.roofD, 0.8); g.lineWidth = h * 0.012;
-    for (var ry = 0.2; ry < 0.48; ry += 0.07) { var half = (ry - 0.1) / 0.38 * 0.4; g.beginPath(); g.moveTo(h * (0.44 - half), h * ry); g.lineTo(h * (0.44 + half), h * ry); g.stroke(); }
-    g.fillStyle = rgb(C.roofD); g.fillRect(h * 0.04, h * 0.47, h * 0.8, h * 0.03);
-    // fenêtre allumée
-    var pulse = 0.75 + 0.25 * Math.sin(t * 1.9);
-    var wgl = g.createRadialGradient(h * 0.31, h * 0.63, 0, h * 0.31, h * 0.63, h * 0.26);
-    wgl.addColorStop(0, rgb(C.gold, 0.45 * pulse)); wgl.addColorStop(1, rgb(C.gold, 0));
-    g.fillStyle = wgl; g.fillRect(0, h * 0.35, h * 0.7, h * 0.55);
-    var pg = g.createLinearGradient(h * 0.22, h * 0.55, h * 0.4, h * 0.71); pg.addColorStop(0, rgb(C.goldL)); pg.addColorStop(0.5, rgb(C.gold)); pg.addColorStop(1, rgb(C.orange, 0.9));
-    g.globalAlpha = 0.8 + 0.2 * pulse; g.fillStyle = pg; g.fillRect(h * 0.22, h * 0.55, h * 0.18, h * 0.16); g.globalAlpha = 1;
-    g.fillStyle = rgb(C.wallD); g.fillRect(h * 0.302, h * 0.55, h * 0.016, h * 0.16); g.fillRect(h * 0.22, h * 0.622, h * 0.18, h * 0.016);
-    // porte
-    g.fillStyle = rgb(C.door); g.beginPath(); g.moveTo(h * 0.5, h * 0.86); g.lineTo(h * 0.5, h * 0.66);
-    g.arc(h * 0.57, h * 0.66, h * 0.07, Math.PI, 0); g.lineTo(h * 0.64, h * 0.86); g.closePath(); g.fill();
-    g.fillStyle = rgb(C.gold); g.beginPath(); g.arc(h * 0.615, h * 0.77, h * 0.014, 0, 7); g.fill();
-    // clé dorée : anneau, tige, dents
-    var ky = h * 0.66, kr = h * 0.115, kx = h * 0.88, end = kind === 'key' ? w - h * 0.08 : w - h * 0.12;
-    var path = new Path2D();
-    path.arc(kx, ky, kr, 0, Math.PI * 2); path.arc(kx, ky, kr * 0.42, 0, Math.PI * 2, true);
-    path.rect(kx + kr * 0.85, ky - h * 0.045, end - kx - kr * 0.85, h * 0.09);
-    path.moveTo(end, ky - h * 0.045); path.lineTo(end + h * 0.045, ky); path.lineTo(end, ky + h * 0.045);
-    var teeth = [];
-    if (kind === 'key') {
-      var t0 = kx + kr + h * 0.35, step = (end - h * 0.25 - t0) / 7;
-      for (var j = 0; j < 8; j++) teeth.push([t0 + j * step, h * (0.13 + (j % 3) * 0.035)]);
-    } else {
-      teeth = [[end - h * 0.62, h * 0.12], [end - h * 0.44, h * 0.17], [end - h * 0.26, h * 0.1]];
-    }
-    var tw = h * 0.075;
-    var kg = g.createLinearGradient(0, ky - h * 0.12, 0, ky + h * 0.2);
-    kg.addColorStop(0, rgb(C.goldL)); kg.addColorStop(0.45, rgb(C.gold)); kg.addColorStop(1, rgb(C.goldD));
-    g.fillStyle = kg; g.fill(path, 'evenodd');
-    for (var q = 0; q < teeth.length; q++) {
-      var tx = teeth[q][0], th = teeth[q][1], col = null;
-      if (kind === 'key') {
-        var done = state.done;
-        if (q < done) col = kg;
-        else if (q === done) col = rgb(C.orange, 0.55 + 0.45 * Math.abs(Math.sin(t * 3)));
-        else col = null;
-      } else col = kg;
-      if (col) { g.fillStyle = col; g.fillRect(tx, ky + h * 0.04, tw, th); }
-      else { g.strokeStyle = rgb(C.darkL); g.lineWidth = h * 0.018; g.strokeRect(tx + h * 0.01, ky + h * 0.05, tw - h * 0.02, th - h * 0.01); }
-    }
-    // reflet qui parcourt la clé
-    g.save(); g.clip(path, 'evenodd');
-    var gx = kx - kr + ((t * 0.22) % 1.4) * (end - kx + kr * 2);
-    var sg = g.createLinearGradient(gx - h * 0.12, 0, gx + h * 0.12, 0);
-    sg.addColorStop(0, rgb(C.star, 0)); sg.addColorStop(0.5, rgb(C.star, 0.75)); sg.addColorStop(1, rgb(C.star, 0));
-    g.fillStyle = sg; g.fillRect(gx - h * 0.12, 0, h * 0.24, h);
-    g.restore();
-  }
-
-  function setup(el) {
-    if (!el || el.__ascii) return; el.__ascii = true;
-    var win = (el.ownerDocument && el.ownerDocument.defaultView) || window, doc = el.ownerDocument || document;
-    var raf = function (f) { return win.requestAnimationFrame(f); };
-    var kind = el.getAttribute('data-kind') || 'logo';
-    var cellH = parseFloat(el.getAttribute('data-cell') || '4');
-    var dpr = parseFloat(el.getAttribute('data-dpr') || '3');
-    var reduce = win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var src = doc.createElement('canvas'), sg = src.getContext('2d', { willReadFrequently: true });
-    var lay = doc.createElement('canvas'), lg = lay.getContext('2d');
-    var blur = doc.createElement('canvas'), bg = blur.getContext('2d');
-    var ctx = el.getContext('2d');
-    var W = 0, H = 0, cols = 0, rows = 0, cw = 0, S = 3, t0 = win.performance.now(), last = 0, lastOn = win.performance.now(), seen = true;
-    function size() {
-      // la taille du bitmap est fixée dans le modèle (attributs width/height) : on ne la modifie jamais
-      var w = Math.round(el.width / dpr), h = Math.round(el.height / dpr);
-      if (w === W && h === H) return; W = w; H = h;
-      lay.width = blur.width = el.width; lay.height = blur.height = el.height;
-      cw = cellH * 0.62; cols = Math.ceil(w / cw); rows = Math.ceil(h / cellH);
-      src.width = cols * S; src.height = rows * S;
-    }
-    function frame(now) {
-      if (!el.isConnected) { if (now - lastOn < 8000) raf(frame); return; }
-      lastOn = now; raf(frame);
-      if (!seen || now - last < 42) return; last = now;
-      size();
-      var t = (now - t0) / 1000, intro = Math.min(1, t / 1.4);
-      var state = { done: 0 };
-      if (kind === 'key') { var m = /(\d+)/.exec(el.getAttribute('aria-label') || ''); state.done = m ? +m[1] : 0; }
-      sg.setTransform(1, 0, 0, 1, 0, 0);
-      sg.setTransform(src.width / W, 0, 0, src.height / H, 0, 0);
-      scene(sg, W, H, t, kind, state);
-      var d = sg.getImageData(0, 0, src.width, src.height).data;
-      var L = new Float32Array(cols * rows), R = new Uint8Array(cols * rows * 3);
-      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
-        var r = 0, g = 0, b = 0;
-        for (var yy = 0; yy < S; yy++) for (var xx = 0; xx < S; xx++) { var o = ((y * S + yy) * src.width + x * S + xx) * 4; r += d[o]; g += d[o + 1]; b += d[o + 2]; }
-        var c = S * S, idx = y * cols + x; r /= c; g /= c; b /= c;
-        R[idx * 3] = r; R[idx * 3 + 1] = g; R[idx * 3 + 2] = b; L[idx] = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      }
-      lg.setTransform(dpr, 0, 0, dpr, 0, 0);
-      lg.fillStyle = '#021615'; lg.fillRect(0, 0, W, H);
-      lg.save(); lg.globalAlpha = 0.5 * Math.min(1, intro * 1.5); lg.filter = 'blur(' + (cellH * dpr * 0.18).toFixed(1) + 'px)';
-      lg.drawImage(src, 0, 0, W, H); lg.restore();
-      lg.font = '700 ' + (cellH * 1.02).toFixed(2) + 'px "JetBrains Mono", ui-monospace, monospace'; lg.textBaseline = 'top';
-      for (var y2 = 0; y2 < rows; y2++) for (var x2 = 0; x2 < cols; x2++) {
-        var i2 = y2 * cols + x2, l = L[i2];
-        var gx = 0, gy = 0;
-        if (x2 > 0 && x2 < cols - 1 && y2 > 0 && y2 < rows - 1) {
-          gx = (L[i2 - cols + 1] + 2 * L[i2 + 1] + L[i2 + cols + 1]) - (L[i2 - cols - 1] + 2 * L[i2 - 1] + L[i2 + cols - 1]);
-          gy = (L[i2 + cols - 1] + 2 * L[i2 + cols] + L[i2 + cols + 1]) - (L[i2 - cols - 1] + 2 * L[i2 - cols] + L[i2 - cols + 1]);
-        }
-        var mag = Math.sqrt(gx * gx + gy * gy), ch;
-        var reveal = intro >= 1 || reduce ? 1 : (intro * 1.6 - (x2 / cols) * 0.6 - (y2 / rows) * 0.3);
-        if (reveal <= 0) continue;
-        if (reveal < 0.35) ch = GLYPH[(Math.floor(t * 30) + i2) % GLYPH.length];
-        else if (mag > 0.5 && l > 0.22) {
-          var a = Math.atan2(gy, gx) * 180 / Math.PI; a = (a + 180) % 180;
-          ch = a < 22.5 || a >= 157.5 ? '|' : a < 67.5 ? '\\' : a < 112.5 ? '=' : '/';
-        } else {
-          var k = Math.min(RAMP.length - 1, Math.floor(Math.pow(l, 0.8) * RAMP.length * 1.15));
-          ch = RAMP[Math.max(1, k)];
-          if (!reduce && rnd(i2 + Math.floor(t * 2.5)) > 0.985) ch = GLYPH[(i2 + Math.floor(t * 9)) % GLYPH.length];
-        }
-        var boost = l < 0.2 ? 1.7 : 1.3;
-        lg.fillStyle = 'rgb(' + Math.min(255, R[i2 * 3] * boost) + ',' + Math.min(255, R[i2 * 3 + 1] * boost) + ',' + Math.min(255, R[i2 * 3 + 2] * boost) + ')';
-        lg.fillText(ch, x2 * cw, y2 * cellH);
-      }
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, el.width, el.height);
-      ctx.drawImage(lay, 0, 0);
-      // flou de profondeur sur le haut de l'image (ciel), comme une mise au point sur la maison et la clé
-      bg.setTransform(1, 0, 0, 1, 0, 0); bg.clearRect(0, 0, blur.width, blur.height);
-      bg.filter = 'blur(' + (cellH * dpr * 0.45).toFixed(1) + 'px)'; bg.drawImage(lay, 0, 0); bg.filter = 'none';
-      bg.globalCompositeOperation = 'destination-in';
-      var mg = bg.createLinearGradient(0, 0, 0, blur.height);
-      mg.addColorStop(0, 'rgba(0,0,0,0.95)'); mg.addColorStop(0.3, 'rgba(0,0,0,0.5)'); mg.addColorStop(0.5, 'rgba(0,0,0,0)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
-      bg.fillStyle = mg; bg.fillRect(0, 0, blur.width, blur.height); bg.globalCompositeOperation = 'source-over';
-      ctx.drawImage(blur, 0, 0);
-      if (reduce && intro >= 1) seen = false;
-    }
-    if (win.IntersectionObserver) new win.IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting || reduce; }).observe(el);
-    raf(frame);
-  }
-  return setup;
-})());</script>
 </body>
 </html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cléo · carte du secteur</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=DM+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#021312;color:#FCF5ED;font-family:'JetBrains Mono',ui-monospace,monospace}
+#wrap{display:flex;flex-direction:column;height:100%}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 20px;background:#04201F;border-bottom:1px solid #1C4A46}
+header .brand{font-family:'DM Sans',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;color:#FCF5ED;text-decoration:none}
+header .brand i{font-style:normal;color:#FFC858}
+header .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+header .t b{font-size:14px}
+header .t span{font-size:12px;color:#B9D3CF}
+header .back{margin-left:auto;color:#FCF5ED;text-decoration:none;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid #2A9D8F}
+header .back:hover{background:rgba(42,157,143,.15)}
+#map{flex:1;min-height:0;background:#021312}
+.embed header,.embed #legend{display:none}
+.leaflet-container{background:#021312;font-family:inherit}
+.leaflet-bar a,.leaflet-bar a:hover{background:#04201F;color:#FCF5ED;border-bottom-color:#1C4A46}
+.leaflet-bar{border:1px solid #1C4A46!important;box-shadow:none!important}
+.leaflet-control-attribution{background:rgba(2,19,18,.82)!important;color:#7FA6A0!important;font-size:10px!important}
+.leaflet-control-attribution a{color:#5CC4B5!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#04201F;color:#FCF5ED;border:1px solid #2A9D8F;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.leaflet-popup-content{margin:10px 14px;font-size:12px;line-height:1.5}
+.leaflet-popup-content b{font-size:13px}
+.leaflet-container a.leaflet-popup-close-button{color:#B9D3CF}
+.pin{position:relative}
+.dest{width:16px;height:16px;border-radius:50%;background:#FF8243;border:2px solid #021312;box-shadow:0 0 12px #FF8243;box-sizing:border-box}
+.dest::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #FF8243;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.adr{width:12px;height:12px;border-radius:50%;background:#A8E6DC;border:2px solid #021312;box-shadow:0 0 0 5px rgba(168,230,220,.25);box-sizing:border-box}
+#legend{position:absolute;z-index:500;left:14px;bottom:28px;padding:12px 14px;border-radius:14px;background:rgba(2,19,18,.9);border:1px solid #1C4A46;font-size:12px;line-height:1.8;color:#B9D3CF}
+#legend b{color:#FCF5ED}
+#legend i{font-style:normal}
+@media (prefers-reduced-motion:reduce){.dest::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <a class="brand" href="./">Cléo<i>.</i></a>
+    <div class="t"><b id="h-title">Ton secteur</b><span id="h-sub"></span></div>
+    <a class="back" id="h-back" href="./">← Retour au prototype</a>
+  </header>
+  <div id="map" style="position:relative"><div id="legend"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  var EMBED = /[?&]embed\b/.test(location.search);
+  if (EMBED) document.documentElement.classList.add('embed');
+  var DEF = 'd=48.69549,6.1673&r=3.846&n=Campus%20Lettres%20et%20Sciences%20humaines&rt=5%20km%20%C2%B7%2020%20min%20%C3%A0%20v%C3%A9lo&l=fr&h=48.69033,6.17952;48.66451,6.1753;48.6966,6.17988;48.68808,6.18913;48.68491,6.18726';
+  function parse(q) {
+    var o = {};
+    String(q || '').replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) o[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+    var ll = function (s) { var p = String(s || '').split(','); var a = parseFloat(p[0]), b = parseFloat(p[1]); return isFinite(a) && isFinite(b) ? [a, b] : null; };
+    return {
+      d: ll(o.d), r: parseFloat(o.r) || 2, n: o.n || '', rt: o.rt || '', en: o.l === 'en',
+      a: ll(o.a), al: o.al || '',
+      h: String(o.h || '').split(';').map(ll).filter(Boolean)
+    };
+  }
+  var km = function (a, b) {
+    var R = 6371, r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r;
+    var h = Math.pow(Math.sin(dl / 2), 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.pow(Math.sin(dn / 2), 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  var fmt = function (k, en) { return k < 1 ? Math.round(k * 1000) + ' m' : (Math.round(k * 10) / 10).toString().replace('.', en ? '.' : ',') + ' km'; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  var map = L.map('map', { zoomControl: true, scrollWheelZoom: !EMBED, zoomSnap: 0.25 });
+  if (EMBED) {
+    map.on('click focus', function () { map.scrollWheelZoom.enable(); });
+    map.getContainer().addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+  }
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 20,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+  }).addTo(map);
+  var layer = L.layerGroup().addTo(map), lastView = '';
+  var HOUSE = function (col) {
+    return L.divIcon({ className: 'pin', iconSize: [22, 22], iconAnchor: [11, 16], popupAnchor: [0, -14],
+      html: '<svg width="22" height="22" viewBox="-11 -11 22 22"><path d="M-7 1.5 0-5.5l7 7V8H-7z" fill="' + col + '" stroke="#021312" stroke-width="2" stroke-linejoin="round"/></svg>' });
+  };
+
+  function draw(q) {
+    var st = parse(q), en = st.en;
+    if (!st.d) return;
+    document.documentElement.lang = en ? 'en' : 'fr';
+    var T = function (fr, e) { return en ? e : fr; };
+    if (!map._loaded) map.setView(st.d, 13);
+    layer.clearLayers();
+    var circle = L.circle(st.d, { radius: st.r * 1000, color: '#2A9D8F', weight: 1.5, dashArray: '6 6', fillColor: '#2A9D8F', fillOpacity: 0.08 }).addTo(layer);
+    var found = 0;
+    st.h.forEach(function (p, i) {
+      var d = km(st.d, p), inR = d <= st.r; if (inR) found++;
+      L.marker(p, { icon: HOUSE(inR ? '#FFC858' : '#7D8A66'), title: T('Logement ', 'Home ') + (i + 1), keyboard: true }).addTo(layer)
+        .bindPopup('<b>' + T('Logement partenaire ', 'Partner home ') + (i + 1) + '</b><br>' + fmt(d, en) + T(' de ta destination', ' from your destination') + '<br>' + (inR ? T('✓ dans ton secteur', '✓ in your area') : T('hors de ton secteur', 'outside your area')));
+    });
+    if (st.a) {
+      L.marker(st.a, { icon: L.divIcon({ className: 'pin', html: '<div class="adr"></div>', iconSize: [12, 12], iconAnchor: [6, 6] }), title: T('Ton adresse actuelle', 'Your current address') }).addTo(layer)
+        .bindPopup('<b>' + T('Ton adresse actuelle', 'Your current address') + '</b><br>' + esc(st.al));
+    }
+    L.marker(st.d, { icon: L.divIcon({ className: 'pin', html: '<div class="dest"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), title: st.n, zIndexOffset: 1000 }).addTo(layer)
+      .bindPopup('<b>' + esc(st.n) + '</b><br>' + T('Ta destination', 'Your destination') + (st.rt ? '<br>' + T('Rayon ≈ ', 'Radius ≈ ') + esc(st.rt) : ''));
+    var view = st.d.join(',') + '|' + st.r;
+    if (view !== lastView) { map.fitBounds(circle.getBounds(), { padding: EMBED ? [14, 14] : [40, 40], animate: !!lastView }); lastView = view; }
+    var foundTxt = en ? found + ' of the 5 homes in this area' : found + (found > 1 ? ' logements sur 5' : ' logement sur 5') + ' dans ce secteur';
+    document.getElementById('h-title').textContent = T('Ton secteur · ', 'Your area · ') + st.n;
+    document.getElementById('h-sub').textContent = (st.rt ? T('Rayon ≈ ', 'Radius ≈ ') + st.rt + ' · ' : '') + foundTxt;
+    document.getElementById('h-back').textContent = T('← Retour au prototype', '← Back to the prototype');
+    document.title = T('Cléo · carte du secteur', 'Cléo · area map');
+    document.getElementById('legend').innerHTML =
+      '<i style="color:#FF8243">●</i> ' + esc(st.n) + '<br><i style="color:#2A9D8F">◌</i> ' + T('Rayon ≈ ', 'Radius ≈ ') + '<b>' + esc(st.rt) + '</b><br>' +
+      '<i style="color:#FFC858">⌂</i> <b>' + foundTxt + '</b>' + (st.a ? '<br><i style="color:#A8E6DC">●</i> ' + T('Ton adresse actuelle', 'Your current address') : '');
+  }
+
+  draw(location.hash.length > 3 ? location.hash : DEF);
+  window.addEventListener('hashchange', function () { draw(location.hash); });
+  window.addEventListener('message', function (e) { if (e.data && typeof e.data.cleoMap === 'string') draw(e.data.cleoMap); });
+})();
+</script>
+</body>
+</html>
