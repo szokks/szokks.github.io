@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cléo · prototype</title>
+<meta name="description" content="Cléo, le super comparateur des jeunes qui quittent le domicile de leurs parents : prototype site et application.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 20px;
+    background-color: #04201F; background-image: radial-gradient(circle, #123C38 1px, transparent 1.6px); background-size: 14px 14px;
+    color: #FCF5ED; font-family: 'DM Sans', system-ui, sans-serif; }
+  main { width: 100%; max-width: 860px; }
+  .tag { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2A9D8F; }
+  h1 { margin: 10px 0 0; font-size: clamp(40px, 8vw, 72px); line-height: 1; letter-spacing: -0.04em; }
+  h1 span { color: #FFC858; }
+  .lead { margin: 16px 0 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: #B9D3CF; }
+  .grid { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 22px; text-decoration: none; color: inherit;
+    background: rgba(2,22,21,0.92); border: 1px solid #1C4A46; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  a.card:hover, a.card:focus-visible { border-color: #FFC858; transform: translateY(-3px); box-shadow: 0 0 28px rgba(255,200,88,0.2); outline: none; }
+  .k { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFC858; }
+  .t { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .d { font-size: 15px; line-height: 1.5; color: #B9D3CF; }
+  .go { margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FCF5ED; }
+  footer { margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #A3C2BD; }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">┌── PROTOTYPE · MASTER LEA, UNIVERSITÉ DE LORRAINE</p>
+  <h1>Cléo<span>.</span></h1>
+  <p class="lead">Le super comparateur des jeunes qui quittent le domicile de leurs parents : logement, contrats et démarches, en un seul parcours. Nancy, décembre 2026.</p>
+  <div class="grid">
+    <a class="card" href="pc.html">
+      <span class="k">[ ÉCRAN D’ORDINATEUR ]</span>
+      <span class="t">Site web</span>
+      <span class="d">Le parcours complet d’Inès, de l’accueil aux démarches, en français ou en anglais.</span>
+      <span class="go">Ouvrir le site →</span>
+    </a>
+    <a class="card" href="mobile.html">
+      <span class="k">[ TÉLÉPHONE ]</span>
+      <span class="t">Application mobile</span>
+      <span class="d">Les mêmes écrans, pensés pour le téléphone. À ouvrir de préférence sur un smartphone.</span>
+      <span class="go">Ouvrir l’application →</span>
+    </a>
+  </div>
+  <footer>Projet de groupe du cours d’e-commerce : Abdoul Karim Kante, Francesca Russo, Arianna Usai, Marco Vergon-Kowalska.<br>
+  Prototype étudiant. Annonces de l’agence Place Privée et prix des fournisseurs relevés en décembre 2026, sans partenariat ; commissions hypothétiques. Adresses : Base Adresse Nationale (Licence Ouverte).</footer>
+</main>
+</body>
+</html>
