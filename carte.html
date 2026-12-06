@@ -37,6 +37,7 @@ header .back:hover{background:rgba(42,157,143,.15)}
 #legend{position:absolute;z-index:500;left:14px;bottom:28px;padding:12px 14px;border-radius:14px;background:rgba(2,19,18,.9);border:1px solid #1C4A46;font-size:12px;line-height:1.8;color:#B9D3CF}
 #legend b{color:#FCF5ED}
 #legend i{font-style:normal}
+.osm-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
 @media (prefers-reduced-motion:reduce){.dest::after{animation:none}}
 </style>
 </head>
@@ -78,10 +79,20 @@ header .back:hover{background:rgba(42,157,143,.15)}
     map.on('click focus', function () { map.scrollWheelZoom.enable(); });
     map.getContainer().addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
   }
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 20,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+  // Fond sombre CARTO Dark Matter (clé gratuite, liée au domaine szokks.github.io).
+  // Si CARTO refuse les tuiles, la carte bascule sur le fond OpenStreetMap standard assombri.
+  var CARTO_KEY = 'cb1_5m0c_1_b1223be2e7b6f6a2918aa25c';
+  var ATTR_OSM = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+  var base = L.tileLayer('https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=' + CARTO_KEY, {
+    maxZoom: 20, attribution: ATTR_OSM + ' &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
   }).addTo(map);
+  var fails = 0, switched = false;
+  base.on('tileerror', function () {
+    if (switched || ++fails < 4) return;
+    switched = true; map.removeLayer(base);
+    document.documentElement.classList.add('osm-dark');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: ATTR_OSM }).addTo(map);
+  });
   var layer = L.layerGroup().addTo(map), lastView = '';
   var HOUSE = function (col) {
     return L.divIcon({ className: 'pin', iconSize: [22, 22], iconAnchor: [11, 16], popupAnchor: [0, -14],
