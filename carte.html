@@ -48,14 +48,18 @@ header .back:hover{background:rgba(42,157,143,.15)}
     <div class="t"><b id="h-title">Ton secteur</b><span id="h-sub"></span></div>
     <a class="back" id="h-back" href="./">← Retour au prototype</a>
   </header>
-  <div id="map" style="position:relative"><div id="legend"></div></div>
+  <div id="map" role="region" style="position:relative"><div id="legend"></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/data/cleo-data.js"></script>
 <script>
 (function () {
   var EMBED = /[?&]embed\b/.test(location.search);
   if (EMBED) document.documentElement.classList.add('embed');
-  var DEF = 'd=48.69549,6.1673&r=3.846&n=Campus%20Lettres%20et%20Sciences%20humaines&rt=5%20km%20%C2%B7%2020%20min%20%C3%A0%20v%C3%A9lo&l=fr&h=48.69033,6.17952;48.66451,6.1753;48.6966,6.17988;48.68808,6.18913;48.68491,6.18726';
+  // État par défaut : campus et logements lus dans assets/data/cleo-data.js (source unique).
+  var CD = window.CLEO_DATA;
+  var DEF = 'd=' + CD.campus.lat + ',' + CD.campus.lon + '&r=3.846&n=' + encodeURIComponent(CD.campus.nom) +
+    '&rt=' + encodeURIComponent('5 km · 20 min à vélo') + '&l=fr&h=' + CD.logements.map(function (h) { return h.lat + ',' + h.lon; }).join(';');
   function parse(q) {
     var o = {};
     String(q || '').replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) o[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
@@ -126,6 +130,11 @@ header .back:hover{background:rgba(42,157,143,.15)}
     document.getElementById('h-sub').textContent = (st.rt ? T('Rayon ≈ ', 'Radius ≈ ') + st.rt + ' · ' : '') + foundTxt;
     document.getElementById('h-back').textContent = T('← Retour au prototype', '← Back to the prototype');
     document.title = T('Cléo · carte du secteur', 'Cléo · area map');
+    [['.leaflet-control-zoom-in', T('Zoomer', 'Zoom in')], ['.leaflet-control-zoom-out', T('Dézoomer', 'Zoom out')]].forEach(function (z) {
+      var b = map.getContainer().querySelector(z[0]); if (b) { b.setAttribute('aria-label', z[1]); b.title = z[1]; }
+    });
+    document.getElementById('map').setAttribute('aria-label', T('Carte du secteur : ', 'Area map: ') + st.n);
+    document.getElementById('legend').setAttribute('aria-label', T('Légende de la carte', 'Map legend'));
     document.getElementById('legend').innerHTML =
       '<i style="color:#FF8243">●</i> ' + esc(st.n) + '<br><i style="color:#2A9D8F">◌</i> ' + T('Rayon ≈ ', 'Radius ≈ ') + '<b>' + esc(st.rt) + '</b><br>' +
       '<i style="color:#FFC858">⌂</i> <b>' + foundTxt + '</b>' + (st.a ? '<br><i style="color:#A8E6DC">●</i> ' + T('Ton adresse actuelle', 'Your current address') : '');
@@ -133,7 +142,11 @@ header .back:hover{background:rgba(42,157,143,.15)}
 
   draw(location.hash.length > 3 ? location.hash : DEF);
   window.addEventListener('hashchange', function () { draw(location.hash); });
-  window.addEventListener('message', function (e) { if (e.data && typeof e.data.cleoMap === 'string') draw(e.data.cleoMap); });
+  // Seules les pages de Cléo (même origine) peuvent piloter la carte.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin) return;
+    if (e.data && typeof e.data.cleoMap === 'string') draw(e.data.cleoMap);
+  });
 })();
 </script>
 </body>
