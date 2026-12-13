@@ -7,4 +7,6 @@ Site : https://szokks.github.io
 - `assets/data/` : données partagées (campus, logements, traductions, adresses de Nancy).
 - `carte.html` : carte du secteur (Leaflet).
 - `pc.html`, `mobile.html` : anciennes adresses, redirigées vers `index.html`.
+- `assets/js/profil.js` : profil enregistré dans le navigateur (localStorage `cleo-profil`), reconnaissance des fournisseurs (RED by SFR, Nickel…), verdict « tu as déjà la meilleure offre » et adaptation de la page Contrats. Verrou des pages : seul l’accueil est ouvert tant que le profil n’est pas enregistré.
+- `assets/js/configurateur.js` : le configurateur en fenêtre (toi, logement, besoins, contrats actuels, récap), ouvert par « Configurer mon parcours » et par l’écran Profil sur téléphone. Le profil d’exemple (Inès) garde les pages d’origine.
 - `assets/js/demo.js` : démonstration guidée de l’accueil (`?demo`, ou bouton dans la fenêtre `?choix`). Bulles en français ou en anglais, écrans ordinateur et téléphone ; flèches du clavier et Échap.

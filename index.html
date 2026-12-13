@@ -29,6 +29,13 @@
   de.className += ' v-' + v + (full ? ' full' : '');
   if (v === 'mob') document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover');
   window.__cleoView = { v: v, vue: vue, full: full, bp: BP };
+  // Langue de départ : celle du navigateur (français si elle commence par « fr », anglais sinon).
+  // Le curseur FR / EN en haut des pages reste disponible et son choix est gardé pour la session.
+  try {
+    var lg = sessionStorage.getItem('cleo-lang');
+    if (!lg) { var nl = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr'; lg = /^fr\b/i.test(nl) ? 'fr' : 'en'; sessionStorage.setItem('cleo-lang', lg); }
+    window.__cleoLang = lg; de.lang = lg;
+  } catch (e) { window.__cleoLang = /^fr/i.test(navigator.language || 'fr') ? 'fr' : 'en'; }
   if (vue === 'auto' && window.matchMedia) {
     var mq = matchMedia('(max-width: ' + (BP - 1) + 'px)');
     var onChange = function () { if (mq.matches !== (v === 'mob')) location.reload(); };
@@ -158,6 +165,7 @@ h1:hover .cleo-logo .cleo-px{animation:cturn .5s ease-in-out}
 </script>
 <script src="assets/data/cleo-data.js"></script>
 <script src="assets/data/nancy-geo.js"></script>
+<script src="assets/js/profil.js"></script>
 <script>document.write('<script src="assets/pages/' + (window.__cleoView.v === 'mob' ? 'mobile' : 'pc') + '.js"><\/script>');</script>
 <script>/* Mini-moteur autonome : rend les pages .dc.html de la maquette Cléo sans l'éditeur (gabarits {{ }}, sc-for, sc-if, onClick, ref). */
 (function () {
@@ -266,6 +274,9 @@ h1:hover .cleo-logo .cleo-px{animation:cturn .5s ease-in-out}
     document.title = PAGES[name].title;
   }
   function go(name, hash) {
+    // pages verrouillées tant que le profil n'est pas enregistré (profil.js) : on reste sur la page actuelle, ou l'accueil au chargement
+    if (window.__cleoGate && !window.__cleoGate(name)) { if (current) { moveThumb(); return; } name = ORDER[0]; hash = ''; }
+    window.__cleoPage = name;
     if (current) { try { current.logic.componentWillUnmount && current.logic.componentWillUnmount(); } catch (e) { console.error(e); } current.dead = true; }
     root.innerHTML = '';
     setHelmet(name);
@@ -336,6 +347,7 @@ h1:hover .cleo-logo .cleo-px{animation:cturn .5s ease-in-out}
   window.__go = go;
 })();
 </script>
+<script src="assets/js/configurateur.js"></script>
 <script src="assets/js/demo.js"></script>
 </body>
 </html>
