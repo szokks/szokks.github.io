@@ -171,7 +171,7 @@
     var h = '<p class="lead">' + T('Écris le nom de ton fournisseur, même approximatif (par exemple « red by sfr » ou « nickel bank ») : Cléo le reconnaît et te dit si tu as déjà la meilleure offre.', 'Type your provider’s name, even roughly (for example “red by sfr” or “nickel bank”): Cléo recognises it and tells you whether you already have the best deal.') + '</p>';
     h += list.map(function (cat) {
       var c = data.contrats[cat] || {}, id = 'cfg-c-' + cat;
-      return '<div class="ct"><img src="assets/img/' + ICON[cat] + '.webp" alt=""><h3><label for="' + id + '">' + esc(catName(cat)) + '</label></h3>' +
+      return '<div class="ct"><img src="' + (window.__cleoBase || '') + 'assets/img/' + ICON[cat] + '.webp" alt=""><h3><label for="' + id + '">' + esc(catName(cat)) + '</label></h3>' +
         '<div class="row"><input id="' + id + '" type="text" list="cfg-prov-' + cat + '" autocomplete="off" data-four="' + cat + '" placeholder="' + esc(T('Ton fournisseur actuel', 'Your current provider')) + '" value="' + esc(c.fournisseur || '') + '">' +
         '<input class="prix" type="text" inputmode="decimal" data-prix="' + cat + '" aria-label="' + esc(T('Prix par mois, ', 'Price per month, ') + catName(cat)) + '" placeholder="' + T('0,00', '0.00') + '" value="' + esc(c.prix == null ? '' : String(c.prix).replace('.', en ? '.' : ',')) + '"><span class="suf">' + T('€ / mois', '€ / month') + '</span></div>' +
         '<p class="rec" data-rec="' + cat + '" aria-live="polite">' + recLine(cat) + '</p>' +
@@ -197,7 +197,7 @@
     h += '<dl class="sum">' + cells.map(function (c) { return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>';
     h += CATS.map(function (cat) {
       var v = P.verdict(cat, data, en);
-      return '<div class="ct"><img src="assets/img/' + ICON[cat] + '.webp" alt=""><h3>' + esc(catName(cat)) + '</h3><p class="rec"><span class="v ' + v.v + '">' + vClass(v.v) + '</span><br>' + esc(v.text) + '</p></div>';
+      return '<div class="ct"><img src="' + (window.__cleoBase || '') + 'assets/img/' + ICON[cat] + '.webp" alt=""><h3>' + esc(catName(cat)) + '</h3><p class="rec"><span class="v ' + v.v + '">' + vClass(v.v) + '</span><br>' + esc(v.text) + '</p></div>';
     }).join('');
     return h;
   }

@@ -1,0 +1,61 @@
+/* ---------- Largeurs intermédiaires : l'en-tête se resserre ---------- */
+@media (max-width: 1279px) {
+  .topbar > div > div:last-child > span, .topbar-cta { display: none; }
+  .stepnav a svg { display: none; }
+}
+/* ---------- Tablette et téléphone (moins de 1100 px) : la barre des pages devient la barre d'onglets du bas ---------- */
+@media (max-width: 1099px) {
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  #proto-nav { left: 0; right: 0; bottom: 0; transform: none; border-radius: 0; border: 0; border-top: 1px solid #1C4A46; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); background: rgba(2,22,21,.94); box-shadow: none; }
+  #proto-track { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); cursor: default; max-width: 560px; margin: 0 auto; }
+  #proto-thumb { display: none; }
+  #proto-nav a { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 2px; min-height: 52px; border-radius: 12px; font-size: 11px; color: #B9D3CF; }
+  #proto-nav a svg { display: block; }
+  #proto-nav a[aria-current=page], #proto-nav a[aria-current=page]:hover { color: #FFC858; }
+  #proto-nav a[aria-current=page]::before { content: ''; position: absolute; top: -7px; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 3px; background: #FFC858; box-shadow: 0 0 10px #FFC858; }
+  #app .stepnav { display: none !important; }
+  .topbar > div { justify-content: space-between; }
+  .cleo-top { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+}
+/* ---------- Téléphone (moins de 700 px) ---------- */
+@media (max-width: 699px) {
+  html, body { overflow-x: hidden; }
+  .topbar > div { gap: 10px !important; padding: 0 16px !important; min-height: 64px !important; }
+}
+
+/* Accueil */
+@media (max-width: 699px) {
+  .topbar a[href="Main.dc.html"]:first-child svg { height: 34px; width: auto; }
+  .eyebrow { font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .hero { display: flex; flex-direction: column; }
+  .hero-titre { position: relative !important; order: -1; top: 0 !important; padding: 28px 20px 8px !important; }
+  .hero-titre h1 { font-size: 46px !important; line-height: 1 !important; }
+  .hero .hl, .bateau { display: none; }
+  .parcours-tel { padding-top: 24px !important; padding-bottom: 0 !important; }
+  .persona { flex-direction: column; gap: 16px !important; padding: 22px !important; }
+  .persona-img { width: 96px !important; height: 96px !important; flex-basis: 96px !important; }
+  .budget-pied { flex-direction: column; align-items: stretch !important; }
+  .budget-pied button { padding: 12px 18px !important; }
+}
+
+/* Logement, Contrats, Démarches */
+@media (max-width: 699px) {
+  .compteur { bottom: auto !important; top: 16px; left: auto !important; right: 16px; }
+  #choix-titre { white-space: normal; }
+}
+@media (max-width: 399px) {
+  .topbar > div > a:first-child svg { height: 30px !important; width: auto !important; }
+  .topbar > div > div:last-child { gap: 8px !important; }
+}
+@media (max-width: 359px) {
+  .topbar [role=group] button svg { display: none; }
+  .topbar [role=group] button { padding: 0 8px !important; }
+}
+
+/* Tablette (700 à 1099 px) */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 40px !important; }
+  .personas-grille { grid-template-columns: minmax(0, 1fr) !important; }
+  .trois-cartes { grid-template-columns: minmax(0, 1fr) !important; }
+  .hero-titre h1 { font-size: 72px !important; }
+}

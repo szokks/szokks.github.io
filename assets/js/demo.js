@@ -32,10 +32,14 @@
     };
   };
 
+  // sur tablette et téléphone, les étapes du parcours sont dans la barre d'onglets du bas
+  function either(a, b) { return function () { return a() || b(); }; }
+  function orNav(find) { return function () { var el = find(), n = document.getElementById('proto-nav'); return el || (n && visible(n) ? n : null); }; }
+
   // ---------- contenu des bulles ----------
   // [cible, titre FR, texte FR, titre EN, texte EN]
   var PC = [
-    [sel(['ol[aria-label="Étapes du parcours"]', 'ol[aria-label="Journey steps"]']),
+    [orNav(sel(['ol[aria-label="Étapes du parcours"]', 'ol[aria-label="Journey steps"]'])),
       'Un parcours en 4 étapes', 'Profil, logement, contrats, démarches : Cléo guide le jeune dans l’ordre où les choses se font vraiment. La barre du haut suit son avancement.',
       'A 4-step journey', 'Profile, home, contracts, paperwork: Cléo guides young people in the order things really happen. The top bar tracks their progress.'],
     [sel(['[aria-label="Langue · Language"]']),
@@ -65,7 +69,7 @@
     [sel(['section#paye']),
       'Le modèle économique', 'Gratuit pour l’utilisateur : le fournisseur verse une commission à Cléo à chaque souscription, sans hausse de prix. Les montants sont affichés en toute transparence.',
       'The business model', 'Free for users: the provider pays Cléo a commission on each sign-up, at no extra cost. Amounts are shown openly.'],
-    [btnByText('Commencer', 'Get started'),
+    [either(btnByText('Commencer', 'Get started'), btnByText('Configurer mon parcours', 'Set up my journey')),
       'À vous de jouer', 'Ce bouton lance le parcours. La barre en bas de l’écran mène aux pages Logement, Contrats et Démarches.',
       'Your turn', 'This button starts the journey. The bar at the bottom of the screen leads to the Home, Contracts and Paperwork pages.']
   ];
@@ -198,7 +202,7 @@
     var tries = 0;
     (function wait() {
       var askLang = /Choisis ta langue/.test(app().innerText);
-      if (!askLang && STEPS[0][0]()) { setTimeout(start, 300); return; }
+      if (!askLang && STEPS.some(function (st) { return st[0](); })) { setTimeout(start, 300); return; }
       if (++tries < 600) setTimeout(wait, 300);
     })();
   };

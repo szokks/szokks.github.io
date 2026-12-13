@@ -1,0 +1,7 @@
+{
+ "title": "Cléo — Accueil",
+ "props": {
+  "demanderLangue": true,
+  "fenetreOuverte": false
+ }
+}
