@@ -7,3 +7,4 @@ Site : https://szokks.github.io
 - `assets/data/` : données partagées (campus, logements, traductions, adresses de Nancy).
 - `carte.html` : carte du secteur (Leaflet).
 - `pc.html`, `mobile.html` : anciennes adresses, redirigées vers `index.html`.
+- `assets/js/demo.js` : démonstration guidée de l’accueil (`?demo`, ou bouton dans la fenêtre `?choix`). Bulles en français ou en anglais, écrans ordinateur et téléphone ; flèches du clavier et Échap.
