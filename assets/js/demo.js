@@ -70,8 +70,8 @@
       'Le modèle économique', 'Gratuit pour l’utilisateur : le fournisseur verse une commission à Cléo à chaque souscription, sans hausse de prix. Les montants sont affichés en toute transparence.',
       'The business model', 'Free for users: the provider pays Cléo a commission on each sign-up, at no extra cost. Amounts are shown openly.'],
     [either(btnByText('Commencer', 'Get started'), btnByText('Configurer mon parcours', 'Set up my journey')),
-      'À vous de jouer', 'Ce bouton lance le parcours. La barre en bas de l’écran mène aux pages Logement, Contrats et Démarches.',
-      'Your turn', 'This button starts the journey. The bar at the bottom of the screen leads to the Home, Contracts and Paperwork pages.']
+      'À vous de jouer', 'Ce bouton lance le parcours. Le menu donne accès aux pages Logement, Contrats et Démarches.',
+      'Your turn', 'This button starts the journey. The menu links to Housing, Contracts and Paperwork.']
   ];
   var M = [
     [function () { var h = app().querySelector('header'); return h && visible(h) ? h : null; },

@@ -187,6 +187,7 @@ def mobile_rules(classes_names):
 def main():
     os.makedirs(OUT + '/assets/pages', exist_ok=True); os.makedirs(OUT + '/assets/css', exist_ok=True)
     common, seen, built = [], set(), {}
+    menu = open(SRC + '/profile-menu.html').read().strip()
     for key, name in PAGES:
         d = SRC + '/pages/' + key
         helmet = open(d + '/helmet.html').read()
@@ -194,7 +195,7 @@ def main():
         for r in split_rules(css):
             r = r.replace('span[style*="height: 1em; overflow: hidden"]', '.roll')
             if r not in seen: seen.add(r); common.append(r)
-        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read()))
+        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read().replace('<!-- PROFILE_MENU -->', menu)))
         built[key] = (name, body, pending, d)
     # noms de classes courts, les plus utilisées d'abord
     names = {}
@@ -209,13 +210,13 @@ def main():
         # images : chargées quand elles approchent de l'écran, décodées sans bloquer l'affichage
         body = re.sub(r'<img(?![^>]*\sloading=)', '<img loading="lazy" decoding="async"', body)
         body = body.replace('="assets/', '="' + PRE + 'assets/').replace("'assets/", "'" + PRE + 'assets/').replace('="carte.html', '="' + PRE + 'carte.html')
-        script = open(d + '/script.js').read().replace("'assets/", "'" + PRE + 'assets/').replace("'carte.html", "'" + PRE + 'carte.html')
+        script = open(d + '/script.js').read().replace('"assets/', '"' + PRE + 'assets/').replace("'assets/", "'" + PRE + 'assets/').replace("'carte.html", "'" + PRE + 'carte.html')
         meta = json.load(open(d + '/meta.json'))
         en = json.load(open(d + '/en.json'))
         plain = html.unescape(body)
         en = {k: v for k, v in en.items() if k in plain}  # entrées encore utilisées par le gabarit
-        page = {'name': name, 'title': meta['title'], 'props': meta.get('props', {}), 'body': body, 'script': script, 'en': en}
-        js = '/* Cléo · page ' + name.replace('.dc.html', '') + ' (générée par tools/build.py depuis src/pages/' + key + '/) */\nwindow.__cleoDef(' + json.dumps(page, ensure_ascii=False).replace('</', '<\\/') + ');\n'
+        page = {'name': name, 'title': meta['title'], 'props': meta.get('props', {}), 'body': body, 'en': en}
+        js = '/* Cléo · page ' + name.replace('.dc.html', '') + ' (générée par tools/build.py depuis src/pages/' + key + '/) */\nwindow.__cleoDef(' + json.dumps(page, ensure_ascii=False).replace('</', '<\\/') + ', function(DCLogic) {\n' + script + '\nreturn Component;\n});\n'
         open(OUT + '/assets/pages/' + key + '.js', 'w').write(js)
         print(key, 'body', len(body), 'js', len(js.encode()))
     gen = '\n'.join('.' + names[k] + '{' + css_url(';'.join(re.sub(r'\s*:\s*', ':', d, count=1) for d in k.split(';'))) + '}' for k in sorted(classes, key=lambda k: names[k]))
@@ -229,6 +230,7 @@ def main():
     open(OUT + '/assets/css/app.css', 'w').write(app)
     print('classes', len(classes), 'app.css', len(app.encode()))
     idx = open(SRC + '/index.html').read().replace('{{PRE}}', PRE).replace('{{CHOIX}}', open(SRC + '/choix.html').read())
+    idx = idx.replace('{{COMPONENT}}', open(SRC + '/component.js').read())
     open(OUT + '/index.html', 'w').write(idx)
 
 

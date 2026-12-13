@@ -1,24 +1,36 @@
-# Cléo · prototype
+# Cléo · prototype étudiant
 
-Site : https://szokks.github.io
+[Ouvrir Cléo](https://szokks.github.io/) · [Vue téléphone](https://szokks.github.io/?vue=mobile) · [Visite guidée](https://szokks.github.io/?demo)
 
-- `index.html` : seule page du prototype. Écrans ordinateur si la fenêtre fait 700 px ou plus, écrans téléphone en dessous ; bascule automatique au redimensionnement. `?vue=pc`, `?vue=mobile`, `?vue=auto` forcent un choix pour la session ; `?choix` ouvre la fenêtre de choix.
-- `assets/pages/pc.js`, `assets/pages/mobile.js` : écrans des deux maquettes, chargés selon la mise en page.
-- `assets/data/` : données partagées (campus, logements, traductions, adresses de Nancy).
-- `carte.html` : carte du secteur (Leaflet).
-- `pc.html`, `mobile.html` : anciennes adresses, redirigées vers `index.html`.
-- `assets/js/profil.js` : profil enregistré dans le navigateur (localStorage `cleo-profil`), reconnaissance des fournisseurs (RED by SFR, Nickel…), verdict « tu as déjà la meilleure offre » et adaptation de la page Contrats. Verrou des pages : seul l’accueil est ouvert tant que le profil n’est pas enregistré.
-- `assets/js/configurateur.js` : le configurateur en fenêtre (toi, logement, besoins, contrats actuels, récap), ouvert par « Configurer mon parcours » et par l’écran Profil sur téléphone. Le profil d’exemple (Inès) garde les pages d’origine.
-- `assets/js/demo.js` : démonstration guidée de l’accueil (`?demo`, ou bouton dans la fenêtre `?choix`). Bulles en français ou en anglais, écrans ordinateur et téléphone ; flèches du clavier et Échap.
+Une interface commune pour ordinateur, tablette et téléphone. Dès 1 100 px, le menu se trouve dans l’en-tête. En dessous, les quatre pages se trouvent dans la barre du bas. Le bouton du profil permet de configurer ou modifier le parcours. Sans profil, l’accueil reste accessible et les autres pages proposent de créer un profil ou d’essayer celui d’Inès.
 
-## Refonte adaptative (aperçu dans `/v2/`)
+## Développement
 
-Une seule version du site pour ordinateur, tablette et téléphone, construite à partir de `src/` :
+Avec Python 3, depuis la racine du dépôt, reconstruire les deux points d’entrée puis lancer le serveur local.
 
-- `src/pages/<page>/` : gabarit `body.html` (texte en français), `script.js`, `en.json` (traductions anglaises du gabarit), `meta.json`, `helmet.html` (styles communs d’origine).
-- `src/css/base.css` (polices, barre des pages, aperçu téléphone, fenêtre `?choix`) et `src/css/responsive.css` (réglages faits à la main pour tablette et téléphone).
-- `src/index.html` : la page et le mini-moteur ; les pages sont chargées à la demande.
-- `python3 tools/build.py v2 ../` construit l’aperçu ; `python3 tools/build.py . ""` construira le site à la racine.
-  Le script sort les styles fixes des attributs `style` vers `assets/css/app.css`, calcule leurs variantes sous 700 px, et ajoute `loading="lazy"` aux images.
-- `tools/addclass.py` et `tools/tree.py` aident à poser des classes sémantiques dans les gabarits.
-- `?vue=mobile` sur grand écran affiche la même page dans un cadre de téléphone.
+```sh
+python3 tools/build.py . ""
+python3 tools/build.py v2 ../
+python3 tools/check.py
+python3 -m http.server 8000
+```
+
+Ouvrir [le site local](http://localhost:8000/). Les fichiers générés sont versionnés pour GitHub Pages. Modifier les sources puis reconstruire avant chaque envoi. Le dossier `v2/` conserve le lien de l’ancien aperçu.
+
+- `src/index.html` contient la navigation, les routes, le chargement à la demande et le rendu des gabarits.
+- `src/component.js` regroupe le comportement partagé des pages, les thèmes, le menu de profil, le défilement et le nettoyage des écouteurs.
+- `src/profile-menu.html` et `src/choix.html` contiennent les interfaces communes.
+- `src/pages/<page>/` contient le gabarit français, les traductions anglaises, le script, les styles d’origine et les métadonnées de chaque page.
+- `src/css/base.css` et `src/css/responsive.css` sont intégrés à `assets/css/app.css`. Les règles manuelles viennent après les classes calculées par `tools/build.py`.
+- `assets/js/` contient le profil local, le configurateur et la visite guidée. `assets/data/` contient les données de la maquette. La carte est dans `carte.html`.
+- Les anciens fichiers `pc.html` et `mobile.html` redirigent vers l’accueil adaptatif. Les anciens paquets `pc.js` et `mobile.js` ne sont plus chargés.
+
+## Vérifications manuelles
+
+1. Ouvrir le site en navigation privée. Contrôler les largeurs 320, 375, 768, 1 100 et 1 440 px, les deux langues et le zoom.
+2. Choisir chacune des quatre étapes sur l’accueil. Vérifier le texte et l’exemple affiché.
+3. Ouvrir Logement, essayer le profil d’Inès et parcourir les photos et les logements. Modifier un choix dans Contrats puis cocher une démarche et ouvrir les commissions.
+4. Vérifier Précédent et Suivant, les flèches du clavier dans le menu, Échap et le retour du focus. Ouvrir le configurateur depuis l’avatar.
+5. Vérifier `?choix`, `?demo`, `?vue=mobile` sur grand écran et les liens `#/Logement`, `#/Contrats`, `#/Demarches`.
+
+Le profil est conservé dans le navigateur (`cleo-profil`), le brouillon dans la session (`cleo-profil-brouillon`). La maquette utilise des exemples et des tarifs de démonstration. Les actions simulées ne constituent pas des souscriptions.

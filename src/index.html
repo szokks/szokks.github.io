@@ -35,8 +35,11 @@
 <link rel="preload" href="assets/pages/main.js" as="script">
 </head>
 <body>
-<div id="app"></div>
-<nav id="proto-nav" aria-label="Pages du site"><div id="proto-track" tabindex="0" aria-label="Fais glisser ou utilise les flèches pour changer de page"><div id="proto-thumb" aria-hidden="true"></div>
+<div id="app" tabindex="-1"></div>
+<div id="load-error" role="alert" hidden>
+  <span></span> <button type="button"></button>
+</div>
+<nav id="proto-nav" aria-label="Pages du site"><div id="proto-track">
 <a href="Main.dc.html" data-page="Main.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span data-en="Home">Accueil</span></a>
 <a href="Logement.dc.html" data-page="Logement.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg><span data-en="Housing">Logement</span></a>
 <a href="Contrats.dc.html" data-page="Contrats.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span data-en="Contracts">Contrats</span></a>
@@ -48,9 +51,11 @@
 (function () {
   if (!window.__cleoView.cadre) return;
   var cap = document.createElement('p'); cap.id = 'tel-cap';
-  cap.innerHTML = '● Cléo · vue téléphone · 390 × 844 · <a href="./' + location.hash + '">vue normale</a>';
+  cap.innerHTML = '● Cléo · vue téléphone · 390 × 844 · <a>vue normale</a>';
+  cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
-  tel.innerHTML = '<div><iframe title="Cléo sur téléphone" src="./?embed' + location.hash + '"></iframe></div>';
+  tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
+  tel.querySelector('iframe').src = './?embed' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
   document.body.insertBefore(tel, document.body.firstChild); document.body.insertBefore(cap, tel);
   var frame = tel.firstChild;
   function fit() {
@@ -90,20 +95,29 @@
   var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Demarches.dc.html'];
   var FILE = { 'Main.dc.html': 'main', 'Logement.dc.html': 'logement', 'Contrats.dc.html': 'contrats', 'Demarches.dc.html': 'demarches' };
   var root = document.getElementById('app');
-  function DCLogic(props) { this.props = props || {}; this.state = {}; }
-  DCLogic.prototype.setState = function (x) {
-    var s = typeof x === 'function' ? x(this.state, this.props) : x;
-    this.state = Object.assign({}, this.state, s);
-    if (this.__schedule) this.__schedule();
+  {{COMPONENT}}
+  var pending = Object.create(null);
+  var errorBox = document.getElementById('load-error');
+  window.__cleoDef = function (page, factory) {
+    page.Component = factory(DCLogic);
+    PAGES[page.name] = page;
   };
-  window.DCLogic = DCLogic;
-  window.__cleoDef = function (p) { PAGES[p.name] = p; var w = waiting[p.name]; if (w) { delete waiting[p.name]; w.forEach(function (f) { f(); }); } };
-  var waiting = {};
-  function load(name, cb) {
-    if (PAGES[name]) return cb();
-    if (waiting[name]) { waiting[name].push(cb); return; }
-    waiting[name] = [cb];
-    var s = document.createElement('script'); s.src = 'assets/pages/' + FILE[name] + '.js'; s.async = true; document.head.appendChild(s);
+  function load(name) {
+    if (PAGES[name]) return Promise.resolve();
+    if (pending[name]) return pending[name];
+    pending[name] = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = 'assets/pages/' + FILE[name] + '.js';
+      function finish() {
+        delete pending[name];
+        script.remove();
+        if (PAGES[name]) resolve();
+        else reject(new Error('Chargement impossible : ' + name));
+      }
+      script.onload = script.onerror = finish;
+      document.head.appendChild(script);
+    });
+    return pending[name];
   }
 
   // ---------- compilation du gabarit ----------
@@ -146,9 +160,13 @@
         var at = n.attributes[a];
         attrs[at.name] = interp(TR[at.name] ? tr(at.value, D) : at.value, scope);
       }
+      // Les décors marqués data-static ne dépendent ni de la langue ni des interactions.
+      if (n.__decor) { out.push(n.__decor); continue; }
       var kids = [];
       build((tag === 'template' ? n.content : n).childNodes, scope, kids, D);
-      out.push({ tag: tag, ns: n.namespaceURI, attrs: attrs, kids: kids });
+      var node = { tag: tag, ns: n.namespaceURI, attrs: attrs, kids: kids };
+      if (n.hasAttribute('data-static')) n.__decor = node;
+      out.push(node);
     }
     return out;
   }
@@ -159,7 +177,7 @@
     if (k.slice(0, 2) === 'on') {
       var ev = k.slice(2).toLowerCase();
       el.__h = el.__h || {};
-      if (!el.__h[ev]) el.addEventListener(ev, function (e) { var f = el.__h[ev]; if (typeof f === 'function') f(e); });
+      if (!(ev in el.__h)) el.addEventListener(ev, function (e) { var f = el.__h[ev]; if (typeof f === 'function') f(e); });
       el.__h[ev] = v; return;
     }
     if (v === false || v == null) { if (el.hasAttribute(k)) el.removeAttribute(k); return; }
@@ -169,6 +187,7 @@
   function create(v, refs) {
     if (v.text != null) return document.createTextNode(v.text);
     var el = v.ns && v.ns !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(v.ns, v.tag) : document.createElement(v.tag);
+    if ('data-static' in v.attrs) el.__decor = v;
     for (var k in v.attrs) setAttr(el, k, v.attrs[k], refs);
     for (var i = 0; i < v.kids.length; i++) el.appendChild(create(v.kids[i], refs));
     return el;
@@ -183,7 +202,8 @@
         else parent.replaceChild(create(v, refs), d);
         continue;
       }
-      if (d.nodeType !== 1 || d.localName !== v.tag) { parent.replaceChild(create(v, refs), d); continue; }
+      if (d.__decor === v) continue;
+      if (d.nodeType !== 1 || d.localName !== v.tag || d.__decor || 'data-static' in v.attrs) { parent.replaceChild(create(v, refs), d); continue; }
       for (var j = d.attributes.length - 1; j >= 0; j--) { var nm = d.attributes[j].name; if (!(nm in v.attrs)) d.removeAttribute(nm); }
       for (var k in v.attrs) setAttr(d, k, v.attrs[k], refs);
       for (var e in (d.__h || {})) if (!(('on' + e) in v.attrs) && !(('on' + e.charAt(0).toUpperCase() + e.slice(1)) in v.attrs)) d.__h[e] = null;
@@ -193,7 +213,7 @@
   }
 
   // ---------- pages ----------
-  var current = null, tplCache = {}, wanted = null;
+  var current = null, tplCache = {}, requestId = 0;
   function template(name) {
     if (!tplCache[name]) { var t = document.createElement('template'); t.innerHTML = PAGES[name].body; tplCache[name] = t.content; }
     return tplCache[name];
@@ -201,23 +221,45 @@
   function lang(logic) { var l = logic && logic.state && logic.state.lang; if (!l) { try { l = sessionStorage.getItem('cleo-lang'); } catch (e) {} } return l === 'en' ? 'en' : 'fr'; }
   function navLabels(en) {
     var s = document.querySelectorAll('#proto-nav [data-en]');
-    for (var i = 0; i < s.length; i++) { if (!s[i].__fr) s[i].__fr = s[i].textContent; var t = en ? s[i].getAttribute('data-en') : s[i].__fr; if (s[i].textContent !== t) { s[i].textContent = t; moveThumb(); } }
+    for (var i = 0; i < s.length; i++) { if (!s[i].__fr) s[i].__fr = s[i].textContent; var t = en ? s[i].getAttribute('data-en') : s[i].__fr; if (s[i].textContent !== t) { s[i].textContent = t; } }
+    document.getElementById('proto-nav').setAttribute('aria-label', en ? 'Site pages' : 'Pages du site');
     document.documentElement.lang = en ? 'en' : 'fr';
   }
-  function go(name, hash) {
-    // pages verrouillées tant que le profil n'est pas enregistré (profil.js) : on reste sur la page actuelle, ou l'accueil au chargement
-    if (window.__cleoGate && !window.__cleoGate(name)) { if (current) { moveThumb(); return; } name = ORDER[0]; hash = ''; }
-    wanted = name;
-    load(name, function () { if (wanted === name) show(name, hash); });
+  function go(name, hash, replace) {
+    if (!FILE[name]) return;
+    var id = ++requestId;
+    errorBox.hidden = true;
+    root.removeAttribute('aria-busy');
+    if (window.__cleoGate && !window.__cleoGate(name)) {
+      if (current) {
+        if (replace) history.replaceState(null, '', '#/' + current.name.replace('.dc.html', ''));
+        return;
+      }
+      name = ORDER[0]; hash = '';
+    }
+    root.setAttribute('aria-busy', 'true');
+    load(name).then(function () {
+      if (id !== requestId) return;
+      root.removeAttribute('aria-busy');
+      show(name, hash, replace);
+    }, function () {
+      if (id !== requestId) return;
+      root.removeAttribute('aria-busy');
+      var en = document.documentElement.lang === 'en';
+      errorBox.querySelector('span').textContent = en ? 'Could not load this page.' : 'Impossible de charger cette page.';
+      var retry = errorBox.querySelector('button');
+      retry.textContent = en ? 'Try again' : 'Réessayer';
+      retry.onclick = function () { go(name, hash, replace); };
+      errorBox.hidden = false;
+      retry.focus();
+    });
   }
-  function show(name, hash) {
+  function show(name, hash, replace) {
     window.__cleoPage = name;
-    if (current) { try { current.logic.componentWillUnmount && current.logic.componentWillUnmount(); } catch (e) { console.error(e); } current.dead = true; }
+    if (current) { current.dead = true; current.logic.dispose(); }
     root.innerHTML = '';
-    document.title = PAGES[name].title;
     window.__dcHash = hash || '';
-    var Comp = new Function('DCLogic', PAGES[name].script + '\nreturn Component;')(DCLogic);
-    var logic = new Comp(PAGES[name].props);
+    var logic = new PAGES[name].Component(PAGES[name].props);
     var page = { name: name, logic: logic, queued: false };
     function render() {
       page.queued = false; if (page.dead) return;
@@ -227,61 +269,68 @@
       patchChildren(root, build(template(name).childNodes, [{ L: L }, vals], [], en ? PAGES[name].en : null), refs);
       refs.forEach(function (r) { r[0](r[1]); });
       navLabels(en);
+      var names = ['Home', 'Housing', 'Contracts', 'Paperwork'];
+      document.title = en ? 'Cléo — ' + names[ORDER.indexOf(name)] : PAGES[name].title;
+      if (logic.topButton) { logic.topButton.__visible = null; logic.updateTop(); }
+      var dialog = root.querySelector('.profile-menu');
+      if (dialog && !page.menu) dialog.querySelector('button').focus({preventScroll: true});
+      if (!dialog && page.menu) root.querySelector('.topbar [aria-haspopup]').focus({preventScroll: true});
+      page.menu = dialog;
     }
     logic.__schedule = function () { if (!page.queued) { page.queued = true; requestAnimationFrame(render); } };
     current = page;
     render();
-    window.scrollTo(0, 0);
+    if (!document.querySelector('[aria-modal="true"]:not([hidden])')) root.focus({ preventScroll: true });
+    window.scrollTo({top: 0, behavior: 'instant'});
     if (logic.componentDidMount) setTimeout(function () { if (!page.dead) logic.componentDidMount(); }, 0);
-    if (hash) setTimeout(function () { var t = document.getElementById(hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth' }); }, 120);
-    try { history.replaceState(null, '', location.pathname + location.search + '#/' + name.replace('.dc.html', '')); } catch (e) {}
-    var nav = document.querySelectorAll('#proto-nav a');
-    for (var i = 0; i < nav.length; i++) nav[i].setAttribute('aria-current', nav[i].getAttribute('data-page') === name ? 'page' : 'false');
-    moveThumb();
-    // les autres pages se chargent en arrière-plan, une fois celle-ci affichée
-    if (!window.__cleoPrefetched) { window.__cleoPrefetched = true; setTimeout(function () { ORDER.forEach(function (n) { load(n, function () {}); }); }, 1500); }
+    if (hash) requestAnimationFrame(function () {
+      var target = document.getElementById(hash.slice(1));
+      if (!page.dead && target) target.scrollIntoView({ behavior: logic.motion() });
+    });
+    var route = '#/' + name.replace('.dc.html', '');
+    if (location.hash !== route) history[replace ? 'replaceState' : 'pushState'](null, '', route);
+    document.querySelectorAll('#proto-nav a').forEach(function (a) {
+      a.setAttribute('aria-current', a.dataset.page === name ? 'page' : 'false');
+    });
   }
-  // curseur de la barre des pages : une pastille qui glisse jusqu'à la page choisie, et qu'on peut faire glisser
-  var track = document.getElementById('proto-track'), thumb = document.getElementById('proto-thumb');
-  function links() { return Array.prototype.slice.call(document.querySelectorAll('#proto-nav a')); }
-  function place(a) { if (!a) return; thumb.style.width = a.offsetWidth + 'px'; thumb.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
-  function moveThumb() { place(document.querySelector('#proto-nav a[aria-current=page]')); }
-  window.addEventListener('resize', moveThumb);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
-  var drag = null;
-  function nearest(x) { var best = null, bd = 1e9; links().forEach(function (a) { var c = a.getBoundingClientRect(); var d = Math.abs(x - (c.left + c.width / 2)); if (d < bd) { bd = d; best = a; } }); return best; }
-  track.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') return; drag = { x0: e.clientX, moved: false, id: e.pointerId }; });
-  track.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    if (!drag.moved && Math.abs(e.clientX - drag.x0) > 6) { drag.moved = true; try { track.setPointerCapture(drag.id); } catch (x) {} thumb.classList.add('dragging'); }
-    if (!drag.moved) return;
-    var r = track.getBoundingClientRect(), w = thumb.offsetWidth;
-    var x = Math.max(0, Math.min(r.width - w, e.clientX - r.left - w / 2));
-    thumb.style.transform = 'translateX(' + x + 'px)';
-    links().forEach(function (a) { a.classList.toggle('hot', a === nearest(e.clientX)); });
-  });
-  track.addEventListener('pointercancel', function () { drag = null; thumb.classList.remove('dragging'); moveThumb(); });
-  track.addEventListener('pointerup', function (e) {
-    if (!drag) return; var moved = drag.moved; drag = null; thumb.classList.remove('dragging');
-    links().forEach(function (a) { a.classList.remove('hot'); });
-    if (moved) { var a = nearest(e.clientX); track.__skipClick = true; if (a && a.getAttribute('data-page') !== current.name) go(a.getAttribute('data-page')); else moveThumb(); }
-  });
-  track.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var i = ORDER.indexOf(current.name) + (e.key === 'ArrowRight' ? 1 : -1);
-    if (i >= 0 && i < ORDER.length) { e.preventDefault(); go(ORDER[i]); }
+  document.addEventListener('keydown', function (e) {
+    if (!current || e.defaultPrevented) return;
+    if (e.key === 'Tab' && current.menu) {
+      var controls = current.menu.querySelectorAll('button, a[href]');
+      var first = controls[0], last = controls[controls.length - 1];
+      if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
+      if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
+      return;
+    }
+    if (e.key === 'Escape' && current.menu) { current.logic.setState({ pmOpen: false }); return; }
+    if (!e.target.closest('#proto-nav, .stepnav') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    var links = Array.from(e.target.closest('nav').querySelectorAll('#proto-track a, .stepnav a'));
+    var next = links.indexOf(e.target) + (e.key === 'ArrowRight' ? 1 : -1);
+    e.preventDefault();
+    links[(next + links.length) % links.length].focus();
   });
   document.addEventListener('click', function (e) {
-    if (track.__skipClick) { track.__skipClick = false; if (e.target.closest && e.target.closest('#proto-nav')) { e.preventDefault(); return; } }
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
+    if (!a || e.defaultPrevented) return;
     var href = a.getAttribute('href');
+    if (href === '#profil' || href === 'Main.dc.html#profil') {
+      e.preventDefault();
+      if (window.CleoConfig) window.CleoConfig.open();
+      return;
+    }
     var m = /^(?:\.\/)?([\w-]+\.dc\.html)(#.*)?$/.exec(href);
     if (m && FILE[m[1]]) { e.preventDefault(); go(m[1], m[2]); return; }
     if (href === '#') e.preventDefault();
   });
-  var start = (/^#\/([\w-]+)/.exec(location.hash) || [])[1];
-  go(start && FILE[start + '.dc.html'] ? start + '.dc.html' : ORDER[0]);
+  function followLocation() {
+    var anchor = location.hash;
+    if (current && anchor && document.getElementById(anchor.slice(1))) return;
+    var route = /^#\/(\w+)$/.exec(anchor);
+    var name = route && route[1] + '.dc.html';
+    go(FILE[name] ? name : ORDER[0], route ? '' : anchor, true);
+  }
+  window.addEventListener('popstate', followLocation);
+  followLocation();
   window.__go = go;
 })();
 </script>
