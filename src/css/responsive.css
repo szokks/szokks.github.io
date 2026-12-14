@@ -518,7 +518,7 @@ img[src*="img/chat.svg"] { image-rendering:pixelated; object-fit:contain; }
 .parcours-tel > div { padding:7px; }
 .parcours-tel > div > div:not(:has(> img)) { padding:18px; }
 .parcours-tel > div > div > div:has(> b) { padding:10px 14px; gap:8px; }
-.parcours-tel > div > div > img { width:100%; max-height:210px; object-fit:cover; }
+.parcours-tel > div > div > img { width:100%; height:auto; aspect-ratio:4 / 3; object-fit:contain; background:#04201F; }
 @media(min-width:901px){
   #journey-detail { gap:clamp(44px,7vw,112px); }
   .journey-copy p { margin-block:14px; }

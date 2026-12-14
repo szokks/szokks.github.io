@@ -33,8 +33,8 @@
 <link rel="preload" href="assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=398352ef5103">
-<link rel="preload" href="assets/pages/main.js?v=f47fc3dc6fcc" as="script">
+<link rel="stylesheet" href="assets/css/app.css?v=e59a2a15c97a">
+<link rel="preload" href="assets/pages/main.js?v=a4938202d25f" as="script">
 </head>
 <body>
 <div id="fond" aria-hidden="true"><i></i><i></i><i></i><b class="points"></b><b class="glyphes"></b><b class="balayage"></b></div>
@@ -82,7 +82,7 @@
   cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
   tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
-  tel.querySelector('iframe').src = './?embed&v=9707abdd49e9' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
+  tel.querySelector('iframe').src = './?embed&v=0d38030090cb' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
   document.body.insertBefore(tel, document.body.firstChild); document.body.insertBefore(cap, tel);
   var frame = tel.firstChild;
   function fit() {
@@ -92,17 +92,17 @@
   addEventListener('resize', fit); fit();
 })();
 </script>
-<script src="assets/data/cleo-data.js?v=79c7eae48482"></script>
+<script src="assets/data/cleo-data.js?v=4354039c909d"></script>
 <script src="assets/data/catalogue.js?v=cdb6d1165696"></script>
 <script src="assets/js/nancy.js?v=7780344f83aa"></script>
-<script src="assets/js/profil.js?v=3caca76b7c71"></script>
+<script src="assets/js/profil.js?v=9ec05d94ebed"></script>
 <script src="src/component.js?v=ec21f52c74fa"></script>
 <script>/* Mini-moteur : affiche les pages de assets/pages/ (gabarits {{ }}, sc-for, sc-if, onClick, ref), chargées à la demande.
    Les gabarits sont en français ; en anglais, le texte et les attributs aria-label, alt, placeholder et title passent par le dictionnaire de la page. */
 (function () {
   if (window.__cleoView.cadre) return;
   var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
-  var FILE = {"Main.dc.html": "assets/pages/main.js?v=f47fc3dc6fcc", "Logement.dc.html": "assets/pages/logement.js?v=e8880d079935", "Contrats.dc.html": "assets/pages/contrats.js?v=d213057d5ade", "Aides.dc.html": "assets/pages/aides.js?v=d3737fc72906", "Demarches.dc.html": "assets/pages/demarches.js?v=676613f7ed5d"};
+  var FILE = {"Main.dc.html": "assets/pages/main.js?v=a4938202d25f", "Logement.dc.html": "assets/pages/logement.js?v=e8880d079935", "Contrats.dc.html": "assets/pages/contrats.js?v=940a87ecaf74", "Aides.dc.html": "assets/pages/aides.js?v=d3737fc72906", "Demarches.dc.html": "assets/pages/demarches.js?v=750ceb7d196b"};
   var root = document.getElementById('app');
 
   var pending = Object.create(null);
@@ -358,7 +358,7 @@
   window.__go = go;
 })();
 </script>
-<script src="assets/js/configurateur.js?v=27e8ba99d90f"></script>
-<script src="assets/js/demo.js?v=3ade09c03904"></script>
+<script src="assets/js/configurateur.js?v=5dfdb3710603"></script>
+<script src="assets/js/demo.js?v=422e737b8422"></script>
 </body>
 </html>
