@@ -55,19 +55,21 @@
 
 
 
-  <sc-if value="{{ completed }}">
     <section id="commissions">
-      <details>
-        <summary>Voir l’estimation des commissions de Cléo</summary>
+      <button type="button" aria-expanded="{{ expanded }}" aria-controls="estimation" onclick="{{ toggleEstimate }}">
+        {{ estimateLabel }}
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 6-6"/></svg>
+      </button>
+      <div id="estimation" hidden="{{ collapsed }}">
+        <p class="eyebrow">Commissions estimées</p>
         <h2>{{ range }}</h2>
         <p>Hypothèse de simulation pour Cléo, entre 20 et 40 € par nouveau contrat validé par le fournisseur. Aucun partenariat ni revenu garanti.</p>
         <sc-for list="{{ rows }}" as="r"><p class="final-plan"><b>{{ r.label }}</b> {{ r.name }}</p></sc-for>
         <sc-if value="{{ none }}"><p>Aucun nouveau contrat éligible sélectionné via Cléo.</p></sc-if>
         <p>Seules les nouvelles offres d’assurance, d’électricité, d’internet et de mobile choisies via Cléo sont comptées. Les contrats conservés, les suggestions, les souscriptions en direct, le logement et la banque sont exclus.</p>
         <a href="https://www.latribune.fr/technos-medias/innovation-et-start-up/la-croissance-folle-de-papernest-la-startup-qui-simplifie-les-demenagements-810237.html" target="_blank" rel="noopener noreferrer">Repère historique · Papernest dans La Tribune (2019) ↗</a>
-      </details>
+      </div>
     </section>
-  </sc-if>
     </div>
   </div>
 
@@ -85,7 +87,7 @@
         <nav aria-label="Légal" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">LÉGAL</b><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Mentions légales</a><a href="#" style="color: #FCF5ED; text-decoration: none">Politique de confidentialité</a><a href="#" style="color: #FCF5ED; text-decoration: none">Conditions d'utilisation</a><a href="#" style="color: #FCF5ED; text-decoration: none">Cookies</a><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Classement des offres</a></nav>
       </div>
       <div id="mentions" style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(252,245,237,0.26); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; font-size: 13px; line-height: 1.6; color: #F3D6C2">
-        <p style="margin: 0"><b style="color: #FCF5ED">Éditeur.</b> Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par Abdoul Karim Kante, Francesca Russo, Arianna Usai et Marco Vergon Kowalska.</p>
+        <p style="margin: 0"><b style="color: #FCF5ED">Éditeur.</b> Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.</p>
         <p style="margin: 0"><b style="color: #FCF5ED">Hébergement.</b> GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <b style="color: #FCF5ED">Intermédiation en assurance.</b> Immatriculation ORIAS n° [EN COURS].</p>
         <p style="margin: 0"><b style="color: #FCF5ED">Classement des offres.</b> Cléo tient compte de tes critères et compare les prix mensuels.</p>
         <p style="margin: 0"><b style="color: #FCF5ED">Données personnelles.</b> Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.</p>

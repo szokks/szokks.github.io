@@ -93,10 +93,22 @@ class Component extends DCLogic {
       return { x: 76 + i * 28, fill: ok ? '#FFC858' : (now ? '#FF8243' : '#123F3B'), hi: ok ? '#FFE3A1' : (now ? '#FFB089' : '#1E6F66'), stroke: ok || now ? '#FCF5ED' : '#2A9D8F', pulse: now ? ', nowpulse 1.1s 2.2s steps(2) infinite' : '' };
     });
     const k = {}; teeth.forEach((t, i) => { k['k' + i] = t; });
-    const completed = count === all.length;
-    const rows = completed ? summary.groups.filter(g=>g.eligible).map(g=>({label:g.label,name:g.active.name})) : [];
+    const expanded = !!this.state.showEstimate;
+    const rows = summary.groups.filter(g=>g.eligible).map(g=>({label:g.label,name:g.active.name}));
     const estimate = unit => window.CleoProfil.euro(rows.length*unit,en);
-    return Object.assign(k, { completed, rows, none:!rows.length, phases, done:count,
+    return Object.assign(k, {
+      expanded:String(expanded), collapsed:!expanded,
+      toggleEstimate:event=>{
+        this.setState({showEstimate:!expanded});
+        if (expanded || !event) return;
+        const section = event.currentTarget.closest('section');
+        requestAnimationFrame(()=>{
+          if (section.isConnected && section.getBoundingClientRect().bottom > window.innerHeight-80)
+            section.scrollIntoView({behavior:this.motion(), block:'start'});
+        });
+      },
+      estimateLabel:expanded ? T('Masquer l’estimation','Hide estimate') : T('Voir ce que touche Cléo','See how much Cléo earns'),
+      rows, none:!rows.length, phases, done:count,
       range:rows.length ? estimate(20)+' – '+estimate(40) : estimate(0),
       keyText: en ? count+' of 8 tasks complete' : count+' démarches sur 8 terminées' });
   }
