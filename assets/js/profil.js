@@ -133,7 +133,7 @@
   }
   function exemple() {
     return { done: true, exemple: true,
-      toi: { prenom: 'Manon', age: 19, situation: 'etudiant', boursier: 'oui', garant:'parents', date: '2027-09-01' },
+      toi: { prenom: 'Cléo', age: 19, situation: 'etudiant', boursier: 'oui', garant:'parents', date: '2027-09-01' },
       aides: {level:'licence',abroad:'yes',licence:'yes',gross:'0',moving:'no',sector:'none'},
       logement: { budget: 900, loyer: 500, type: 'studio', meuble: 'oui', destination: 'Campus Lettres et Sciences humaines', mode: 'velo', minutes: 20, adresse: 'Épinal' },
       besoins: { data: 'moyen', etranger: 'non', internet: 'box', energie: 'contrat', banque: ['gratuite'], assurance: 'souscrire' },

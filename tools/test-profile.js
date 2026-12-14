@@ -178,7 +178,7 @@ for(const h of CLEO_CATALOGUE.homes) for(const file of [h.img,...h.photos]) if(!
 const original = P.get();
 const beforeTrial = [...storage];
 P.startTrial();
-assert.equal(P.get().toi.prenom,'Manon');
+assert.equal(P.get().toi.prenom,'Cléo');
 P.update(p=>{p.toi.prenom='Test';p.savedAid=['rent'];});
 assert.equal(P.get().toi.prenom,'Test');
 assert.deepEqual([...storage],beforeTrial);

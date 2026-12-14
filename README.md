@@ -39,7 +39,7 @@ Ouvrir [le site local](http://localhost:8000/). Les fichiers générés sont ver
 
 1. Ouvrir le site en navigation privée. Contrôler les largeurs 320, 375, 768, 1 100 et 1 440 px, les deux langues et le zoom.
 2. Choisir chacune des quatre étapes sur l’accueil. Vérifier le texte et l’exemple affiché.
-3. Ouvrir Logement, essayer le profil de Manon et parcourir les photos et les logements. Modifier un choix dans Contrats puis ouvrir « Voir ce que touche Cléo » en bas de Démarches avant et après avoir coché une tâche.
+3. Ouvrir Logement, essayer le profil de Cléo et parcourir les photos et les logements. Modifier un choix dans Contrats puis ouvrir « Voir ce que touche Cléo » en bas de Démarches avant et après avoir coché une tâche.
 4. Vérifier Précédent et Suivant, les flèches du clavier dans le menu, Échap et le retour du focus. Ouvrir le configurateur depuis l’avatar.
 5. Vérifier `?choix`, `?demo`, `?vue=mobile` sur grand écran et les liens `#/Logement`, `#/Contrats`, `#/Demarches`.
 

@@ -23,7 +23,7 @@
   <!-- Les quatre étapes et leurs exemples -->
   <section id="parcours" ref="{{ setSteps }}">
     <div class="journey-inner">
-      <p class="eyebrow">EXEMPLE · LE PARCOURS DE MANON</p>
+      <p class="eyebrow">EXEMPLE · LE PARCOURS DE CLÉO</p>
       <h2>Ton installation en quatre étapes</h2>
       <div class="journey-tabs" role="group" aria-label="Étapes du parcours">
         <sc-for list="{{ steps }}" as="s">
@@ -37,14 +37,14 @@
             <p>{{ activeStep.text }}</p>
             <p class="journey-tip"><img src="assets/img/chat.svg" class="mascot" width="38" height="38" alt="">{{ activeStep.tip }}</p>
           </div>
-          <p class="journey-short"><img class="px" width="34" height="34" src="assets/img/eb742a3be4e6.webp" alt="" style="border-radius: 50%">{{ summary }}</p>
+          <p class="journey-short"><img class="px" width="34" height="34" src="assets/img/chat.svg" alt="">{{ summary }}</p>
           <button type="button" onClick="{{ openModal }}">Configurer mon parcours</button>
         </div>
         <div class="parcours-tel">
           <div style="background: #021615; border: 1px solid #2A9D8F; border-radius: 30px; padding: 12px; box-shadow: 0 0 60px rgba(42,157,143,0.18)">
             <sc-if value="{{ show0 }}" hint-placeholder-val="{{ true }}">
               <div style="background: #FCF5ED; color: #04201F; border-radius: 22px; padding: 28px; animation: fadeUp 0.45s ease-out both">
-                <div style="display: flex; align-items: center; gap: 14px"><img class="px" src="assets/img/eb742a3be4e6.webp" alt="Portrait pixel art de Manon" style="width: 56px; height: 56px; border-radius: 50%"><div><p style="margin: 0; font-size: 18px; font-weight: 700">Manon, 19 ans</p><p style="margin: 2px 0 0; font-size: 14px; color: #2E4C4A">Boursière en L1 de psychologie · arrive d'Épinal</p></div></div>
+                <div style="display: flex; align-items: center; gap: 14px"><img class="px" src="assets/img/chat.svg" alt="Portrait pixel art de Cléo" style="width: 56px; height: 56px; border-radius: 50%"><div><p style="margin: 0; font-size: 18px; font-weight: 700">Cléo, 19 ans</p><p style="margin: 2px 0 0; font-size: 14px; color: #2E4C4A">L1 à Nancy · arrive d'Épinal</p></div></div>
                 <div style="margin-top: 22px; background: #EFE6DA; border-radius: 16px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center">
                   <div><p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.02em"><sc-for list="{{ n0 }}" as="c" hint-placeholder-count="3"><sc-if value="{{ c.d }}" hint-placeholder-val="{{ true }}"><span style="display: inline-block; height: 1em; overflow: hidden; vertical-align: top"><span style="display: block; transform: translateY({{ c.y }}em); transition: transform 0.84s cubic-bezier(.2,.8,.2,1) {{ c.delay }}s"><span style="display: block; height: 1em">0</span><span style="display: block; height: 1em">1</span><span style="display: block; height: 1em">2</span><span style="display: block; height: 1em">3</span><span style="display: block; height: 1em">4</span><span style="display: block; height: 1em">5</span><span style="display: block; height: 1em">6</span><span style="display: block; height: 1em">7</span><span style="display: block; height: 1em">8</span><span style="display: block; height: 1em">9</span></span></span></sc-if><sc-if value="{{ c.nd }}" hint-placeholder-val="{{ false }}"><span>{{ c.ch }}</span></sc-if></sc-for></p><p style="margin: 6px 0 0; font-size: 14px; color: #2E4C4A">Bourse et soutien familial</p></div>
                   <span style="font-size: 14px; color: #2E4C4A">Budget / mois</span>
@@ -167,7 +167,7 @@
     <div style="margin-top: 48px; background: #021615; border: 1px solid #1C4A46; border-radius: 22px; padding: 30px 32px 22px; font-family: 'JetBrains Mono', monospace">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
         <p style="margin: 0; font-size: 15px; color: #B9D3CF"><b style="font-family: 'DM Sans', sans-serif; font-size: 34px; line-height: 1; color: #FCF5ED; letter-spacing: -0.02em"><sc-for list="{{ nb }}" as="c" hint-placeholder-count="5"><sc-if value="{{ c.d }}" hint-placeholder-val="{{ true }}"><span style="display: inline-block; height: 1em; overflow: hidden; vertical-align: top"><span style="display: block; transform: translateY({{ c.y }}em); transition: transform 0.84s cubic-bezier(.2,.8,.2,1) {{ c.delay }}s"><span style="display: block; height: 1em">0</span><span style="display: block; height: 1em">1</span><span style="display: block; height: 1em">2</span><span style="display: block; height: 1em">3</span><span style="display: block; height: 1em">4</span><span style="display: block; height: 1em">5</span><span style="display: block; height: 1em">6</span><span style="display: block; height: 1em">7</span><span style="display: block; height: 1em">8</span><span style="display: block; height: 1em">9</span></span></span></sc-if><sc-if value="{{ c.nd }}" hint-placeholder-val="{{ false }}"><span>{{ c.ch }}</span></sc-if></sc-for></b> sur 900 € par mois</p>
-        <p style="margin: 0; font-size: 13px; color: #B9D3CF">Exemple · Manon, 19 ans, Nancy</p>
+        <p style="margin: 0; font-size: 13px; color: #B9D3CF">Exemple · Cléo, 19 ans, Nancy</p>
       </div>
       <div role="group" aria-label="Loyer 490 €, électricité 32,70 €, internet 22,99 €, assurance 5,63 €, mobile 9,99 €, reste à vivre 338,69 €" style="margin-top: 20px; display: flex; gap: 3px; height: 92px; padding: 6px; border-radius: 12px; background-color: #041D1C; background-image: radial-gradient(circle, #16403C 1px, transparent 1.6px); background-size: 7px 7px">
         <div class="seg" style="flex: {{ b0.g }} 1 0; min-width: {{ b0.mw }}; transition: flex-grow 0.66s cubic-bezier(.3,.7,.2,1) {{ b0.d }}s, min-width 0.66s cubic-bezier(.3,.7,.2,1) {{ b0.d }}s, opacity 0.3s {{ b0.d }}s; opacity: {{ b0.o }}; border-radius: 6px; background-color: rgba(42,157,143,0.22); background-image: radial-gradient(circle, #2A9D8F 1.4px, transparent 1.9px); background-size: 7px 7px; box-shadow: inset 0 0 0 1px #2A9D8F, 0 0 22px rgba(42,157,143,0.35); animation: scan 1.2s linear infinite"><div class="tip"><b>Loyer · 490 €</b><span>54 % du budget · studio, rue d’Arlon</span></div></div>
