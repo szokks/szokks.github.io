@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/app.css?v=70add0d64735">
-<link rel="preload" href="assets/pages/main.js?v=6990b2513faf" as="script">
+<link rel="preload" href="assets/pages/main.js?v=d5c9bff34fdd" as="script">
 </head>
 <body>
 <div id="fond" aria-hidden="true"><i></i><i></i><i></i><b class="points"></b><b class="glyphes"></b><b class="balayage"></b></div>
@@ -68,7 +68,7 @@
 <a href="Main.dc.html" data-page="Main.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span data-en="Home">Accueil</span></a>
 <a href="Logement.dc.html" data-page="Logement.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg><span data-en="Housing">Logement</span></a>
 <a href="Contrats.dc.html" data-page="Contrats.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span data-en="Contracts">Contrats</span></a>
-<a href="Aides.dc.html" data-page="Aides.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21C10 19 3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-7 11-9 13Z"/><path d="M9 11h6m-3-3v6"/></svg><span data-en="Support">Aides</span></a>
+<a href="Aides.dc.html" data-page="Aides.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21C10 19 3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-7 11-9 13Z"/><path d="M9 11h6m-3-3v6"/></svg><span data-en="Financial aid">Aides</span></a>
 <a href="Demarches.dc.html" data-page="Demarches.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11 20 2M16 6l3 3M18 4l2 2"/></svg><span data-en="Paperwork">Démarches</span></a>
 </div></nav>
 
@@ -82,7 +82,7 @@
   cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
   tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
-  tel.querySelector('iframe').src = './?embed&v=d37d19061aee' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
+  tel.querySelector('iframe').src = './?embed&v=edda6aa5fcef' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
   document.body.insertBefore(tel, document.body.firstChild); document.body.insertBefore(cap, tel);
   var frame = tel.firstChild;
   function fit() {
@@ -102,7 +102,7 @@
 (function () {
   if (window.__cleoView.cadre) return;
   var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
-  var FILE = {"Main.dc.html": "assets/pages/main.js?v=6990b2513faf", "Logement.dc.html": "assets/pages/logement.js?v=e8880d079935", "Contrats.dc.html": "assets/pages/contrats.js?v=d213057d5ade", "Aides.dc.html": "assets/pages/aides.js?v=d3737fc72906", "Demarches.dc.html": "assets/pages/demarches.js?v=676613f7ed5d"};
+  var FILE = {"Main.dc.html": "assets/pages/main.js?v=d5c9bff34fdd", "Logement.dc.html": "assets/pages/logement.js?v=4a18b38f2fec", "Contrats.dc.html": "assets/pages/contrats.js?v=bcd3d6ec6d97", "Aides.dc.html": "assets/pages/aides.js?v=b89019cd256e", "Demarches.dc.html": "assets/pages/demarches.js?v=483688299ce8"};
   var root = document.getElementById('app');
 
   var pending = Object.create(null);
@@ -287,7 +287,7 @@
       patchChildren(root, build(template(name).childNodes, [{ L: L }, vals], [], en ? PAGES[name].en : null), refs);
       refs.forEach(function (r) { r[0](r[1]); });
       navLabels(en);
-      var names = ['Home', 'Housing', 'Contracts', 'Student support', 'Paperwork'];
+      var names = ['Home', 'Housing', 'Contracts', 'Student financial aid', 'Paperwork'];
       document.title = en ? 'Cléo — ' + names[ORDER.indexOf(name)] : PAGES[name].title;
       if (logic.topButton) { logic.topButton.__visible = null; logic.updateTop(); }
       var dialog = root.querySelector('.profile-menu');
@@ -358,7 +358,7 @@
   window.__go = go;
 })();
 </script>
-<script src="assets/js/configurateur.js?v=27e8ba99d90f"></script>
+<script src="assets/js/configurateur.js?v=9ce436798232"></script>
 <script src="assets/js/demo.js?v=3ade09c03904"></script>
 </body>
 </html>

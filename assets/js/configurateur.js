@@ -38,7 +38,7 @@
       ['date', 'toi.date', 'Quand emménages-tu ?', 'When are you moving in?', {}]
     ] },
     { fr: 'Logement', en: 'Housing', q: [
-      ['num', 'logement.budget', 'Budget mensuel, aides et revenus compris', 'Monthly budget, including grants, housing benefits, family support and wages', { min: 0.01, max: 99999999, step: 0.01, suf: ['€ / mois', '€ / month'], ph: ['900', '900'] }],
+      ['num', 'logement.budget', 'Budget mensuel, aides et revenus compris', 'Monthly budget, including grants, housing benefits, help from family and wages', { min: 0.01, max: 99999999, step: 0.01, suf: ['€ / mois', '€ / month'], ph: ['900', '900'] }],
       ['num', 'logement.loyer', 'Loyer maximum, charges comprises', 'Maximum monthly rent including service charges', { min: 0.01, max: 99999999, step: 0.01, suf: ['€ / mois', '€ / month'], ph: ['500', '500'] }],
       ['chips', 'logement.type', 'Ce que tu cherches', 'What you are looking for', [C('egal', 'Tous les types', 'All types'), C('studio', 'Studio', 'Studio'), C('t1', 'T1 ou T2', 'One- or two-room flat'), C('t3', 'T3 et plus', 'Three rooms or more'), C('coloc', 'Colocation', 'Flat-share'), C('residence', 'Résidence étudiante', 'Student residence')]],
       ['chips', 'logement.meuble', 'Meublé ?', 'Furnished?', [C('oui', 'Meublé', 'Furnished'), C('non', 'Vide', 'Unfurnished'), C('egal', 'Peu importe', 'Either')]],

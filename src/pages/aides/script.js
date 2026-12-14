@@ -25,7 +25,7 @@ class Component extends DCLogic {
     }
     add('rent','housing',2,T('Aides au logement','Housing benefits'), 'APL · ALS · ALF',
       T('La CAF tient compte de ton logement, du loyer et des ressources du foyer. Prépare ton bail et ton RIB. Fais une simulation avant de signer, puis la demande dès ton entrée dans les lieux.',
-        'CAF considers your home, rent and household income. Get your lease and bank details ready. Estimate support before signing and apply when you move in.'),
+        'CAF considers your home, rent and household income. Get your lease and bank details ready. Estimate your benefit before signing and apply when you move in.'),
       T('Simuler avec la CAF','Check with CAF'),'https://www.caf.fr/allocataires/aides-et-demarches/droits-et-prestations/logement/les-aides-personnelles-au-logement');
     add('mobili','housing',check(role?work:null,range(1,29),salary==null?null:Math.round(salary*100)<=maxGross,f.sector?f.sector==='private':null,yes('relocate')),
       'MOBILI-JEUNE®',T('10 à 100 € / mois','€10–100 / month'),
@@ -56,7 +56,7 @@ class Component extends DCLogic {
     add('master','study',check(isStudent,f.level?f.level==='master':null,yes('moving'),bursary?true:null),T('Mobilité en master','Master’s relocation'),'1 000 €',
       T('Premier master national l’année suivant la licence, dans une autre région académique. Pour les boursiers ou bénéficiaires de l’allocation annuelle. Prépare les attestations de licence et d’inscription en M1.',
         'For grant or annual allowance recipients entering the first year of a national master’s in another academic region immediately after their licence. Prepare degree and enrolment certificates.'),
-      T('Demander l’aide','Apply for support'),'https://www.etudiant.gouv.fr/fr/aide-la-mobilite-en-master-1504');
+      T('Demander l’aide','Apply for the grant'),'https://www.etudiant.gouv.fr/fr/aide-la-mobilite-en-master-1504');
     add('erasmus','abroad',check(isStudent,yes('abroad')),'Erasmus+',T('Études ou stage','Study or internship'),
       T('Demande les destinations partenaires, le forfait de séjour et les compléments de voyage à ton service international. Les montants dépendent de la destination. Anticipe de 6 à 12 mois.',
         'Ask your international office about partner destinations, living allowances and travel supplements. Funding varies by destination. Start 6 to 12 months ahead.'),
@@ -101,7 +101,7 @@ class Component extends DCLogic {
       T('Ouvert à tous les étudiants, boursiers ou non. Active ton compte Izly et vérifie les points de restauration Crous participants près du campus.',
         'Open to all students, including those without a grant. Activate Izly and check participating Crous restaurants near campus.'),
       T('Activer mon accès','Get started'),'https://www.etudiant.gouv.fr/fr/comment-beneficier-du-repas-crous-1-eu-3123');
-    add('emergency','daily',check(isStudent,age>=35?null:true),T('Aide ponctuelle du Crous','Crous emergency support'),T('Difficulté financière','Financial hardship'),
+    add('emergency','daily',check(isStudent,age>=35?null:true),T('Aide ponctuelle du Crous','Crous emergency aid'),T('Difficulté financière','Financial hardship'),
       T('Même sans bourse, demande un rendez-vous avec le service social du Crous. Il évalue ta situation et les dépenses urgentes. En principe avant 35 ans, avec exception liée au handicap.',
         'Even without a grant, contact a Crous social worker. They assess urgent expenses and your circumstances. Normally for under-35s, with disability exceptions.'),
       T('Préparer mon rendez-vous','Prepare for my appointment'),'https://www.etudiant.gouv.fr/fr/aides-specifiques-1306');
@@ -144,7 +144,7 @@ class Component extends DCLogic {
     ].map(([name,title,list])=>({name,title,options:Object.entries({'':T('Non précisé','Not specified'),...list}).map(([id,text])=>({id,text,selected:String(f[name]||'')===id}))}));
     const all=Component.programmes(f,T);
     const quick=all.filter(a=>a.score>0);
-    const scope={match:T('Pour moi','For me')+' · '+quick.length,all:T('Catalogue','All support')+' · '+all.length,saved:T('Mes favoris','Saved')+' · '+s.saved.length};
+    const scope={match:T('Pour moi','For me')+' · '+quick.length,all:T('Catalogue','All aid')+' · '+all.length,saved:T('Mes favoris','Saved')+' · '+s.saved.length};
     const tabs=(o,key)=>Object.entries(o).map(([id,label])=>({label,pressed:String(s[key]===id),select:()=>this.setState({[key]:id})}));
     const list=(s.scope==='match'?quick:s.scope==='saved'?all.filter(a=>s.saved.includes(a.id)):all)
       .filter(a=>s.category==='all'||a.cat===s.category);
