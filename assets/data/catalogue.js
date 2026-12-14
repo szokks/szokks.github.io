@@ -218,10 +218,10 @@ window.CLEO_CATALOGUE = {
           "name": "Fortuneo",
           "kind": "Offre Fosfo",
           "price": 0,
-          "why": "Carte gratuite sans condition de revenus, paiements et retraits gratuits partout dans le monde.",
+          "why": "Un paiement par carte par mois pour conserver la gratuité. Retraits et paiements sans frais bancaires à l’étranger.",
           "id": "banque-fortuneo",
           "kindEn": "Fosfo plan",
-          "whyEn": "Free card with no income requirement, free payments and withdrawals worldwide."
+          "whyEn": "Make a card payment each month to avoid a fee. No bank fees for payments or withdrawals abroad."
         },
         {
           "name": "Hello bank!",

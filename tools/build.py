@@ -188,14 +188,23 @@ def main():
     os.makedirs(OUT + '/assets/pages', exist_ok=True); os.makedirs(OUT + '/assets/css', exist_ok=True)
     common, seen, built = [], set(), {}
     menu = open(SRC + '/profile-menu.html').read().strip()
+    nav = open(SRC + '/nav.html').read().strip()
+    # Partager le dessin sans dupliquer ses identifiants ni les styles du fichier autonome.
+    sprite = open(SRC + '/../assets/img/chat.svg').read()
+    cat = re.search(r'<g id="cat"(.*</g>)', sprite, re.S)
+    if not cat:
+        raise ValueError("Groupe cat manquant dans chat.svg")
+    cat = '<g' + cat.group(1)
+    logo = open(SRC + '/logo.svg').read().strip().replace('<!-- CAT -->', cat)
     for key, name in PAGES:
+        active = nav.replace('class="todo" href="' + name + '"', 'class="now" aria-current="page" href="' + name + '"')
         d = SRC + '/pages/' + key
         helmet = open(d + '/helmet.html').read()
         css = re.sub(r'/\*.*?\*/', '', '\n'.join(re.findall(r'<style>(.*?)</style>', helmet, re.S)), flags=re.S)
         for r in split_rules(css):
             r = r.replace('span[style*="height: 1em; overflow: hidden"]', '.roll')
             if r not in seen: seen.add(r); common.append(r)
-        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read().replace('<!-- PROFILE_MENU -->', menu).replace('<!-- CHOIX -->', open(SRC + '/choix.html').read())))
+        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read().replace('<!-- NAV -->',active).replace('<!-- LOGO -->',logo).replace('<!-- PROFILE_MENU -->', menu).replace('<!-- CHOIX -->', open(SRC + '/choix.html').read())))
         built[key] = (name, body, pending, d)
     # noms de classes courts, les plus utilisées d'abord
     names = {}

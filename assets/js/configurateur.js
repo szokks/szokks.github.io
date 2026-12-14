@@ -173,7 +173,7 @@
       field = '<div class="row"><select id="'+id+'" data-plan="'+k+'" aria-label="'+esc(catName(k))+'"><option value="">'+T('Aucun contrat','No current plan')+'</option>'+options+other+'</select></div>';
     }
     const detail = g.skip ? g.text : (now ? plan(now) : T('Aucun contrat','No current plan'))+
-      (preview ? '' : T(' · Avis de Cléo - (IA) · ',' · Cléo’s advice - (AI) · ')+(now ? g.advice(now) : g.text));
+      (preview ? '' : T(' · L’avis de Cléo IA · ',' · Cléo’s AI take · ')+(now ? g.advice(now) : g.text));
     return '<div class="ct"><img src="'+(window.__cleoBase || '')+'assets/img/'+ICON[k]+'.webp" alt=""><h3>'+esc(catName(k))+'</h3>'+field+
       '<p class="rec" aria-live="polite" data-rec="'+k+'">'+esc(detail)+'</p></div>';
   }

@@ -156,6 +156,66 @@
     return match || { id:k+'-other', name:name || (en ? 'Other plan' : 'Autre offre'), price:legacyPrice,
       kind:'Hors catalogue', kindEn:'Outside catalogue', why:'', whyEn:'' };
   }
+  // Particularités du relevé simulé. Les conditions sont distinguées des mensualités.
+  function insight(o,p,en,bundled) {
+    const T=(fr,eng)=>en?eng:fr, b=p.besoins||{};
+    const calls=b.etranger==='oui', trip=(b.banque||[]).includes('voyage')||p.aides?.abroad==='yes';
+    switch(o.id) {
+      case 'assurance-mae': return T('Pratique pour la remise des clés, tu peux obtenir ton attestation tout de suite. La remise de première adhésion peut disparaître au renouvellement.',
+        'You can get proof of cover in time to pick up your keys. The introductory discount may end when you renew.');
+      case 'assurance-macif': return T('Si tu préfères déclarer un sinistre en agence, cette formule peut valoir le supplément. Compare la franchise sur un dégât des eaux.',
+        'If you prefer to file claims in person, a local branch may be worth the extra cost. Check the excess for water damage.');
+      case 'assurance-lolivierassurance': return T('Le relogement d’urgence est inclus. Avec une franchise de 300 €, tu pourrais devoir payer toi-même les petits sinistres.',
+        'Emergency accommodation is covered. With a €300 excess, you may have to pay for minor damage yourself.');
+      case 'assurance-smerra': return T('Pour couvrir le vol, compte 16,50 € de plus par an. Avec les frais de dossier, cela fait 106,82 € la première année.',
+        'Theft cover adds €16.50 a year. With the setup fee, that brings the first year to €106.82.');
+      case 'assurance-directassurance': return T('Une franchise de 75 € limite ton avance en cas de sinistre. Demande le tarif correspondant avant de comparer avec la franchise de 250 €.',
+        'A €75 excess reduces what you pay on a claim. Get a quote for that option before comparing it with the €250 excess.');
+      case 'energie-totalenergies': return T('Le kWh est le moins cher ici. Si tu chauffes ton studio à l’électricité, refais la simulation avec ta consommation réelle plutôt que 1 100 kWh/an.',
+        'This has the lowest unit rate here. If you use electric heating, check the estimate against your actual use instead of 1,100 kWh a year.');
+      case 'energie-gazdebordeaux': return T('NovaFixe associe électricité verte et prix fixe sur 3 ans. Ta mensualité peut tout de même varier avec ta consommation et les taxes.',
+        'NovaFixe offers green electricity at a fixed rate for three years. Usage and tax changes can still affect your bill.');
+      case 'energie-edf': return T('Le tarif réglementé peut évoluer en cours d’année. Garde une marge si tu veux un budget stable pendant tes études.',
+        'The regulated rate can change during the year. Leave some room in your student budget for increases.');
+      case 'energie-engie': return T('« 1 an » désigne la durée du contrat. Le prix du kWh et l’abonnement suivent le tarif réglementé, sans garantie de prix bloqué sur 12 mois.',
+        'One year is the contract term. The unit rate and standing charge track the regulated tariff and can change during those 12 months.');
+      case 'energie-mintnergie': return T('25 % d’électricité verte française dans cette offre. Le prix suit le tarif réglementé. Compare avec NovaFixe si tu veux aussi un prix fixe.',
+        'This plan includes 25% French green electricity. It tracks the regulated tariff. Compare it with NovaFixe if you also want a fixed rate.');
+      case 'internet-redbysfr': return (calls?T('Tu appelles souvent à l’étranger. ','You often call abroad. '):'')+T('Depuis le téléphone de la box, les appels vers les fixes de plus de 100 destinations sont inclus. Vérifie le pays et le type de numéro.',
+        'The home phone includes calls to landlines in over 100 destinations. Check the country and number type first.');
+      case 'internet-byou': return T('Si tu prends aussi le forfait B&YOU 100 Go, le duo revient à 35,98 €/mois. Compare le total avec deux offres séparées.',
+        'With the B&YOU 100 GB plan, the bundle costs €35.98 a month. Compare the combined price with two separate plans.');
+      case 'internet-sosh': return T('Tu profites du réseau Orange sans engagement. Avant un déménagement, vérifie le délai de raccordement à ta nouvelle adresse.',
+        'You get the Orange network without a minimum term. Check how long installation will take at your new address.');
+      case 'internet-free': return T('Le Wi-Fi 7 est intéressant si vous partagez la connexion. Les 5 Gb/s sont un maximum partagé et la télévision n’est pas incluse.',
+        'Wi-Fi 7 is useful in a shared flat. The 5 Gbps maximum is shared between devices and TV is not included.');
+      case 'internet-orange': return T('Le tarif jeune est réservé aux 18–26 ans. Vérifie ce que tu paieras après tes 26 ans et si ton équipement accepte le Wi-Fi 6E.',
+        'The youth price is for ages 18–26. Check the rate after age 26 and whether your devices support Wi-Fi 6E.');
+      case 'mobile-lebara': return (b.data==='gros'?T('Tes besoins dépassent 100 Go. ','You use over 100 GB. '):'')+
+        T('Sur les 200 Go, 15 Go sont utilisables en Europe et dans les DOM. Les appels depuis la France vers l’étranger ont leurs propres tarifs.',
+          'Of the 200 GB, 15 GB can be used in Europe and French overseas departments. Calls from France to other countries are priced separately.');
+      case 'mobile-nrjmobile': return T('Si tu bénéficies encore des deux mois offerts, attends la fin de la promo avant de changer. Le budget retient le tarif habituel de 9,99 €.',
+        'If you still have free months left, consider waiting until the promotion ends. Your budget uses the standard €9.99 monthly price.');
+      case 'mobile-free': return T('Le tarif de 12,99 € dure 12 mois, puis passe à 19,99 €. Prévois 7 € de plus par mois dès le 13ᵉ mois.',
+        'The €12.99 rate lasts 12 months, then rises to €19.99. Budget an extra €7 a month from month 13.');
+      case 'mobile-byou': return bundled?T('Ta box B&YOU réduit le forfait de 3 €/mois. Si tu changes de box, prévois de revenir à 13,99 €.',
+        'Your B&YOU broadband saves you €3 a month. If you switch broadband, allow for a return to €13.99.'):
+        T('La remise de 3 €/mois dépend de la box B&YOU. Compare aussi le prix de la fibre avant de changer les deux contrats.',
+        'The €3 monthly discount requires B&YOU broadband. Compare the broadband cost too before switching both plans.');
+      case 'banque-boursobank': return T('Aucun paiement mensuel n’est exigé pour la gratuité de Welcome. Utile si tu utilises surtout une autre carte.',
+        'Welcome has no minimum monthly usage requirement. It works well as a spare card.');
+      case 'banque-fortuneo': return (trip?T('Pour tes séjours à l’étranger, ','For trips abroad, '):T('En voyage, ','When travelling, '))+
+        T('les paiements et retraits sont sans frais bancaires. Fais un paiement par carte chaque mois, sinon la carte coûte 3 €.',
+        'the bank charges no fee for purchases or withdrawals. Make a card payment each month to avoid a €3 fee.');
+      case 'banque-hellobank': return T('Paye ou retire de l’argent une fois par mois pour éviter 6 € de frais. Si tu utilises peu ta carte, compare avec Welcome.',
+        'Make a payment or withdrawal every month to avoid a €6 fee. Compare with Welcome if you rarely use your card.');
+      case 'banque-revolut': return T('L’ouverture se fait sur ton téléphone. Si tu pars en échange, vérifie les plafonds de change et de retrait avant de choisir.',
+        'You can open the account on your phone. Check exchange and withdrawal limits before going abroad.');
+      case 'banque-nickel': return T('Tu peux déposer des espèces en point Nickel. Les 25 € annuels ne couvrent pas tous les frais de dépôt. Aucun découvert autorisé.',
+        'You can deposit cash at Nickel outlets. The €25 annual fee does not cover all deposit charges. There is no overdraft.');
+      default: return '';
+    }
+  }
   function group(k,p,en) {
     const T = (fr,eng) => en ? eng : fr;
     const cat = cats.find(c => c.key === k), b = p.besoins || {};
@@ -198,7 +258,7 @@
       if (!d) return T('Même prix que ', 'Same price as ') + ref.name + '.';
       return money(d) + (d > 0 ? T(' de plus par mois que ',' more per month than ') : T(' de moins par mois que ',' less per month than ')) + ref.name + '.';
     }
-    function advice(o) {
+    function comparison(o) {
       if (o === current) {
         if (o.price == null) return compare(o,best);
         if (!suitable(o)) return highData ? T('Ton forfait de 100 Go ne couvre pas ton besoin. Compare avec Lebara 200 Go.', 'Your 100 GB plan falls short of your data needs. Compare it with Lebara’s 200 GB plan.') : T('Ce compte est payant. Tu as demandé un compte gratuit.', 'This account has a fee. You asked for a free account.');
@@ -209,9 +269,14 @@
       if (current) return compare(o,current);
       if (needsCash && free) return T('Aucun compte gratuit du catalogue ne garantit le dépôt d’espèces.', 'None of these free accounts guarantees cash deposits.');
       if (o !== best) return compare(o,best);
-      if (priority) return priority === 'Nickel' ? T('Tu peux déposer des espèces chez un buraliste.', 'You can deposit cash at a tobacconist’s.') : T('Pour tes voyages, les retraits à l’étranger sont gratuits.', 'A good fit for travel, with free withdrawals abroad.');
-      if (k === 'mobile' && b.etranger === 'oui') return T('Vérifie si les pays que tu appelles sont inclus.', 'Check whether calls to your preferred countries are included.');
-      return T('Le tarif le plus bas de la sélection.', 'Lowest price among these plans.');
+      if(priority) return T('Cette offre correspond à ta priorité bancaire.', 'This matches your banking preference.');
+      return T('C’est le tarif le plus bas de ta sélection.', 'This is the lowest rate in your selection.');
+    }
+    function advice(o) {
+      const lines=[comparison(o), insight(o,p,en,bundled)];
+      if (k==='mobile' && b.etranger==='oui' && o.id!=='mobile-lebara')
+        lines.push(T('Pour tes appels internationaux, vérifie les destinations incluses depuis la France.','Check which international calls are included from France.'));
+      return lines.filter(Boolean).join(' ');
     }
     const status = keeping && !picked ? T('Contrat actuel','Current plan') : keeping ? T('Contrat conservé','Keeping your plan') : picked ? T('Choisi dans Cléo','Selected in Cléo') : T('Suggestion','Suggested plan');
     return { ...cat,label,current,active,status,keeping,via,eligible,offers,picked,best,advice,

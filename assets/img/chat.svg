@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-  <path fill="#78d9c7" d="M3 2h5v2h3v2h10V4h3V2h5v10h2v10h-3v2h-3v2h-3v4H10v-4H7v-2H4v-2H1V12h2z"/>
-  <path fill="#071321" d="M4 3h3v2h3v2h12V5h3V3h3v10h2v8h-3v2h-3v2H8v-2H5v-2H2v-8h2z"/>
-  <path fill="#293448" d="M4 3h3v2h3v2h12v1H10v1H7v2H5v3H3v-1h1z"/>
-  <path fill="#ff947a" d="M6 6h1v2h2v1H6zm20 0h-1v2h-2v1h3zM15 18h3v1h-1v1h-1v-1h-1z"/>
-  <path fill="#ffca55" d="M7 14h6v5H8v-1H7zm12 0h6v4h-1v1h-5z"/>
-  <path fill="#071321" d="M10 14h2v4h-2zm10 0h2v4h-2z"/>
-  <path fill="#fff3da" d="M8 14h2v2H8zm14 0h2v2h-2z"/>
-  <path fill="#7ba8a6" d="M0 18h5v1H0zm27 0h5v1h-5zM13 20h3v1h-3zm4 0h3v1h-3z"/>
-  <path fill="#a61e37" d="M8 24h16v4h-3v2H10v-2H8z"/>
-  <path fill="#ff3846" d="M9 23h4v1h6v-1h4v6h-3v-1h-8v1H9z"/>
-  <path fill="#ff9a77" d="M10 24h2v1h-2zM20 24h2v1h-2z"/>
-  <path fill="#ffd473" d="M15 25h3v3h-3z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Cléo">
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .ribbon { transform-origin:40px 30px; animation:wind 3.6s ease-in-out infinite alternate }
+      @keyframes wind { from {transform:rotate(-9deg)} to {transform:rotate(8deg)} }
+    }
+  </style>
+  <g id="cat" stroke-linejoin="round">
+    <path d="M30 69C22 72 18 75 27 75H54C66 75 76 68 76 57C76 52 73 50 71 53C69 56 75 65 62 67C65 48 48 43 40 31L39 25Q44 16 39 3L31 12L25 12L24 5L19 15L14 20L6 22Q5 27 13 30L22 34Q17 47 25 55Z" fill="#070e18" stroke="#ffeccc" stroke-width="2.4"/>
+    <path d="M34 14L39 7L39 14Z" fill="#ff996d"/>
+    <path d="M15 21L26 16Q24 24 15 21" fill="#ffce51"/>
+    <path d="M21 18L22 22L23 17" fill="#050a0d"/>
+    <path d="M23 36Q26 30 40 27L43 32Q39 35 21 40Z" fill="#ea1e38"/>
+    <path d="M28 47L34 68L33 71M43 68C33 64 34 54 41 51M15 25L2 29M15 24L1 23" stroke="#ffeccc" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <g class="ribbon" stroke="#650f29" stroke-width=".8">
+      <path fill="#fa243c" d="M39 29Q55 30 62 26Q69 22 79 26L73 29L77 32Q68 30 62 33Q52 37 39 32Z"/>
+      <path fill="#ff3441" d="M42 28C54 29 56 38 71 38L66 42L68 46C53 44 49 34 40 33Z"/>
+      <path d="M37 28L40 25L45 28L43 34L38 34Z" fill="#ff4246"/>
+      <path d="M39 29L40 28L42 29M47 30L57 29" stroke="#ff9581" fill="none"/>
+    </g>
+  </g>
 </svg>

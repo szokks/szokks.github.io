@@ -334,9 +334,17 @@ window.drawNancy = function(canvas) {
     line(x-7,y-31,x-9,y-24,coral);line(x-9,y-24,x-7,y-19,coral);
     line(x+3,y-31,x+5,y-23,'#f69467');line(x+5,y-23,x+3,y-17,'#dd805a');
     line(x+3,y-17,x+9,y-11,'#be6956');
-    line(x-6,y-16,x-6,y-6,'#be6956');rect(x-6,y-17,11,2,'#ff303e');rect(x-4,y-15,2,2,light);
-    for(let i=0;i<13;i++)rect(x-6-i,y-16+sin((t+i)/4)*i*.2,1,2,'#ff3645');
-    rect(x-9,y-18,3,5,'#e51938');rect(x-6,y-17,2,2,'#ff8068');
+    line(x-6,y-16,x-6,y-6,'#be6956');
+    // Deux pans indépendants flottent à partir du nœud sur le côté.
+    line(x-6,y-15,x+4,y-17,'#ff263b',2);
+    for(let i=0;i<19;i++){
+      const wave=sin((t-i)*.23)*i*.15;
+      const Y=y-16+wave;
+      rect(x-7-i,Y-i*.24,1,i>16?2:3,'#fa263d');
+      rect(x-7-i,Y-i*.24,1,1,'#ff8264');
+      if(i<15)rect(x-7-i,Y+i*.33,1,i>12?2:3,'#ee1235');
+    }
+    rect(x-9,y-18,4,5,'#d50e30');rect(x-8,y-17,2,2,'#ff8569');
   }
   let frame=0,visible=false,timer;
   function paint() {

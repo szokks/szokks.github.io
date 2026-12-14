@@ -279,6 +279,8 @@
       var en = lang(logic) === 'en';
       var vals = logic.renderVals(), refs = [];
       vals.trial = CleoProfil.testing();
+      vals.navProfile = function () { window.CleoConfig.open(); };
+      vals.navLabel = CleoProfil.done() ? (en ? 'Edit profile' : 'Mon profil') : (en ? 'Get started' : 'Commencer');
       vals.exitTrial = function () { CleoProfil.exitTrial(); go('Main.dc.html'); };
       var L = { eurBefore: en ? '€' : '', eurAfter: en ? '' : ' €' };
       patchChildren(root, build(template(name).childNodes, [{ L: L }, vals], [], en ? PAGES[name].en : null), refs);
