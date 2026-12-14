@@ -1,5 +1,5 @@
 /* Cléo · démonstration guidée de la page d'accueil.
-   Lancement : ?demo dans l'adresse (ex. https://szokks.github.io/?demo), ou bouton « Démonstration guidée » de la fenêtre ?choix.
+   Lancement : ?demo dans l'adresse (ex. https://szokks.github.io/?demo), ou bouton « Démonstration guidée » de l’accueil.
    Des bulles expliquent les éléments de l'accueil, une par une, sur les écrans ordinateur comme téléphone, en français ou en anglais.
    Clavier : → suivant, ← précédent, Échap pour quitter. */
 (function () {
@@ -40,23 +40,23 @@
   // [cible, titre FR, texte FR, titre EN, texte EN]
   var PC = [
     [orNav(sel(['ol[aria-label="Étapes du parcours"]', 'ol[aria-label="Journey steps"]'])),
-      'Un parcours en 4 étapes', 'Profil, logement, contrats, démarches : Cléo guide le jeune dans l’ordre où les choses se font vraiment. La barre du haut suit son avancement.',
-      'A 4-step journey', 'Profile, home, contracts, paperwork: Cléo guides young people in the order things really happen. The top bar tracks their progress.'],
+      'Ton installation en quatre étapes', 'Commence par ton profil. Cléo utilise tes critères pour filtrer les logements et comparer les contrats. Tu peux ensuite suivre tes démarches.',
+      'Four steps to moving in', 'Start with your profile. Cléo uses your preferences to filter homes and compare plans. Then you can track your moving checklist.'],
     [sel(['[aria-label="Langue · Language"]']),
       'Bilingue', 'Tout le site passe du français à l’anglais en un clic, sans recharger la page : Cléo s’adresse aussi aux étudiants étrangers qui arrivent à Nancy.',
-      'Bilingual', 'The whole site switches between French and English in one click, without reloading: Cléo also serves international students arriving in Nancy.'],
-    [btnByText('Configurer mon parcours', 'Set up my journey'),
+      'Switch languages', 'Switch between English and French at any time without losing your progress.'],
+    [sel(['.configure']),
       'Le configurateur', 'Profil, logement, besoins et contrats actuels : Cléo reconnaît les contrats (RED by SFR, Nickel…) et dit quand on a déjà la meilleure offre. Tant que le profil n’est pas enregistré, seul l’accueil est ouvert.',
-      'The set-up', 'Profile, home, needs and current contracts: Cléo recognises contracts (RED by SFR, Nickel…) and says when you already have the best deal. Until the profile is saved, only the home page is open.'],
+      'Your profile', 'Tell Cléo about your budget and current plans to see whether switching could save you money. Save your profile to unlock the other pages.'],
     [sel(['button[aria-label="Ton profil"]', 'button[aria-label="Your profile"]']),
       'L’espace personnel', 'Connexion, tableau de bord, aide, avis et demande de partenariat. Dans Aide, on choisit le thème : sombre, clair ou contraste élevé.',
-      'Personal space', 'Sign-in, dashboard, help, reviews and partnership requests. Help also lets you pick a theme: dark, light or high contrast.'],
+      'Your profile menu', 'Edit your profile, get help or give feedback. The Help section also lets you choose a light, dark or high-contrast theme.'],
     [sel(['section#parcours']),
-      'Chaque étape est un comparateur', 'Logements partenaires, puis contrats (électricité, internet, assurance, banque, mobile), puis démarches administratives avec une checklist datée.',
-      'Every step is a comparison tool', 'Partner homes, then contracts (electricity, internet, insurance, bank, mobile), then paperwork with a dated checklist.'],
+      'Le parcours d’Inès', 'Explore les quatre étapes avec un exemple de budget étudiant.',
+      'Moving with Inès', 'Explore all four steps using a sample student budget.'],
     [sectionWith(['POURQUOI CLÉO', 'WHY CLÉO']),
       'Le problème', 'Les chiffres du départ de chez les parents : ce qu’il faut avancer avant le premier loyer et ce qui reste une fois le loyer payé. Les sources sont citées.',
-      'The problem', 'The numbers behind leaving home: what must be paid before the first rent, and what is left once rent is paid. Sources are cited.'],
+      'Moving out in numbers', 'See the upfront costs of renting and how much students have left after paying rent.'],
     [sel(['section#personas']),
       'Pour qui ?', 'Des personas fictifs montrent que le même parcours s’adapte à des situations différentes : premier départ, alternance, colocation…',
       'Who is it for?', 'Fictional personas show how the same journey adapts to different situations: first move, work-study, flat-share…'],
@@ -64,42 +64,16 @@
       'Le budget, avant de signer', 'Loyer et contrats s’additionnent à chaque choix : on voit tout de suite ce qu’il reste pour vivre. Exemple avec Inès, 900 € par mois.',
       'The budget, before signing', 'Rent and contracts add up with every choice, so you instantly see what is left to live on. Example: Inès, €900 a month.'],
     [sel(['section#ia']),
-      'L’IA de Cléo', 'Sous chaque offre, un avis en une phrase : pour qui elle est faite et ce qu’elle coûte vraiment. Le classement reste fondé sur le prix.',
-      'Cléo’s AI', 'Under each offer, a one-sentence review: who it suits and what it really costs. Rankings stay based on price.'],
+      'Les avis de Cléo', 'Compare tes contrats actuels aux autres offres et repère l’écart de prix mensuel.',
+      'Cléo’s advice', 'See how much more or less you would pay each month if you switched plans.'],
     [sel(['section#paye']),
       'Le modèle économique', 'Gratuit pour l’utilisateur : le fournisseur verse une commission à Cléo à chaque souscription, sans hausse de prix. Les montants sont affichés en toute transparence.',
-      'The business model', 'Free for users: the provider pays Cléo a commission on each sign-up, at no extra cost. Amounts are shown openly.'],
-    [either(btnByText('Commencer', 'Get started'), btnByText('Configurer mon parcours', 'Set up my journey')),
+      'How Cléo is funded', 'Cléo is free to use. The demo shows what a provider would pay Cléo if you signed up.'],
+    [either(btnByText('Commencer', 'Get started'), sel(['.configure'])),
       'À vous de jouer', 'Ce bouton lance le parcours. Le menu donne accès aux pages Logement, Contrats et Démarches.',
       'Your turn', 'This button starts the journey. The menu links to Housing, Contracts and Paperwork.']
   ];
-  var M = [
-    [function () { var h = app().querySelector('header'); return h && visible(h) ? h : null; },
-      'L’application mobile', 'Les mêmes fonctions que le site, pensées pour le pouce : langue et profil en haut, navigation en bas de l’écran.',
-      'The mobile app', 'The same features as the website, designed for one-handed use: language and profile at the top, navigation at the bottom.'],
-    [closest(sel(['h1']), 'section'),
-      'Un accueil personnel', 'Cléo rappelle la date d’emménagement et le logement choisi. « Configurer mon parcours » ouvre le configurateur : profil, logement, besoins et contrats actuels.',
-      'A personal welcome', 'Cléo recalls the move-in date and the chosen home. “Set up my journey” opens the set-up: profile, home, needs and current contracts.'],
-    [sel(['button[aria-label="Ton profil"]', 'button[aria-label="Your profile"]']),
-      'L’espace personnel', 'Connexion, tableau de bord, aide, avis et partenariats. Dans Aide, on choisit le thème : sombre, clair ou contraste élevé.',
-      'Personal space', 'Sign-in, dashboard, help, reviews and partnerships. Help also lets you pick a theme: dark, light or high contrast.'],
-    [sel(['section[aria-label="Ton parcours"]', 'section[aria-label="Your journey"]']),
-      'Où en est le parcours', 'La progression sur les démarches et la prochaine chose à faire, avec le bon site officiel.',
-      'Journey progress', 'Progress on the paperwork and the next thing to do, with the right official website.'],
-    [sel(['section[aria-label="Ton budget"]', 'section[aria-label="Your budget"]']),
-      'Le mois en un coup d’œil', 'Loyer, contrats et reste à vivre, recalculés à chaque choix.',
-      'The month at a glance', 'Rent, contracts and money left to live on, recalculated with every choice.'],
-    [sel(['section[aria-label="L\'IA de Cléo"]', 'section[aria-label="Cléo\'s AI"]']),
-      'L’IA de Cléo', 'Un avis en une phrase sous chaque offre. Le classement reste fondé sur le prix payé.',
-      'Cléo’s AI', 'A one-sentence review under each offer. Rankings stay based on the price you pay.'],
-    [sel(['section[aria-label="Raccourcis"]', 'section[aria-label="Shortcuts"]']),
-      'Les raccourcis', 'Le logement retenu et les contrats souscrits, au même prix qu’en direct : Cléo est payé par les fournisseurs.',
-      'Shortcuts', 'The chosen home and signed contracts, at the same price as going direct: Cléo is paid by the providers.'],
-    [sel(['nav[aria-label="Navigation principale"]', 'nav[aria-label="Main navigation"]']),
-      'La navigation', 'Les onglets mènent directement aux étapes du parcours : profil, logement, contrats et démarches.',
-      'Navigation', 'The tabs lead straight to each step: profile, home, contracts and paperwork.']
-  ];
-  var STEPS = MOB ? M : PC;
+  var STEPS = PC;
   var en = function () { try { return sessionStorage.getItem('cleo-lang') === 'en'; } catch (e) { return false; } };
   var T = function (fr, e) { return en() ? e : fr; };
 
@@ -107,7 +81,7 @@
   var css = document.createElement('style');
   css.textContent =
     '#demo-spot{position:fixed;z-index:99990;pointer-events:none;border-radius:16px;border:2px solid #FFC858;box-shadow:0 0 0 9999px rgba(2,12,11,.62),0 0 32px rgba(255,200,88,.45);transition:top .35s,left .35s,width .35s,height .35s}' +
-    '#demo-tip{position:fixed;z-index:99995;width:340px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:18px 18px 14px;border-radius:18px;background:#04201F;border:1px solid #FFC858;box-shadow:0 18px 50px rgba(0,0,0,.55);color:#FCF5ED;font-family:"DM Sans",system-ui,sans-serif;transition:top .35s,left .35s}' +
+    '#demo-tip{position:fixed;max-height:calc(100vh - 24px);overflow:auto;z-index:99995;width:340px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:18px 18px 14px;border-radius:18px;background:#04201F;border:1px solid #FFC858;box-shadow:0 18px 50px rgba(0,0,0,.55);color:#FCF5ED;font-family:"DM Sans",system-ui,sans-serif;transition:top .35s,left .35s}' +
     '#demo-tip .n{margin:0;font:12px "JetBrains Mono",monospace;color:#FFC858}' +
     '#demo-tip h2{margin:6px 0 0;font-size:20px;line-height:1.2;letter-spacing:-.01em}' +
     '#demo-tip p.t{margin:8px 0 0;font-size:15px;line-height:1.5;color:#B9D3CF}' +
@@ -142,6 +116,7 @@
     while (k >= 0 && k < STEPS.length && !(el = STEPS[k][0]())) k += dir;
     if (!el) { if (k >= STEPS.length) stop(); return; }
     i = k; target = el;
+    tip.scrollTop=0;
     var s = STEPS[i], last = i === STEPS.length - 1;
     badge.textContent = T('● Démonstration', '● Demo');
     tip.setAttribute('aria-label', T(s[1], s[3]));
@@ -197,12 +172,13 @@
   });
 
   // Lancement : sur l'accueil, une fois la langue choisie (la fenêtre « Choisis ta langue » doit être fermée).
+  window.__endDemo = stop;
   window.__cleoDemo = function () {
     if (!/^#\/(Main)?$/.test(location.hash) && location.hash) { if (window.__go) window.__go('Main.dc.html'); }
     var tries = 0;
     (function wait() {
       var askLang = /Choisis ta langue/.test(app().innerText);
-      if (!askLang && STEPS.some(function (st) { return st[0](); })) { setTimeout(start, 300); return; }
+      if (!askLang && STEPS.some(function (st) { return st[0](); })) { start(); return; }
       if (++tries < 600) setTimeout(wait, 300);
     })();
   };

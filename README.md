@@ -2,16 +2,21 @@
 
 [Ouvrir Cléo](https://szokks.github.io/) · [Vue téléphone](https://szokks.github.io/?vue=mobile) · [Visite guidée](https://szokks.github.io/?demo)
 
-Une interface commune pour ordinateur, tablette et téléphone. Dès 1 100 px, le menu se trouve dans l’en-tête. En dessous, les quatre pages se trouvent dans la barre du bas. Le bouton du profil permet de configurer ou modifier le parcours. Sans profil, l’accueil reste accessible et les autres pages proposent de créer un profil ou d’essayer celui d’Inès.
+Une interface commune pour ordinateur, tablette et téléphone. Dès 1 100 px, le menu se trouve dans l’en-tête. En dessous, les quatre pages se trouvent dans la barre du bas. Le bouton du profil permet de configurer ou modifier le parcours. La démonstration est accessible dès l’accueil. Sans préférences validées, les autres pages ouvrent le profil puis reprennent la page demandée après enregistrement. L’exemple d’Inès préremplit le formulaire sans le valider.
+
+Les cinq annonces et les 24 offres du relevé de décembre 2026 sont dans `assets/data/catalogue.js`. Les identifiants enregistrés sont indépendants du classement. Le loyer est plafonné au plus petit montant entre budget et loyer maximal. Les logements au mobilier inconnu ne sont visibles qu’avec « Peu importe ». Les trajets sont facultatifs et estimés à vol d’oiseau depuis les coordonnées du catalogue, sans calcul d’itinéraire.
+
+Dans chaque catégorie, le budget utilise le choix explicite, à défaut le contrat détenu, puis la suggestion. Les prestations incluses et les tarifs inconnus sont exclus. Les montants sont additionnés en centimes. Le montant mensuel de Nickel est arrondi à 2,08 € pour 25 € par an. Les simulations d’électricité utilisent 1 100 kWh par an. Les commissions simulées et les avis sont calculés localement.
 
 ## Développement
 
-Avec Python 3, depuis la racine du dépôt, reconstruire les deux points d’entrée puis lancer le serveur local.
+Avec Python 3 et Node.js, depuis la racine du dépôt, reconstruire les deux points d’entrée puis lancer le serveur local.
 
 ```sh
 python3 tools/build.py . ""
 python3 tools/build.py v2 ../
 python3 tools/check.py
+node tools/test-profile.js
 python3 -m http.server 8000
 ```
 

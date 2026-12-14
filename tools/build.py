@@ -195,7 +195,7 @@ def main():
         for r in split_rules(css):
             r = r.replace('span[style*="height: 1em; overflow: hidden"]', '.roll')
             if r not in seen: seen.add(r); common.append(r)
-        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read().replace('<!-- PROFILE_MENU -->', menu)))
+        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read().replace('<!-- PROFILE_MENU -->', menu).replace('<!-- CHOIX -->', open(SRC + '/choix.html').read())))
         built[key] = (name, body, pending, d)
     # noms de classes courts, les plus utilisées d'abord
     names = {}
@@ -229,7 +229,7 @@ def main():
            '\n'.join(css_url(r) for r in common) + '\n/* classes tirées des maquettes */\n' + gen + '\n/* sous 700 px : variantes resserrées, calculées depuis les classes ci-dessus */\n' + auto + '\n' + resp)
     open(OUT + '/assets/css/app.css', 'w').write(app)
     print('classes', len(classes), 'app.css', len(app.encode()))
-    idx = open(SRC + '/index.html').read().replace('{{PRE}}', PRE).replace('{{CHOIX}}', open(SRC + '/choix.html').read())
+    idx = open(SRC + '/index.html').read().replace('{{PRE}}', PRE)
     idx = idx.replace('{{COMPONENT}}', open(SRC + '/component.js').read())
     open(OUT + '/index.html', 'w').write(idx)
 

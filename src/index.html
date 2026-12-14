@@ -12,7 +12,7 @@
 <title>Cléo · prototype</title>
 <script>
 /* Une seule page, une seule mise en page qui s'adapte à la largeur (CSS @media dans assets/css/app.css).
-   ?vue=mobile sur un grand écran : la même page dans un cadre de téléphone. ?choix : fenêtre de présentation et crédits. */
+   ?vue=mobile sur un grand écran : la même page dans un cadre de téléphone. ?choix : présentation intégrée à l’accueil. */
 (function () {
   var de = document.documentElement, q = location.search;
   window.__cleoBase = '{{PRE}}';  // chemin vers les fichiers communs (images, données)
@@ -45,13 +45,14 @@
 <a href="Contrats.dc.html" data-page="Contrats.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span data-en="Contracts">Contrats</span></a>
 <a href="Demarches.dc.html" data-page="Demarches.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11 20 2M16 6l3 3M18 4l2 2"/></svg><span data-en="Paperwork">Démarches</span></a>
 </div></nav>
-{{CHOIX}}
+
 <script>
 /* Aperçu téléphone (?vue=mobile) : la page elle-même dans un cadre, mis à l'échelle de la fenêtre. */
 (function () {
   if (!window.__cleoView.cadre) return;
   var cap = document.createElement('p'); cap.id = 'tel-cap';
   cap.innerHTML = '● Cléo · vue téléphone · 390 × 844 · <a>vue normale</a>';
+  if (window.__cleoLang === 'en') cap.innerHTML = '● Cléo · mobile preview · 390 × 844 · <a>full site</a>';
   cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
   tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
@@ -64,29 +65,10 @@
   }
   addEventListener('resize', fit); fit();
 })();
-/* Fenêtre de présentation (?choix) : crédits, vue téléphone, démonstration guidée. */
-(function () {
-  var box = document.getElementById('choix'), grid = document.getElementById('choix-grid'), V = window.__cleoView;
-  var OPTS = [
-    ['./', '[ SITE ]', 'Le site, adaptatif', 'Une seule page qui s’adapte à la largeur de l’écran : ordinateur, tablette ou téléphone. Le parcours complet, en français ou en anglais.'],
-    ['./?vue=mobile', '[ TÉLÉPHONE ]', 'Vue téléphone', 'La même page, affichée dans un cadre de téléphone de 390 × 844 sur un grand écran.']
-  ];
-  grid.innerHTML = OPTS.map(function (o) {
-    return '<a class="card" href="' + o[0] + '" aria-current="' + ((V.cadre ? 1 : 0) === OPTS.indexOf(o)) + '"><span class="k">' + o[1] + '</span><span class="t">' + o[2] + '</span><span class="d">' + o[3] + '</span></a>';
-  }).join('');
-  function close() {
-    box.hidden = true;
-    if (/[?&]choix\b/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]choix\b/, '').replace(/^&/, '?') + location.hash);
-  }
-  box.querySelector('.x').addEventListener('click', close);
-  document.getElementById('choix-demo').addEventListener('click', function () { close(); if (window.__cleoDemo) window.__cleoDemo(); });
-  box.addEventListener('click', function (e) { if (e.target === box) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
-  window.__cleoChoix = function () { box.hidden = false; box.querySelector('.x').focus(); };
-  if (/[?&]choix\b/.test(location.search)) window.__cleoChoix();
-})();
 </script>
 <script src="{{PRE}}assets/data/cleo-data.js"></script>
+<script src="{{PRE}}assets/data/catalogue.js"></script>
+<script src="{{PRE}}assets/js/nancy.js"></script>
 <script src="{{PRE}}assets/js/profil.js"></script>
 <script>/* Mini-moteur : affiche les pages de assets/pages/ (gabarits {{ }}, sc-for, sc-if, onClick, ref), chargées à la demande.
    Les gabarits sont en français ; en anglais, le texte et les attributs aria-label, alt, placeholder et title passent par le dictionnaire de la page. */
@@ -256,6 +238,7 @@
   }
   function show(name, hash, replace) {
     window.__cleoPage = name;
+    if (current && window.__endDemo) window.__endDemo();
     if (current) { current.dead = true; current.logic.dispose(); }
     root.innerHTML = '';
     window.__dcHash = hash || '';
@@ -330,6 +313,10 @@
     go(FILE[name] ? name : ORDER[0], route ? '' : anchor, true);
   }
   window.addEventListener('popstate', followLocation);
+  window.addEventListener('storage', function(e) {
+    if ((e.key === 'cleo-profil' || !e.key) && current && current.name !== ORDER[0])
+      go(window.CleoProfil.done() ? current.name : ORDER[0], '', true);
+  });
   followLocation();
   window.__go = go;
 })();

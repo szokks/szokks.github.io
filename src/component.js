@@ -40,6 +40,29 @@ class DCLogic {
     this.state = Object.assign({}, this.state, update);
     if (this.__schedule) this.__schedule();
   }
+  setLang(lang) {
+    window.__cleoLang = lang;
+    try { sessionStorage.setItem('cleo-lang',lang); } catch (_) {}
+    this.setState({lang});
+  }
+  comparator() {
+    const P = window.CleoProfil, p = P.get(), en = this.state.lang === 'en';
+    const T = (fr,eng) => en ? eng : fr;
+    const money = n => P.euro(n/100,en);
+    const refresh = fn => { P.update(fn); this.setState({}); };
+    const s = P.summary(p,en);
+    return {
+      P,p,s,en,T,money,refresh,
+      volatile:P.volatile(),storageAlert:T('Stockage indisponible. Une actualisation effacera tes choix.','Storage unavailable. Reloading will clear your selections.'),
+      ...this.pmVals(), toTop:this.bindTop,
+      pickEn:()=>this.setLang('en'), pickFr:()=>this.setLang('fr'),
+      enPressed:String(en), frPressed:String(!en),
+      frBg:en?'transparent':'#FCF5ED', enBg:en?'#FCF5ED':'transparent',
+      frFg:en?'#9DBDB8':'#04201F', enFg:en?'#04201F':'#9DBDB8',
+      budget:P.euro(p.logement.budget,en), rent:s.home ? P.euro(s.home.rent,en) : T('Non choisi','Not selected'),
+      total:money(s.total), rest:money(s.rest), partial:s.partial,
+    };
+  }
   motion() {
     return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
   }
