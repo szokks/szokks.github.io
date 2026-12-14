@@ -35,6 +35,29 @@
 <link rel="preload" href="assets/pages/main.js" as="script">
 </head>
 <body>
+<div id="fond" aria-hidden="true"><i></i><i></i><i></i><b class="points"></b><b class="glyphes"></b><b class="balayage"></b></div>
+<script>
+/* Arrière-plan animé commun à toutes les pages : halos, grille de points et champ de glyphes qui monte lentement.
+   Le motif de glyphes est dessiné une fois (tuile de 480 px) puis déplacé en CSS, sans travail par image. */
+(function () {
+  var fond = document.getElementById('fond');
+  if (window.__cleoView.cadre) { fond.remove(); return; }
+  function tuile() {
+    var T = 480, r = Math.min(2, window.devicePixelRatio || 1), c = document.createElement('canvas');
+    c.width = c.height = T * r;
+    var g = c.getContext('2d'); if (!g) return;
+    g.scale(r, r); g.font = '13px "JetBrains Mono", ui-monospace, monospace'; g.textBaseline = 'top';
+    var G = '.·:+*×', seed = 7;
+    function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
+    for (var y = 0; y < T; y += 20) {
+      var k = rnd(); g.fillStyle = k < 0.15 ? '#FF8243' : (k < 0.45 ? '#2A9D8F' : '#1E7F74');
+      for (var x = 0; x < T; x += 8) if (rnd() < 0.045) g.fillText(G[Math.floor(rnd() * G.length)], x, y);
+    }
+    fond.style.setProperty('--glyphes', 'url(' + c.toDataURL() + ')');
+  }
+  if (document.fonts && document.fonts.load) document.fonts.load('13px "JetBrains Mono"').then(tuile, tuile); else tuile();
+})();
+</script>
 <div id="app" tabindex="-1"></div>
 <div id="load-error" role="alert" hidden>
   <span></span> <button type="button"></button>

@@ -1,7 +1,26 @@
 /* Polices hébergées sur le site */
 @font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(assets/fonts/JetBrainsMono-400.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:700;font-display:swap;src:url(assets/fonts/JetBrainsMono-700.woff2) format('woff2')}
-html,body{margin:0;background:#04201F}
+html,body{margin:0}
+html{background:#04201F}
+
+/* Arrière-plan animé commun (voir src/index.html) : derrière toutes les pages, fixe pendant le défilement */
+#fond{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;pointer-events:none}
+#fond i,#fond b{position:absolute;display:block}
+#fond i{border-radius:50%}
+#fond i:nth-child(1){width:60vw;height:60vw;left:-14vw;top:-12vh;background:radial-gradient(circle,rgba(42,157,143,.2),rgba(42,157,143,0) 65%);animation:fondA 24s ease-in-out infinite alternate}
+#fond i:nth-child(2){width:46vw;height:46vw;right:-12vw;top:34vh;background:radial-gradient(circle,rgba(255,130,67,.12),rgba(255,130,67,0) 65%);animation:fondB 21s ease-in-out infinite alternate}
+#fond i:nth-child(3){width:40vw;height:40vw;left:22vw;bottom:-16vw;background:radial-gradient(circle,rgba(255,200,88,.08),rgba(255,200,88,0) 65%);animation:fondA 28s ease-in-out infinite alternate-reverse}
+#fond .points{left:0;right:0;top:-28px;bottom:0;background-image:radial-gradient(circle,rgba(92,196,181,.2) 1.2px,transparent 1.6px);background-size:28px 28px;animation:fondGrille 6s linear infinite,fondPouls 5s ease-in-out infinite alternate}
+#fond .glyphes{left:0;right:0;top:0;height:calc(100% + 480px);background-image:var(--glyphes,none);background-size:480px 480px;opacity:.26;animation:fondMonte 90s linear infinite}
+#fond .balayage{left:0;right:0;top:0;height:140px;background:linear-gradient(transparent,rgba(255,200,88,.05),transparent);animation:fondBalaye 14s linear infinite}
+@keyframes fondA{to{transform:translate(28vw,30vh)}}
+@keyframes fondB{to{transform:translate(-24vw,-26vh)}}
+@keyframes fondGrille{to{transform:translateY(28px)}}
+@keyframes fondPouls{from{opacity:.35}to{opacity:.85}}
+@keyframes fondMonte{to{transform:translateY(-480px)}}
+@keyframes fondBalaye{from{transform:translateY(-140px)}to{transform:translateY(100vh)}}
+@media (prefers-reduced-motion: reduce){#fond *{animation:none!important}}
 
 #app:focus { outline: none; }
 #proto-nav { display: none; }

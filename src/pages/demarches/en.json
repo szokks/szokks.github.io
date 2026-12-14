@@ -31,7 +31,6 @@
  "Demande de partenariat": "Partnership request",
  "Agence, propriétaire, fournisseur d’énergie, assureur, banque : propose tes offres aux jeunes qui s’installent à Nancy.": "Letting agency, landlord, energy provider, insurer, bank: offer your deals to young people moving to Nancy.",
  "Envoyer une demande": "Send a request",
- "Tes démarches, dans l'ordre.": "Your moving checklist",
  "Clé de progression : {{ done }} démarches sur 8": "Progress key: {{ done }} of 8 tasks",
  "Commissions de Cléo": "Cléo’s commissions",
  "Voir la commission que touche Cléo": "See the commission Cléo earns",
@@ -77,5 +76,7 @@
  "Progression": "Progress",
  "Note": "Rating",
  "Remonter en haut de la page · Back to top": "Back to top",
- "Haut de page · Top": "Back to top"
+ "Haut de page · Top": "Back to top",
+ "Accueil": "Home",
+ "Tes démarches, dans l’ordre.": "Your moving checklist"
 }

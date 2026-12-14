@@ -65,26 +65,25 @@ button, a { touch-action: manipulation; }
   .personas-grille, .trois-cartes { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Accueil : le texte détermine la hauteur, le panorama reste sous les actions. */
+/* Accueil : l'image d'ouverture occupe tout l'écran visible, sous la barre du haut (et au-dessus de la barre d'onglets).
+   Le dessin (assets/js/nancy.js) remplit le bloc ; son ciel devient transparent en haut et laisse voir l'arrière-plan animé.
+   --place : hauteur réservée sous le texte pour les toits, calculée par le dessin selon l'échelle des pixels. */
 .hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 45%, #0c3c38, transparent 68%), var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 77px);
+  min-height: calc(100svh - 77px);
 }
-.hero::before {
-  content: '';
-  position: absolute;
-  top: 0; right: 0; bottom: 0; left: 0;
-  z-index: 0;
-  opacity: .53;
-  background-image: radial-gradient(circle, #68cdb8 1px, transparent 1.5px),
-                    radial-gradient(circle, #ffc858 1px, transparent 1.6px),
-                    radial-gradient(circle, #419e90 1px, transparent 1.5px);
-  background-position: 20px 15px, 74px 36px, 0 12px;
-  background-size: 173px 141px, 309px 215px, 97px 117px;
-  -webkit-mask-image: linear-gradient(90deg, black, transparent 36%, transparent 64%, black);
-  mask-image: linear-gradient(90deg, black, transparent 36%, transparent 64%, black);
+.hero .panorama { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; image-rendering: pixelated; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+.hero .hero-titre { padding-bottom: var(--place, 34vh); }
+@media (max-width: 1099px) {
+  .hero { min-height: calc(100vh - 77px - 72px); min-height: calc(100svh - 77px - 72px - env(safe-area-inset-bottom)); }
+}
+@media (max-width: 699px) {
+  .hero { min-height: calc(100vh - 65px - 72px); min-height: calc(100svh - 65px - 72px - env(safe-area-inset-bottom)); }
 }
 .hero-titre { position: relative; z-index: 1; text-align: center; padding: clamp(36px, 5vw, 80px) var(--gutter) 0; }
 .city { display: inline-flex; align-items: center; margin: 0 0 18px; font: 13px 'JetBrains Mono', monospace; color: var(--mint); letter-spacing: .06em; text-transform: uppercase; }
@@ -206,14 +205,12 @@ button, a { touch-action: manipulation; }
 #choix-demo svg { margin:0 10px 0 0; }
 .preview { margin:14px 0 0; font-size:15px; }
 .preview a { display:inline-block; padding:8px 14px; color:var(--mint); text-underline-offset:4px; }
-.panorama { display:block; width:100%; height:clamp(246px,27vw,540px); object-fit:cover; object-position:center bottom; image-rendering:pixelated; margin-top:-28px; -webkit-mask-image:linear-gradient(transparent,black 22%); mask-image:linear-gradient(transparent,black 22%); }
 .review-title { font-size:clamp(32px,4vw,64px); letter-spacing:-.045em; line-height:1.06; margin:18px 0; }
 .review-copy { max-width:680px; font-size:18px; line-height:1.6; color:var(--muted); }
 .page-intro progress { width:100%; accent-color:#ffc858; }
 @media(max-width:699px) {
   .preview a[href*="vue"] { display:none; }
   .preview { margin-top:2px; }
-  .panorama { height:clamp(204px,54vw,300px); margin-top:-12px; }
 }
 
 /* Résultats et contrats */
@@ -287,5 +284,12 @@ button, a { touch-action: manipulation; }
   .hero-lead { margin-top:14px; }
   .hero-actions { margin-top:14px; }
   .preview { margin-top:4px; }
-  .panorama { height:clamp(245px,40vh,360px); }
+}
+
+/* Démarches : en-tête aligné sur les autres pages, trois colonnes visibles sans défilement sur grand écran */
+#app .page-intro { max-width: 1280px; padding-left: var(--gutter); padding-right: var(--gutter); box-sizing: content-box; }
+#app .page-intro .eyebrow { margin: 0; font: 13px/1.5 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; }
+@media (min-width: 1100px) {
+  .tasks > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: auto; max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter) !important; box-sizing: content-box; align-items: start; }
+  .tasks section { min-width: 0; }
 }

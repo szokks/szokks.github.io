@@ -165,7 +165,7 @@ def mobile(prop, val):
         n = _px(v); return '20px' if n is not None and n > 32 else None
     if prop in ('gap', 'column-gap'):
         parts = v.split()
-        if all(_px(x) is not None for x in parts) and any(_px(x) > 28 for x in parts): return ' '.join(str(min(_px(x), 20)).rstrip('0').rstrip('.') + 'px' for x in parts)
+        if all(_px(x) is not None for x in parts) and any(_px(x) > 28 for x in parts): return ' '.join('%gpx' % min(_px(x), 20) for x in parts)
         return None
     return None
 
