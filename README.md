@@ -28,7 +28,7 @@ Ouvrir [le site local](http://localhost:8000/). Les fichiers générés sont ver
 
 - `src/index.html` contient la navigation, les routes, le chargement à la demande et le rendu des gabarits.
 - `src/component.js` regroupe le comportement partagé des pages, les thèmes, le menu de profil, le défilement et le nettoyage des écouteurs.
-- `src/nav.html` et `src/logo.svg` sont partagés entre les pages. Le chat en pixel art du balcon remplace le C dans le logo animé.
+- `src/nav.html` et `src/logo.svg` sont partagés entre les pages. La clé bleue du logo est animée par CSS. La mascotte en pixel art de `assets/img/chat.svg` sert aussi d’icône d’onglet.
 - `src/profile-menu.html` et `src/choix.html` contiennent les interfaces communes.
 - `src/pages/<page>/` contient le gabarit français, les traductions anglaises, le script, les styles d’origine et les métadonnées de chaque page.
 - `src/css/base.css` et `src/css/responsive.css` sont intégrés à `assets/css/app.css`. Les règles manuelles viennent après les classes calculées par `tools/build.py`.
