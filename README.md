@@ -1,14 +1,16 @@
 # Cléo · prototype étudiant
 
-[Ouvrir Cléo](https://szokks.github.io/) · [Vue téléphone](https://szokks.github.io/?vue=mobile) · [Visite guidée](https://szokks.github.io/?demo)
+[Ouvrir Cléo](https://szokks.github.io/) · [Vue téléphone](https://szokks.github.io/?vue=mobile) · [Mes aides](https://szokks.github.io/#/Aides)
 
-Une interface commune pour ordinateur, tablette et téléphone. Dès 1 100 px, le menu se trouve dans l’en-tête. En dessous, les quatre pages se trouvent dans la barre du bas. Le bouton du profil permet de configurer ou modifier le parcours. La démonstration est accessible dès l’accueil. Sans préférences validées, les autres pages ouvrent le profil puis reprennent la page demandée après enregistrement. L’exemple d’Inès préremplit le formulaire sans le valider.
+Une interface commune pour ordinateur, tablette et téléphone. Dès 1 100 px, le menu se trouve dans l’en-tête. En dessous, les cinq pages se trouvent dans la barre du bas. Le bouton du profil permet de configurer ou modifier le parcours. Le bouton « Voir le profil d’Inès » ouvre un aperçu. « Tester avec Inès » crée un profil temporaire en mémoire. Quitter le test ou recharger la page rétablit le profil et le brouillon personnels. Logement, Contrats et Démarches demandent un profil valide.
+
+Les 24 fiches bilingues de la rubrique Aides sont accessibles sans inscription. Les critères facultatifs servent à classer les dispositifs, les organismes confirment les droits. Les favoris et les réponses sont temporaires en visite libre et en mode test. Avec un profil enregistré, ils restent dans ce navigateur. Vérifier les barèmes, notamment le Smic et les tarifs locaux, dans `src/pages/aides/script.js` avant de mettre à jour les fiches.
 
 Les 35 annonces et les 24 offres du relevé de décembre 2026 sont dans `assets/data/catalogue.js`. Les identifiants enregistrés sont indépendants du classement. Le loyer est plafonné au plus petit montant entre budget et loyer maximal. Les logements au mobilier inconnu ne sont visibles qu’avec « Peu importe ». Les trajets sont facultatifs et estimés à vol d’oiseau depuis les coordonnées du catalogue, sans calcul d’itinéraire.
 
 Dans chaque catégorie, le budget utilise le choix explicite, à défaut le contrat détenu, puis la suggestion. Les prestations incluses et les tarifs inconnus sont exclus. Les montants sont additionnés en centimes. Le montant mensuel de Nickel est arrondi à 2,08 € pour 25 € par an. Les simulations d’électricité utilisent 1 100 kWh par an. Les avis sont calculés localement. Au bas de la page Démarches, le volet facultatif estime 20 à 40 € de commission brute par nouveau contrat sélectionné via Cléo (assurance, électricité, internet ou mobile). Les choix en direct et les contrats conservés sont exclus. Cette fourchette est une hypothèse de démonstration inspirée des ordres de grandeur [évoqués par Papernest en 2019](https://www.latribune.fr/technos-medias/innovation-et-start-up/la-croissance-folle-de-papernest-la-startup-qui-simplifie-les-demenagements-810237.html). Aucune rémunération n’est acquise.
 
-Les 30 annonces supplémentaires renvoient vers LocService. Chaque galerie utilise cinq photos hébergées par LocService, chargées à la demande. Les annonces et les images peuvent disparaître. Une illustration générique en pixel art prend le relais en cas d’erreur. Les coordonnées de quartier sont approximatives.
+Les 30 annonces supplémentaires renvoient vers LocService. Chaque galerie utilise cinq photos hébergées par LocService, chargées à la demande. Les annonces et les images peuvent disparaître. Une illustration générique en pixel art prend le relais en cas d’erreur. Les coordonnées de quartier sont approximatives. Le champ `published` est réservé à la date de publication fournie par l’annonceur. Sinon, la fiche indique la date du relevé `catalogued` et, si disponible, l’ancienneté estimée par l’annonceur à cette date.
 
 ## Développement
 

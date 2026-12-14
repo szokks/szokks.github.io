@@ -45,7 +45,7 @@
  "Politique de confidentialité": "Privacy policy",
  "Conditions d'utilisation": "Terms of use",
  "Éditeur.": "Publisher.",
- "Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.": "Cléo, a fictional student project created for the Master LEA at the Université de Lorraine (Nancy) by the Cléo team.",
+ "Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.": "Cléo is a student project by the Cléo team on the Master LEA programme at the Université de Lorraine in Nancy.",
  "Hébergement.": "Hosting.",
  "GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.": "GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
  "Intermédiation en assurance.": "Insurance intermediation.",
@@ -76,5 +76,10 @@
  "Seules les nouvelles offres d’assurance, d’électricité, d’internet et de mobile choisies via Cléo sont comptées. Les contrats conservés, les suggestions, les souscriptions en direct, le logement et la banque sont exclus.": "Only new insurance, electricity, broadband and mobile plans selected through Cléo count. Existing plans, suggestions, direct sign-ups, housing and banking are excluded.",
  "Repère historique · Papernest dans La Tribune (2019) ↗": "Historical reference · Papernest in La Tribune (2019, in French) ↗",
  "Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.": "Your profile stays in this browser. Select “Edit my profile” to update or delete it. To contact the team, select “Leave a review” in the profile menu.",
- "Choisis « Laisser un avis » dans le menu du profil pour écrire à l’équipe.": "Choose “Leave a review” in the profile menu to contact the team."
+ "Choisis « Laisser un avis » dans le menu du profil pour écrire à l’équipe.": "Choose “Leave a review” in the profile menu to contact the team.",
+ "Aides": "Support",
+ "Profil test · Inès": "Demo profile · Inès",
+ "Quitter le test": "Exit demo",
+ "L’AVIS DE CLÉO - (IA)": "CLÉO’S ADVICE - (AI)",
+ "Voir mes aides →": "Explore student support →"
 }

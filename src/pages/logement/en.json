@@ -43,7 +43,6 @@
  "Politique de confidentialité": "Privacy policy",
  "Conditions d'utilisation": "Terms of use",
  "Éditeur.": "Publisher.",
- "Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par Abdoul Karim Kante, Francesca Russo, Arianna Usai et Marco Vergon Kowalska.": "Cléo, a fictional student project created for the Master LEA at the Université de Lorraine (Nancy) by Abdoul Karim Kante, Francesca Russo, Arianna Usai and Marco Vergon Kowalska.",
  "Hébergement.": "Hosting.",
  "GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.": "GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
  "Intermédiation en assurance.": "Insurance intermediation.",
@@ -79,5 +78,9 @@
  "Cléo tient compte de tes critères et compare les prix mensuels.": "Cléo uses your preferences and compares monthly prices.",
  "Les profils sont fictifs. Vérifie les loyers et tarifs de décembre 2026 auprès des annonceurs et fournisseurs.": "The profiles are fictional. Check December 2026 rents and prices with advertisers and providers.",
  "Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.": "Your profile stays in this browser. Select “Edit my profile” to update or delete it. To contact the team, select “Leave a review” in the profile menu.",
- "Choisis « Laisser un avis » dans le menu du profil pour écrire à l’équipe.": "Choose “Leave a review” in the profile menu to contact the team."
+ "Choisis « Laisser un avis » dans le menu du profil pour écrire à l’équipe.": "Choose “Leave a review” in the profile menu to contact the team.",
+ "Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.": "Cléo is a student project by the Cléo team on the Master LEA programme at the Université de Lorraine in Nancy.",
+ "Aides": "Support",
+ "Profil test · Inès": "Demo profile · Inès",
+ "Quitter le test": "Exit demo"
 }

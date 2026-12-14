@@ -20,8 +20,8 @@
       contrats: { assurance: {}, energie: {}, internet: {}, mobile: {}, banque: {} } };
   }
   function merge(a, b) { var o = JSON.parse(JSON.stringify(a)); for (var k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) o[k] = Object.assign({}, o[k] || {}, b[k]); else o[k] = b[k]; } return o; }
-  function loadDraft() { var d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT) || 'null'); } catch (e) {} var p = P.get(); return merge(blank(), d ? Object.assign(d, { picks:p && p.picks, withC:p && p.withC, home:p && p.home, tasks:p && p.tasks }) : (p || {})); }
-  function saveDraft() { try { sessionStorage.setItem(DRAFT, JSON.stringify(data)); } catch (e) {} }
+  function loadDraft() { if(P.testing()) return merge(blank(),P.get()); var d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT) || 'null'); } catch (e) {} var p = P.get(); return merge(blank(), d ? Object.assign(d, { picks:p && p.picks, withC:p && p.withC, home:p && p.home, tasks:p && p.tasks }) : (p || {})); }
+  function saveDraft() { if(preview || P.testing()) return; try { sessionStorage.setItem(DRAFT, JSON.stringify(data)); } catch (e) {} }
   function getPath(path) { var o = data; path.split('.').forEach(function (k) { o = o == null ? o : o[k]; }); return o; }
   function setPath(path, v) { var ks = path.split('.'), o = data; for (var i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null) o[ks[i]] = {}; o = o[ks[i]]; } o[ks[ks.length - 1]] = v; saveDraft(); }
 
@@ -141,7 +141,7 @@
   var box = document.createElement('div'); box.id = 'cfg'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'cfg-title');
   mountPoint().appendChild(box);
-  var data = loadDraft(), step = 0, saved = false, lastFocus = null, wanted = null;
+  var preview = false, data = loadDraft(), step = 0, saved = false, lastFocus = null, wanted = null;
 
   // ---------- rendu ----------
   function q(item) {
@@ -172,7 +172,8 @@
       const other = now && now.id.endsWith('-other') ? '' : '<option value="'+k+'-other">'+T('Autre offre hors catalogue','Other plan outside the catalogue')+'</option>';
       field = '<div class="row"><select id="'+id+'" data-plan="'+k+'" aria-label="'+esc(catName(k))+'"><option value="">'+T('Aucun contrat','No current plan')+'</option>'+options+other+'</select></div>';
     }
-    const detail = g.skip ? g.text : now ? plan(now)+' — '+g.advice(now) : T('Aucun contrat. ', 'No current plan. ')+g.text;
+    const detail = g.skip ? g.text : (now ? plan(now) : T('Aucun contrat','No current plan'))+
+      (preview ? '' : T(' · Avis de Cléo - (IA) · ',' · Cléo’s advice - (AI) · ')+(now ? g.advice(now) : g.text));
     return '<div class="ct"><img src="'+(window.__cleoBase || '')+'assets/img/'+ICON[k]+'.webp" alt=""><h3>'+esc(catName(k))+'</h3>'+field+
       '<p class="rec" aria-live="polite" data-rec="'+k+'">'+esc(detail)+'</p></div>';
   }
@@ -187,12 +188,22 @@
   function recapStep() {
     var t = data.toi, l = data.logement, dash = '—';
     var cells = [
-      [T('PRÉNOM', 'NAME'), t.prenom || dash], [T('SITUATION', 'SITUATION'), t.situation ? label('toi.situation', t.situation) : dash],
+      [T('PRÉNOM', 'NAME'), t.prenom || dash],
+      [T('ÂGE','AGE'), t.age ? t.age+T(' ans',' years old') : dash],
+      [T('BOURSE CROUS','CROUS GRANT'),label('toi.boursier',t.boursier)||dash],
+      [T('GARANT','GUARANTOR'),label('toi.garant',t.garant)||dash],
+      [T('EMMÉNAGEMENT','MOVE-IN'),t.date ? new Date(t.date+'T12:00:00').toLocaleDateString(en?'en-GB':'fr-FR'):dash], [T('SITUATION', 'SITUATION'), t.situation ? label('toi.situation', t.situation) : dash],
       [T('BUDGET', 'BUDGET'), l.budget ? P.euro(+l.budget, en) + T(' / mois', ' / month') : dash], [T('LOYER MAX', 'MAX RENT'), l.loyer ? P.euro(+l.loyer, en) : dash],
       [T('LOGEMENT', 'HOME'), l.type ? label('logement.type', l.type) : dash], [T('MEUBLÉ', 'FURNISHED'),label('logement.meuble',l.meuble)], [T('DESTINATION','DESTINATION'),l.destination || dash], [T('TRAJET', 'COMMUTE'), l.minutes ? l.minutes + ' min' + (l.mode ? ', ' + label('logement.mode', l.mode).toLowerCase() : '') : dash]
     ];
-    var h = '<p class="lead">'+T('Vérifie tes critères et tes contrats avant d’enregistrer.', 'Review your preferences and current plans before saving.')+'</p>';
+    for (const item of STEPS[2].q) {
+      const value = getPath(item[1]);
+      const names = (Array.isArray(value)?value:[value]).filter(Boolean).map(v=>label(item[1],v));
+      if(names.length) cells.push([T(item[2],item[3]),names.join(', ')]);
+    }
+    var h = preview ? '<div class="ines-intro"><img class="px" alt="" src="'+(window.__cleoBase||'')+'assets/img/eb742a3be4e6.webp"><p>'+T('Inès, 19 ans, arrive d’Épinal pour sa première année de licence à Nancy. Teste le site avec ses choix fictifs. Aucune saisie nécessaire.','Inès is 19 and moving from Épinal to Nancy for her first year at university. Try the site with her fictional profile. No personal details needed.')+'</p></div><p class="lead">'+T('Son profil est temporaire. Tes données personnelles et ton brouillon restent intacts. Recharge la page ou quitte le test pour revenir à ton profil.', 'Her profile is temporary. Your own profile and draft stay untouched. Reload or exit the demo to return to your profile.')+'</p>' : '<p class="lead">'+T('Vérifie tes critères et tes contrats avant d’enregistrer.', 'Review your preferences and current plans before saving.')+'</p>';
     h += '<dl class="sum">' + cells.map(function (c) { return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>';
+    h += '<h3>'+T('Contrats actuels','Current plans')+'</h3>';
     h += CATS.map(k => contractsRow(k,true)).join('');
     return h;
   }
@@ -208,10 +219,10 @@
   function render(focusSel) {
     en = lang() === 'en';
     var s = STEPS[step], last = STEPS.length - 1;
-    var title = saved ? T('Profil enregistré', 'Profile saved') : step === 0 ? T('Configure ton profil', 'Set up your profile') : T(s.fr, s.en);
-    var h = '<div class="box"><header><p class="tag">' + T('CONFIGURATEUR CLÉO', 'CLÉO PROFILE') + (saved ? '' : ' · ' + T('ÉTAPE ', 'STEP ') + (step + 1) + '/' + STEPS.length) + '</p>' +
+    var title = preview ? T('Le profil d’Inès','Inès’s profile') : saved ? T('Profil enregistré', 'Profile saved') : step === 0 ? T('Configure ton profil', 'Set up your profile') : T(s.fr, s.en);
+    var h = '<div class="box"><header><p class="tag">' + T('CONFIGURATEUR CLÉO', 'CLÉO PROFILE') + (saved || preview ? '' : ' · ' + T('ÉTAPE ', 'STEP ') + (step + 1) + '/' + STEPS.length) + '</p>' +
       '<h2 id="cfg-title">' + esc(title) + '</h2><button type="button" class="x" data-act="close" aria-label="' + T('Fermer', 'Close') + '">×</button>';
-    if (!saved) h += '<ol class="steps" aria-label="' + T('Étapes du configurateur', 'Set-up steps') + '">' + STEPS.map(function (x, i) {
+    if (!saved && !preview) h += '<ol class="steps" aria-label="' + T('Étapes du configurateur', 'Set-up steps') + '">' + STEPS.map(function (x, i) {
       return '<li><button type="button" data-goto="' + i + '"' + (i === step ? ' aria-current="step"' : '') + (i < step ? ' class="ok"' : '') + '>' + (i < step ? '✓ ' : (i + 1) + '. ') + esc(T(x.fr, x.en)) + '</button></li>';
     }).join('') + '</ol>';
     h += '</header><div class="body">';
@@ -225,17 +236,19 @@
       h += s.q.map(q).join('');
     }
     h += '</div><div class="cfg-error" role="alert"></div><footer>';
-    if (saved) {
-      h += '<button type="button" class="lnk" data-act="clear">' + T('Effacer mon profil', 'Delete my profile') + '</button><span class="sp"></span>' +
+    if (preview) {
+      h += '<button class="btn" type="button" data-act="close">'+T('Retour','Back')+'</button><span class="sp"></span><button class="btn go" type="button" data-act="try">'+T('Tester avec Inès →','Try with Inès →')+'</button>';
+    } else if (saved) {
+      h += '<button type="button" class="lnk" data-act="clear">' + (P.testing()?T('Quitter le test','Exit demo'):T('Effacer mon profil', 'Delete my profile')) + '</button><span class="sp"></span>' +
         '<button type="button" class="btn" data-act="goto" data-page="Logement.dc.html">' + T('Mes logements', 'View homes') + '</button>' +
         '<button type="button" class="btn go" data-act="goto" data-page="Contrats.dc.html">' + T('Voir mes contrats →', 'See my contracts →') + '</button>';
     } else {
-      if (step === 0) h += '<button type="button" class="lnk" data-act="exemple">' + T('Remplir avec le profil d’exemple (Inès)', 'Use the sample profile (Inès)') + '</button>';
+      if (step === 0) h += P.testing() ? '' : '<button type="button" class="lnk" data-act="exemple">' + T('Voir le profil d’Inès', 'View Inès’s profile') + '</button>';
       else h += '<button type="button" class="btn" data-act="prev">← ' + T('Retour', 'Back') + '</button>';
-      if (P.done() && step === 0) h += '<button type="button" class="lnk" data-act="clear">' + T('Effacer mon profil', 'Delete my profile') + '</button>';
+      if (P.done() && step === 0) h += '<button type="button" class="lnk" data-act="clear">' + (P.testing()?T('Quitter le test','Exit demo'):T('Effacer mon profil', 'Delete my profile')) + '</button>';
       h += '<span class="sp"></span>';
       h += step < last ? '<button type="button" class="btn go" data-act="next">' + T('Suivant →', 'Next →') + '</button>'
-        : '<button type="button" class="btn go" data-act="save">' + T('Enregistrer mon profil', 'Save my profile') + '</button>';
+        : '<button type="button" class="btn go" data-act="save">' + (P.testing()?T('Appliquer au test','Apply to demo'):T('Enregistrer mon profil', 'Save my profile')) + '</button>';
     }
     h += '</footer></div><datalist id="cfg-lieux">' + ((window.CLEO_DATA && window.CLEO_DATA.lieux) || []).map(function (l) { return '<option value="' + esc(l.n) + '">'; }).join('') + '</datalist>';
     box.innerHTML = h;
@@ -264,7 +277,12 @@
     else if (act === 'next') { if (!validate(step+1)) return; step = Math.min(STEPS.length - 1, step + 1); render(); box.querySelector('.body').scrollTop = 0; }
     else if (act === 'prev') { step = Math.max(0, step - 1); render(); }
     else if (act === 'save') save(data);
-    else if (act === 'exemple') { data = merge(blank(), P.exemple()); step=1; saveDraft(); render(); }
+    else if (act === 'exemple') { preview=true; data=merge(blank(),P.exemple()); step=4; render(); }
+    else if (act === 'try') {
+      const page=wanted || 'Logement.dc.html';
+      close(); P.startTrial(); window.__go(page);
+    }
+    else if (act === 'clear' && P.testing()) { close(); P.exitTrial(); window.__go('Main.dc.html'); }
     else if (act === 'clear') { P.clear(); try { sessionStorage.removeItem(DRAFT); } catch (x) {} data = blank(); saved = false; step = 0; close(); if (window.__cleoPage !== 'Main.dc.html' && window.__go) window.__go('Main.dc.html'); else refresh(); }
     else if (act === 'goto') { var pg = b.getAttribute('data-page'); wanted = null; close(); if (window.__go) window.__go(pg); }
   });
@@ -338,7 +356,8 @@
     if (p.logement.minutes) p.logement.destination = P.destination(p.logement.destination).n;
     if (p.exemple && p.toi.prenom !== 'Inès') p.exemple = false;
     p.done = true; p.date = new Date().toISOString().slice(0, 10);
-    P.save(p); try { sessionStorage.removeItem(DRAFT); } catch (e) {}
+    P.save(p); if(!P.testing()) try { sessionStorage.removeItem(DRAFT); } catch (e) {}
+    if(P.testing()) { close(); window.__go(window.__cleoPage); return; }
     saved = true;
     if (wanted) { close(); return; }
     if (window.__cleoPage !== 'Main.dc.html') { close(); refresh(); return; }
@@ -347,23 +366,23 @@
   // la page affichée tient compte du nouveau profil
   function refresh() { var pg = window.__cleoPage; if (pg && pg !== 'Main.dc.html' && window.__go) window.__go(pg); }
 
-  function open(at) {
+  function open(at, sample) {
     if (window.__endDemo) window.__endDemo();
     if (!box.hidden) return;
     lastFocus = document.activeElement;
-    saved = false; data = loadDraft();
+    saved = false; preview = !!sample; data = preview ? merge(blank(),P.exemple()) : loadDraft();
     step = typeof at === 'number' ? at : 0;
     document.documentElement.classList.add('cfg-open');
     box.hidden = false; render();
   }
   function close() {
     document.documentElement.classList.remove('cfg-open');
-    box.hidden = true; box.innerHTML = '';
+    preview = false; box.hidden = true; box.innerHTML = '';
     var go = saved && wanted; wanted = null; saved = false;
     if (go && window.__go) { window.__go(go); return; }
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
   }
 
-  window.CleoConfig = { open, close, require(name) { wanted = name; open(); } };
+  window.CleoConfig = { open, close, preview:()=>open(4,true), require(name) { wanted = name; open(); } };
   if (window.__cleoPending) { var pd = window.__cleoPending; window.__cleoPending = null; pd(); }
 })();

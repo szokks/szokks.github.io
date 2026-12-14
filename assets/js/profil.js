@@ -91,7 +91,13 @@
       .sort((a,b) => a.rent-b.rent || (a.minutes || 0)-(b.minutes || 0));
   }
   let fallback, volatile = false;
+  // Mode d’essai isolé de la sauvegarde et du brouillon personnels.
+  let trial = null;
+  const testing = () => !!trial;
+  function startTrial() { trial = exemple(); }
+  function exitTrial() { trial = null; }
   function get() {
+    if (trial) return JSON.parse(JSON.stringify(trial));
     if (!volatile) try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
     return fallback || null;
   }
@@ -110,19 +116,25 @@
       if (p.picks[k] && !group(k,p,false).picked) { delete p.picks[k]; delete p.withC[k]; }
     }
     if (!listings(p).some(h => h.id === p.home)) delete p.home;
+    if (trial) {
+      trial = JSON.parse(JSON.stringify({...p, exemple:true}));
+      return true;
+    }
     fallback = p;
     try { localStorage.setItem(KEY, JSON.stringify(p)); volatile = false; } catch (_) { volatile = true; }
     return true;
   }
   function done() { const p = get(); return !!(p && p.done && !issue(p)); }
   function clear() {
+    if (trial) { exitTrial(); return; }
     fallback = null;
     try { localStorage.removeItem(KEY); } catch (_) { volatile = true; }
     try { ['cleo-profil-brouillon','cleo-sel','cleo-with'].forEach(k => sessionStorage.removeItem(k)); } catch (_) {}
   }
   function exemple() {
     return { done: true, exemple: true,
-      toi: { prenom: 'Inès', age: 19, situation: 'etudiant', boursier: 'oui', date: '2027-09-01' },
+      toi: { prenom: 'Inès', age: 19, situation: 'etudiant', boursier: 'oui', garant:'parents', date: '2027-09-01' },
+      aides: {level:'licence',abroad:'yes',licence:'yes',gross:'0',moving:'no',sector:'none'},
       logement: { budget: 900, loyer: 500, type: 'studio', meuble: 'oui', destination: 'Campus Lettres et Sciences humaines', mode: 'velo', minutes: 20, adresse: 'Épinal' },
       besoins: { data: 'moyen', etranger: 'non', internet: 'box', energie: 'contrat', banque: ['gratuite'], assurance: 'souscrire' },
       contrats: { mobile: { id: 'mobile-nrjmobile' }, internet: {}, energie: {}, banque: { id: 'banque-boursobank' }, assurance: {} } };
@@ -220,11 +232,11 @@
     save(p);
   }
   window.__cleoGate = function(name) {
-    if (name === 'Main.dc.html' || (name !== 'Profil.dc.html' && done())) return true;
+    if (name === 'Main.dc.html' || name === 'Aides.dc.html' || (name !== 'Profil.dc.html' && done())) return true;
     const start = () => window.CleoConfig.require(name === 'Profil.dc.html' ? null : name);
     if (window.CleoConfig) start(); else window.__cleoPending = start;
     return false;
   };
-  window.CleoProfil = { get, save, update, clear, done, exemple, issue, listings, destination, owned, included, group, summary,
+  window.CleoProfil = { startTrial, exitTrial, testing, get, save, update, clear, done, exemple, issue, listings, destination, owned, included, group, summary,
     euro, rate, CAT_NAMES, volatile: () => volatile };
 })();

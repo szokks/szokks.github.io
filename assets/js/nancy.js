@@ -203,6 +203,70 @@ window.drawNancy = function(canvas) {
       for(let k=0;k<6;k++)rect(u+rand(2*a)-a,v+rand(a)-a,1+rand(4),2,rand(3)?'#16605a':'#317b6e');
     }
   }
+  // Ferronnerie de la place Stanislas : volutes, couronne et bouquets de lanternes.
+  function lamour(){
+    const metal='#090f1e',bronze='#ae5724',gold='#ffb039',glint='#fff19a';
+    const x=w,y=ledge;
+    const s=Math.min(h/235,w/(narrow?340:510),1.55);
+    const target=ctx, gate=document.createElement('canvas');
+    gate.width=80; gate.height=128;
+    ctx=gate.getContext('2d');
+    function gild(u,v,a,b){
+      rect(u,v,a,b,metal);rect(u+1,v+1,a-2,b-1,bronze);
+      rect(u+1,v+b-2,a-2,2,gold);rect(u+2,v+b-1,Math.max(1,a-4),1,glint);
+    }
+    function curl(u,v,r,side=1){
+      for(let i=0;i<=50;i++){
+        const a=i*.14,d=r*(1-i/59);
+        const xx=u+side*d*cos(a),yy=v+d*sin(a);
+        rect(xx-1,yy-1,3,3,metal);rect(xx,yy,1,1,i%9<3?glint:gold);
+      }
+    }
+    function lily(u,v){
+      for (const d of [-1,1]){
+        line(u,v+1,u+4*d,v+5,bronze,2);line(u,v+2,u+4*d,v+5,gold);
+        rect(u+4*d,v+4,1,2,glint);
+      }
+      ellipse(u,v+6,1,3,gold);rect(u,v+6,1,3,glint);gild(u-2,v,5,3);
+    }
+    function lantern(u,v){
+      let halo=ctx.createRadialGradient(u,v+9,1,u,v+9,19);
+      halo.addColorStop(0,'#ffba43aa');halo.addColorStop(1,'#ff9b2900');
+      rect(u-19,v-10,38,38,halo);
+      rect(u-4,v+2,9,11,metal);rect(u-5,v+6,11,8,metal);
+      rect(u-3,v+4,7,9,'#ffad33');rect(u-2,v+5,4,8,'#fffaaf');rect(u+2,v+4,1,9,bronze);
+      gild(u-6,v+13,13,3);rect(u-4,v+16,9,2,metal);rect(u-2,v+18,5,2,metal);
+      rect(u,v+19,1,4,gold);rect(u-1,v+20,3,1,glint);gild(u-4,v,9,4);
+    }
+    for(let j=0;j<48;j+=5){
+      rect(j,0,2,60,metal);rect(j,42,1,9,gold);
+      if(j%10===0)lily(j,59);
+      curl(j+2,35,3);
+    }
+    for(let i=0;i<3;i++){
+      const u=i*16+4;
+      curl(u,50,7);curl(u+7,51,6,-1);curl(u,17,8,-1);
+    }
+    for(const v of [8,26,40,58])gild(0,v,47,4);
+    for(let i=0;i<46;i++) {
+      const v=63+round(12*Math.cos(i/29));
+      rect(i,v,1,4,metal);rect(i,v+2,1,1,gold);
+    }
+    curl(9,69,8,-1);curl(21,66,6);lily(4,76);lily(19,72);
+    rect(39,0,10,95,metal);rect(40,0,1,92,gold);rect(46,0,1,92,bronze);
+    for(const v of [2,10,38,58,62,76,90])gild(36,v,16,4);
+    for(const d of [-1,1]){
+      curl(44+9*d,77,8,-d);curl(44+6*d,64,5,d);
+      line(44,78,44+14*d,88,metal,3);line(44,80,44+14*d,90,gold);
+      lantern(44+14*d,88);
+    }
+    lily(44,48);lantern(44,96);
+    ctx=target;ctx.save();
+    ctx.translate(x,y);ctx.scale(-1,-1);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(gate,0,0,round(gate.width*s),round(gate.height*s));
+    ctx.restore();
+  }
   function balcony() {
     front=layer();
     // Branches qui encadrent la vue.
@@ -221,6 +285,7 @@ window.drawNancy = function(canvas) {
     }
     rect(0,ledge,w,5,night);rect(0,ledge,w,1,'#c36d53');rect(0,ledge+3,w,1,teal);
     for(let x=0;x<w;x+=90){rect(x,ledge-1,4,h-ledge,night);ellipse(x+1,ledge-3,3,3,night);}
+    lamour();
     for(const x of [0,23,48,w-22,w-1]){
       leaves(x,h-10,21);
       for(let i=0;i<15;i++){
@@ -240,7 +305,7 @@ window.drawNancy = function(canvas) {
     seed=9851;stars=[];windows=[];
     narrow=w/h<1.12;
     horizon=round(h*(narrow?.795:.737));
-    ledge=round(h*.925);cat=round(w*.78);
+    ledge=round(h*.925);cat=round(w*(narrow?.68:.76));
     sunX=round(w*(narrow?.715:.765));sunY=horizon-round(h*.129);
     radius=Math.max(10,round(Math.min(h*.084,w*.078)));
     sunset();
@@ -269,8 +334,9 @@ window.drawNancy = function(canvas) {
     line(x-7,y-31,x-9,y-24,coral);line(x-9,y-24,x-7,y-19,coral);
     line(x+3,y-31,x+5,y-23,'#f69467');line(x+5,y-23,x+3,y-17,'#dd805a');
     line(x+3,y-17,x+9,y-11,'#be6956');
-    line(x-6,y-16,x-6,y-6,'#be6956');rect(x-6,y-17,11,2,coral);rect(x-4,y-15,2,2,light);
-    for(let i=0;i<13;i++)rect(x-6-i,y-16+sin((t+i)/4)*i*.2,1,2,coral);
+    line(x-6,y-16,x-6,y-6,'#be6956');rect(x-6,y-17,11,2,'#ff303e');rect(x-4,y-15,2,2,light);
+    for(let i=0;i<13;i++)rect(x-6-i,y-16+sin((t+i)/4)*i*.2,1,2,'#ff3645');
+    rect(x-9,y-18,3,5,'#e51938');rect(x-6,y-17,2,2,'#ff8068');
   }
   let frame=0,visible=false,timer;
   function paint() {
@@ -306,11 +372,21 @@ window.drawNancy = function(canvas) {
     if(visible && !motion.matches && !document.hidden)timer=setInterval(paint,1000/12);
   }
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();});
-  const sizer=new ResizeObserver(build);
+  const bars=[document.querySelector('.topbar'),document.querySelector('#proto-nav'),document.querySelector('.trial')].filter(Boolean);
+  function measure() {
+    const height=bars.reduce((sum,bar)=>sum+bar.getBoundingClientRect().height,0);
+    document.documentElement.style.setProperty('--nav-height',height+'px');
+    document.documentElement.style.setProperty('--top-height',bars[0].getBoundingClientRect().height+'px');
+    build();
+  }
+  const sizer=new ResizeObserver(measure);
+  bars.forEach(bar=>sizer.observe(bar));
   sizer.observe(host);observer.observe(canvas);
   motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
-  build();
+  measure();
   return ()=>{
+    document.documentElement.style.removeProperty('--nav-height');
+    document.documentElement.style.removeProperty('--top-height');
     clearInterval(timer);observer.disconnect();sizer.disconnect();
     motion.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);
   };

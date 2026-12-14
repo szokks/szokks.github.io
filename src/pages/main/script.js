@@ -137,12 +137,15 @@ class Component extends DCLogic {
     }); });
     return {
       steps, stats, personas, activeStep: S[st.step],
+      summary:(st.lang==='en' ?
+        ['Inès, 19 · €900 a month · 20 min by bike','Inès · Furnished studio · €490 a month','Inès · Four contracts · €71.31 a month','Inès · 5 of 8 tasks done'] :
+        ['Inès, 19 ans · 900 €/mois · 20 min à vélo','Inès · Studio meublé · 490 €/mois','Inès · 4 contrats · 71,31 €/mois','Inès · 5 démarches sur 8 terminées'])[st.step],
       show0: st.step === 0, show1: st.step === 1, show2: st.step === 2, show3: st.step === 3,
       n0: roll('900 €', on(0), 0.2), n1: roll('490 €', on(1), 0.2), n2: roll('71,31 €', on(2), 0.2), n3: roll('5/8', on(3), 0.2),
       nb: roll('561,31 €', st.budgetOn, 0.1),
       ...(() => { const on = st.budgetOn, V = [[490, '0px'], [33, '22px'], [23, '18px'], [6, '14px'], [10, '14px']]; const out = {}; let t = 0.2;
         V.forEach(([g, mw], i) => { out['b' + i] = { g: on ? g : 0, mw: on ? mw : '0px', o: on ? 1 : 0, d: t.toFixed(2) }; t += i === 0 ? 0.6 : 0.2; }); return out; })(),
-      tour: () => window.__cleoDemo(),
+      sample: () => window.CleoConfig.preview(),
       scene: el => {
         if (el === this.canvas) return;
         if (this.stopScene) this.stopScene();

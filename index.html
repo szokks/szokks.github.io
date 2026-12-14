@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="assets/img/chat.svg">
 <meta name="theme-color" content="#04201F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -66,6 +67,7 @@
 <a href="Main.dc.html" data-page="Main.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span data-en="Home">Accueil</span></a>
 <a href="Logement.dc.html" data-page="Logement.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg><span data-en="Housing">Logement</span></a>
 <a href="Contrats.dc.html" data-page="Contrats.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span data-en="Contracts">Contrats</span></a>
+<a href="Aides.dc.html" data-page="Aides.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21C10 19 3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-7 11-9 13Z"/><path d="M9 11h6m-3-3v6"/></svg><span data-en="Support">Aides</span></a>
 <a href="Demarches.dc.html" data-page="Demarches.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11 20 2M16 6l3 3M18 4l2 2"/></svg><span data-en="Paperwork">Démarches</span></a>
 </div></nav>
 
@@ -93,172 +95,14 @@
 <script src="assets/data/catalogue.js"></script>
 <script src="assets/js/nancy.js"></script>
 <script src="assets/js/profil.js"></script>
+<script src="src/component.js"></script>
 <script>/* Mini-moteur : affiche les pages de assets/pages/ (gabarits {{ }}, sc-for, sc-if, onClick, ref), chargées à la demande.
    Les gabarits sont en français ; en anglais, le texte et les attributs aria-label, alt, placeholder et title passent par le dictionnaire de la page. */
 (function () {
   if (window.__cleoView.cadre) return;
-  var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Demarches.dc.html'];
-  var FILE = { 'Main.dc.html': 'main', 'Logement.dc.html': 'logement', 'Contrats.dc.html': 'contrats', 'Demarches.dc.html': 'demarches' };
+  var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
+  var FILE = { 'Main.dc.html': 'main', 'Logement.dc.html': 'logement', 'Contrats.dc.html': 'contrats', 'Aides.dc.html': 'aides', 'Demarches.dc.html': 'demarches' };
   var root = document.getElementById('app');
-  /* Comportements partagés par les quatre pages. */
-class DCLogic {
-  constructor(props) {
-    this.props = props || {};
-    this.state = {};
-    this.bindTop = el => {
-      if (el === this.topButton) return;
-      this.topButton = el;
-      el.onclick = () => window.scrollTo({ top: 0, behavior: this.motion() });
-      this.updateTop();
-    };
-    this.updateTop = () => {
-      const button = this.topButton;
-      if (!button) return;
-      const visible = window.scrollY > 480;
-      if (button.__visible === visible) return;
-      button.__visible = visible;
-      button.style.opacity = visible ? '1' : '0';
-      button.style.transform = visible ? 'none' : 'translateY(16px)';
-      button.style.pointerEvents = visible ? 'auto' : 'none';
-      button.tabIndex = visible ? 0 : -1;
-    };
-    this.syncTheme = e => {
-      if (e.key === 'cleo-theme') {
-        window.__cleoTheme = e.newValue || 'dark';
-        this.applyTheme(document, window.__cleoTheme);
-        this.setState({ pmTheme: window.__cleoTheme });
-      }
-    };
-    window.addEventListener('scroll', this.updateTop, { passive: true });
-    window.addEventListener('storage', this.syncTheme);
-  }
-  dispose() {
-    window.removeEventListener('scroll', this.updateTop);
-    window.removeEventListener('storage', this.syncTheme);
-    if (this.componentWillUnmount) this.componentWillUnmount();
-  }
-  setState(change) {
-    const update = typeof change === 'function' ? change(this.state, this.props) : change;
-    this.state = Object.assign({}, this.state, update);
-    if (this.__schedule) this.__schedule();
-  }
-  setLang(lang) {
-    window.__cleoLang = lang;
-    try { sessionStorage.setItem('cleo-lang',lang); } catch (_) {}
-    this.setState({lang});
-  }
-  comparator() {
-    const P = window.CleoProfil, p = P.get(), en = this.state.lang === 'en';
-    const T = (fr,eng) => en ? eng : fr;
-    const money = n => P.euro(n/100,en);
-    const refresh = fn => { P.update(fn); this.setState({}); };
-    const s = P.summary(p,en);
-    return {
-      P,p,s,en,T,money,refresh,
-      volatile:P.volatile(),storageAlert:T('Stockage indisponible. Une actualisation effacera tes choix.','Storage unavailable. Reloading will clear your selections.'),
-      ...this.pmVals(), toTop:this.bindTop,
-      pickEn:()=>this.setLang('en'), pickFr:()=>this.setLang('fr'),
-      enPressed:String(en), frPressed:String(!en),
-      frBg:en?'transparent':'#FCF5ED', enBg:en?'#FCF5ED':'transparent',
-      frFg:en?'#9DBDB8':'#04201F', enFg:en?'#04201F':'#9DBDB8',
-      budget:P.euro(p.logement.budget,en), rent:s.home ? P.euro(s.home.rent,en) : T('Non choisi','Not selected'),
-      total:money(s.total), rest:money(s.rest), partial:s.partial,
-    };
-  }
-  motion() {
-    return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-  }
-  // La capture du pointeur évite les écouteurs globaux. Le tactile reste natif.
-  dragify(el) {
-    if (!el || el.__drag) return;
-    el.__drag = true;
-    let start;
-    el.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a, button, input, label, select')) return;
-      start = { x: e.clientX, left: el.scrollLeft, id: e.pointerId };
-      el.setPointerCapture(e.pointerId);
-    });
-    el.addEventListener('pointermove', e => {
-      if (!start || start.id !== e.pointerId) return;
-      const dx = e.clientX - start.x;
-      if (!start.moved && Math.abs(dx) < 5) return;
-      start.moved = true;
-      el.classList.add('is-dragging');
-      el.scrollLeft = start.left - dx;
-    });
-    el.addEventListener('lostpointercapture', () => {
-      start = null;
-      el.classList.remove('is-dragging');
-    });
-    el.addEventListener('dragstart', e => e.preventDefault());
-  }
-  cleoTheme() { let t = null; try { t = window.localStorage.getItem('cleo-theme'); } catch (e) {} return t || window.__cleoTheme || 'dark'; }
-  applyTheme(doc, t) {
-    try {
-      if (!doc.getElementById('cleo-theme-css')) { const s = doc.createElement('style'); s.id = 'cleo-theme-css'; s.textContent = 'html[data-cleo-theme=light]{filter:invert(1) hue-rotate(180deg);background:#04201F}html[data-cleo-theme=light] img,html[data-cleo-theme=light] video,html[data-cleo-theme=light] canvas,html[data-cleo-theme=light] iframe,html[data-cleo-theme=light] svg[shape-rendering=crispEdges],html[data-cleo-theme=light] svg[viewBox="0 0 3 2"],html[data-cleo-theme=light] svg[viewBox="0 0 60 40"],html[data-cleo-theme=light] .cleo-keep{filter:invert(1) hue-rotate(180deg)}html[data-cleo-theme=contrast]{filter:contrast(1.45) saturate(1.2)}html[data-cleo-theme=contrast] a,html[data-cleo-theme=contrast] button{text-underline-offset:3px}html[data-cleo-theme=contrast] :focus-visible{outline:3px solid #FFE600!important;outline-offset:2px}@keyframes pmIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}'; (doc.head || doc.documentElement).appendChild(s); }
-      doc.documentElement.setAttribute('data-cleo-theme', t);
-    } catch (e) {}
-  }
-  themeDoc(doc) {
-    if (!doc) return;
-    const L = window.__cleoThemeDocs = window.__cleoThemeDocs || [];
-    if (L.indexOf(doc) < 0) L.push(doc);
-    this.applyTheme(doc, this.cleoTheme());
-  }
-  setTheme(t) {
-    try { window.localStorage.setItem('cleo-theme', t); } catch (e) {}
-    window.__cleoTheme = t;
-    (window.__cleoThemeDocs || []).forEach((d) => this.applyTheme(d, t));
-    this.setState({ pmTheme: t });
-  }
-  pmVals() {
-    const st = this.state, en = st.lang === 'en', T = (f, e) => (en ? e : f);
-    const th = this.cleoTheme();
-    const profile = st.pmOpen && window.CleoProfil && window.CleoProfil.get();
-    if (!this.__pm) this.__pm = {
-      pmToggle: () => this.setState({ pmOpen: !this.state.pmOpen, pmView: 'menu', pmNote: '' }),
-      pmClose: () => this.setState({ pmOpen: false, pmNote: '' }),
-      pmBack: () => this.setState({ pmView: 'menu', pmNote: '' }),
-      pmEdit: () => {
-        this.setState({ pmOpen: false });
-        requestAnimationFrame(() => window.CleoConfig.open());
-      },
-      pmLogin: () => this.setState({ pmNote: 'login' }),
-      pmDash: () => this.setState({ pmNote: 'dash' }),
-      pmHelp: () => this.setState({ pmView: 'help', pmNote: '' }),
-      pmReview: () => this.setState({ pmView: 'review', pmNote: '' }),
-      pmPartner: () => this.setState({ pmView: 'partner', pmNote: '' }),
-      thD: () => this.setTheme('dark'), thL: () => this.setTheme('light'), thC: () => this.setTheme('contrast'),
-      themeRef: (el) => { if (el) this.themeDoc(el.ownerDocument); }
-    };
-    const v = st.pmView || 'menu', note = st.pmNote || '', rating = st.pmStars || 0;
-    const pmStarList = [1, 2, 3, 4, 5].map((n) => ({
-      pick: this.__pm['s' + n] || (this.__pm['s' + n] = () => this.setState({ pmStars: n })),
-      fill: n <= rating ? '#FFC858' : 'none', lab: T(n + ' sur 5', n + ' out of 5'), pressed: n === rating ? 'true' : 'false'
-    }));
-    const mail = 'marco.vergon-kowalska8@etu.univ-lorraine.fr';
-    const subjR = T('Avis sur Cléo', 'Feedback on Cléo') + (rating ? ' (' + rating + '/5)' : '');
-    const bodyR = T('Ma note : ' + (rating || '?') + '/5\n\nCe que j’aime :\n\nCe qui manque :\n', 'My rating: ' + (rating || '?') + '/5\n\nWhat I like:\n\nWhat is missing:\n');
-    const subjP = T('Demande de partenariat Cléo', 'Cléo partnership request');
-    const bodyP = T('Entreprise :\nSecteur (logement, énergie, assurance, banque…) :\nContact :\nVotre proposition :\n', 'Company:\nSector (housing, energy, insurance, bank…):\nContact:\nYour proposal:\n');
-    const chip = (on) => ({ bg: on ? '#FFC858' : 'transparent', fg: on ? '#04201F' : '#FCF5ED', bd: on ? '#FFC858' : '#1C4A46', pr: on ? 'true' : 'false' });
-    return Object.assign({}, this.__pm, {
-      pmName: profile && profile.toi && profile.toi.prenom || T('Ton profil', 'Your profile'),
-      pmLabel: profile && profile.exemple ? T('Profil de démonstration', 'Demo profile') : T('Profil local', 'Local profile'),
-      pmEditLabel: profile ? T('Modifier mon profil', 'Edit my profile') : T('Configurer mon profil', 'Set up my profile'),
-      pmOpen: !!st.pmOpen, pmExp: st.pmOpen ? 'true' : 'false', pmAvatar: window.__cleoBase + 'assets/img/eb742a3be4e6.webp',
-      pmRing: st.pmOpen ? '0 0 0 3px rgba(255,200,88,0.55)' : 'none',
-      pmMenu: v === 'menu', pmHelpV: v === 'help', pmReviewV: v === 'review', pmPartnerV: v === 'partner',
-      pmNoteOn: !!note,
-      pmNoteText: note === 'dash' ? T('Le tableau de bord sera disponible dans la version finale de Cléo !', 'The dashboard will be available in the final version of Cléo!')
-        : T('Il sera possible de se connecter dans la version finale de Cléo !', 'Logging in will be possible in the final version of Cléo!'),
-      pmStarList,
-      pmReviewHref: 'mailto:' + mail + '?subject=' + encodeURIComponent(subjR) + '&body=' + encodeURIComponent(bodyR),
-      pmPartnerHref: 'mailto:' + mail + '?subject=' + encodeURIComponent(subjP) + '&body=' + encodeURIComponent(bodyP),
-      pmThD: chip(th === 'dark'), pmThL: chip(th === 'light'), pmThC: chip(th === 'contrast')
-    });
-  }
-}
 
   var pending = Object.create(null);
   var errorBox = document.getElementById('load-error');
@@ -368,7 +212,11 @@ class DCLogic {
       }
       if (d.__decor === v) continue;
       if (d.nodeType !== 1 || d.localName !== v.tag || d.__decor || 'data-static' in v.attrs) { parent.replaceChild(create(v, refs), d); continue; }
-      for (var j = d.attributes.length - 1; j >= 0; j--) { var nm = d.attributes[j].name; if (!(nm in v.attrs)) d.removeAttribute(nm); }
+      for (var j = d.attributes.length - 1; j >= 0; j--) { var nm = d.attributes[j].name;
+        // Le dessin animé gère la résolution de son propre tampon.
+        if (v.tag === 'canvas' && (nm === 'width' || nm === 'height')) continue;
+        if (!(nm in v.attrs)) d.removeAttribute(nm);
+      }
       for (var k in v.attrs) setAttr(d, k, v.attrs[k], refs);
       for (var e in (d.__h || {})) if (!(('on' + e) in v.attrs) && !(('on' + e.charAt(0).toUpperCase() + e.slice(1)) in v.attrs)) d.__h[e] = null;
       patchChildren(d, v.kids, refs);
@@ -430,11 +278,13 @@ class DCLogic {
       page.queued = false; if (page.dead) return;
       var en = lang(logic) === 'en';
       var vals = logic.renderVals(), refs = [];
+      vals.trial = CleoProfil.testing();
+      vals.exitTrial = function () { CleoProfil.exitTrial(); go('Main.dc.html'); };
       var L = { eurBefore: en ? '€' : '', eurAfter: en ? '' : ' €' };
       patchChildren(root, build(template(name).childNodes, [{ L: L }, vals], [], en ? PAGES[name].en : null), refs);
       refs.forEach(function (r) { r[0](r[1]); });
       navLabels(en);
-      var names = ['Home', 'Housing', 'Contracts', 'Paperwork'];
+      var names = ['Home', 'Housing', 'Contracts', 'Student support', 'Paperwork'];
       document.title = en ? 'Cléo — ' + names[ORDER.indexOf(name)] : PAGES[name].title;
       if (logic.topButton) { logic.topButton.__visible = null; logic.updateTop(); }
       var dialog = root.querySelector('.profile-menu');

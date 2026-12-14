@@ -1,4 +1,5 @@
 {
+ "La place Stanislas à Nancy à la tombée de la nuit": "Place Stanislas in Nancy at dusk",
  "Étapes du parcours": "Journey steps",
  "Accueil": "Home",
  "Profil": "Profile",
@@ -35,7 +36,7 @@
  "Portrait pixel art d'Inès": "Pixel art portrait of Inès",
  "Inès, 19 ans": "Inès, 19",
  "L1 à Nancy · arrive d'Épinal": "1st-year student in Nancy · from Épinal",
- "Bourse + job étudiant": "Grant + student job",
+ "Bourse et soutien familial": "Grant and family support",
  "Budget / mois": "Budget / month",
  "Secteur": "Area",
  "Immeuble École de Nancy en pixel art au crépuscule : verrière Art nouveau, balcons en fer forgé, réverbère et vélo qui passe": "École de Nancy building in pixel art at dusk: Art Nouveau stained glass, wrought-iron balconies, street lamp and a passing bike",
@@ -99,7 +100,7 @@
  "Politique de confidentialité": "Privacy policy",
  "Conditions d'utilisation": "Terms of use",
  "Éditeur.": "Publisher.",
- "Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.": "Cléo, a fictional student project created for the Master LEA at the Université de Lorraine (Nancy) by the Cléo team.",
+ "Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.": "Cléo is a student project by the Cléo team on the Master LEA programme at the Université de Lorraine in Nancy.",
  "Hébergement.": "Hosting.",
  "GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.": "GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
  "Intermédiation en assurance.": "Insurance intermediation.",
@@ -123,7 +124,6 @@
  "© 2026 Cléo · Maquette pédagogique · Master LEA, Université de Lorraine · Équipe Cléo": "© 2026 Cléo · Student project · Master LEA, Université de Lorraine · Cléo team",
  "en toute liberté.": "on your terms.",
  "Trouve ton logement à Nancy, compare tes contrats et prépare ton emménagement selon ton budget.": "Find a home in Nancy, compare plans and organise your move within your budget.",
- "Démonstration guidée": "Take a guided tour",
  "Vue téléphone": "Mobile preview",
  "EXEMPLE · LE PARCOURS D’INÈS": "EXAMPLE · INÈS’S MOVE",
  "STUDIO RETENU": "CHOSEN STUDIO",
@@ -137,7 +137,7 @@
  "Ton forfait NRJ Mobile coûte 9,99 € par mois. Avec Lebara à 8,99 €, tu paierais 1 € de moins par mois.": "Your NRJ Mobile plan costs €9.99 a month. At €8.99 a month, Lebara would save you €1 each month.",
  "Dans cette démonstration, les avis sont calculés dans ton navigateur à partir du profil et des tarifs du catalogue.": "In this demo, your browser uses your profile and the prices in the catalogue to generate recommendations.",
  "TRANSPARENCE · Gratuit pour toi": "HOW CLÉO WORKS · Free to use",
- "Depuis un balcon, un chat observe les oiseaux au-dessus des toits de Nancy et de la basilique Saint-Epvre au soleil couchant": "A cat on a balcony watches birds fly over Nancy’s rooftops and Saint-Epvre Basilica at sunset",
+ "Un chat au ruban rouge sur un balcon, les toits de Nancy, la basilique Saint-Epvre et les grilles dorées de la place Stanislas au soleil couchant": "A cat with a red ribbon on a balcony overlooking Nancy’s rooftops, Saint-Epvre Basilica and the golden gates of Place Stanislas at sunset",
  "Note": "Rating",
  "Remonter en haut de la page · Back to top": "Back to top",
  "Haut de page · Top": "Back to top",
@@ -149,5 +149,10 @@
  "Cléo tient compte de tes critères et compare les prix mensuels.": "Cléo uses your preferences and compares monthly prices.",
  "Les profils sont fictifs. Vérifie les loyers et tarifs de décembre 2026 auprès des annonceurs et fournisseurs.": "The profiles are fictional. Check December 2026 rents and prices with advertisers and providers.",
  "Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.": "Your profile stays in this browser. Select “Edit my profile” to update or delete it. To contact the team, select “Leave a review” in the profile menu.",
- "Choisis « Laisser un avis » dans le menu du profil pour écrire à l’équipe.": "Choose “Leave a review” in the profile menu to contact the team."
+ "Choisis « Laisser un avis » dans le menu du profil pour écrire à l’équipe.": "Choose “Leave a review” in the profile menu to contact the team.",
+ "Aides": "Support",
+ "Profil test · Inès": "Demo profile · Inès",
+ "Quitter le test": "Exit demo",
+ "Voir le profil d’Inès": "View Inès’s profile",
+ "AVIS DE CLÉO - (IA)": "CLÉO’S ADVICE - (AI)"
 }

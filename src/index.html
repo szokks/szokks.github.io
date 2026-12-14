@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="{{PRE}}assets/img/chat.svg">
 <meta name="theme-color" content="#04201F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -66,6 +67,7 @@
 <a href="Main.dc.html" data-page="Main.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span data-en="Home">Accueil</span></a>
 <a href="Logement.dc.html" data-page="Logement.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg><span data-en="Housing">Logement</span></a>
 <a href="Contrats.dc.html" data-page="Contrats.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><span data-en="Contracts">Contrats</span></a>
+<a href="Aides.dc.html" data-page="Aides.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21C10 19 3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-7 11-9 13Z"/><path d="M9 11h6m-3-3v6"/></svg><span data-en="Support">Aides</span></a>
 <a href="Demarches.dc.html" data-page="Demarches.dc.html" draggable="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11 20 2M16 6l3 3M18 4l2 2"/></svg><span data-en="Paperwork">Démarches</span></a>
 </div></nav>
 
@@ -93,14 +95,15 @@
 <script src="{{PRE}}assets/data/catalogue.js"></script>
 <script src="{{PRE}}assets/js/nancy.js"></script>
 <script src="{{PRE}}assets/js/profil.js"></script>
+<script src="{{PRE}}src/component.js"></script>
 <script>/* Mini-moteur : affiche les pages de assets/pages/ (gabarits {{ }}, sc-for, sc-if, onClick, ref), chargées à la demande.
    Les gabarits sont en français ; en anglais, le texte et les attributs aria-label, alt, placeholder et title passent par le dictionnaire de la page. */
 (function () {
   if (window.__cleoView.cadre) return;
-  var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Demarches.dc.html'];
-  var FILE = { 'Main.dc.html': 'main', 'Logement.dc.html': 'logement', 'Contrats.dc.html': 'contrats', 'Demarches.dc.html': 'demarches' };
+  var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
+  var FILE = { 'Main.dc.html': 'main', 'Logement.dc.html': 'logement', 'Contrats.dc.html': 'contrats', 'Aides.dc.html': 'aides', 'Demarches.dc.html': 'demarches' };
   var root = document.getElementById('app');
-  {{COMPONENT}}
+
   var pending = Object.create(null);
   var errorBox = document.getElementById('load-error');
   window.__cleoDef = function (page, factory) {
@@ -209,7 +212,11 @@
       }
       if (d.__decor === v) continue;
       if (d.nodeType !== 1 || d.localName !== v.tag || d.__decor || 'data-static' in v.attrs) { parent.replaceChild(create(v, refs), d); continue; }
-      for (var j = d.attributes.length - 1; j >= 0; j--) { var nm = d.attributes[j].name; if (!(nm in v.attrs)) d.removeAttribute(nm); }
+      for (var j = d.attributes.length - 1; j >= 0; j--) { var nm = d.attributes[j].name;
+        // Le dessin animé gère la résolution de son propre tampon.
+        if (v.tag === 'canvas' && (nm === 'width' || nm === 'height')) continue;
+        if (!(nm in v.attrs)) d.removeAttribute(nm);
+      }
       for (var k in v.attrs) setAttr(d, k, v.attrs[k], refs);
       for (var e in (d.__h || {})) if (!(('on' + e) in v.attrs) && !(('on' + e.charAt(0).toUpperCase() + e.slice(1)) in v.attrs)) d.__h[e] = null;
       patchChildren(d, v.kids, refs);
@@ -271,11 +278,13 @@
       page.queued = false; if (page.dead) return;
       var en = lang(logic) === 'en';
       var vals = logic.renderVals(), refs = [];
+      vals.trial = CleoProfil.testing();
+      vals.exitTrial = function () { CleoProfil.exitTrial(); go('Main.dc.html'); };
       var L = { eurBefore: en ? '€' : '', eurAfter: en ? '' : ' €' };
       patchChildren(root, build(template(name).childNodes, [{ L: L }, vals], [], en ? PAGES[name].en : null), refs);
       refs.forEach(function (r) { r[0](r[1]); });
       navLabels(en);
-      var names = ['Home', 'Housing', 'Contracts', 'Paperwork'];
+      var names = ['Home', 'Housing', 'Contracts', 'Student support', 'Paperwork'];
       document.title = en ? 'Cléo — ' + names[ORDER.indexOf(name)] : PAGES[name].title;
       if (logic.topButton) { logic.topButton.__visible = null; logic.updateTop(); }
       var dialog = root.querySelector('.profile-menu');

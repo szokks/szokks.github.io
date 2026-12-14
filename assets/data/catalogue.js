@@ -256,6 +256,7 @@ window.CLEO_CATALOGUE = {
   "homes": [
     {
       "id": "a",
+      "catalogued": "2026-12-06",
       "title": "Studio, 16 m²",
       "where": "Nancy, rue Gilbert",
       "rent": 430,
@@ -277,6 +278,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "b",
+      "catalogued": "2026-12-06",
       "title": "Studio meublé, 24 m²",
       "where": "Vandœuvre-lès-Nancy, rue d’Arlon",
       "rent": 490,
@@ -296,6 +298,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "c",
+      "catalogued": "2026-12-06",
       "title": "F1 de caractère, 42 m²",
       "where": "Nancy, Grande Rue, Ville Vieille",
       "rent": 550,
@@ -319,6 +322,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "d",
+      "catalogued": "2026-12-06",
       "title": "F1 bis meublé, 38 m²",
       "where": "Nancy, rue Charles III",
       "rent": 580,
@@ -340,6 +344,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "e",
+      "catalogued": "2026-12-06",
       "title": "F2 meublé, 35 m²",
       "where": "Nancy, près de la place des Vosges",
       "rent": 585,
@@ -361,6 +366,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2655078",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "T3, 70 m²",
       "titleEn": "3-room flat, 70 m²",
@@ -384,6 +391,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2531780",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "Chambre en colocation, 12 m²",
       "titleEn": "Room in shared flat, 12 m²",
@@ -407,6 +416,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2571772",
+      "catalogued": "2026-12-13",
+      "sourceAge": "recent",
       "source": "LocService",
       "title": "Chambre en colocation, 12 m²",
       "titleEn": "Room in shared flat, 12 m²",
@@ -430,6 +441,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2632386",
+      "catalogued": "2026-12-13",
+      "sourceAge": "recent",
       "source": "LocService",
       "title": "T3, 52 m²",
       "titleEn": "3-room flat, 52 m²",
@@ -453,6 +466,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2624098",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T3, 72 m²",
       "titleEn": "3-room flat, 72 m²",
@@ -476,6 +490,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-266906",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Chambre en colocation, 11 m²",
       "titleEn": "Room in shared flat, 11 m²",
@@ -499,6 +514,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-177134",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "Studio, 20 m²",
       "titleEn": "Studio, 20 m²",
@@ -522,6 +539,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-1871864",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "Studio, 17 m²",
       "titleEn": "Studio, 17 m²",
@@ -545,6 +564,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-1929837",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "Studio, 23 m²",
       "titleEn": "Studio, 23 m²",
@@ -568,6 +589,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-1704126",
+      "catalogued": "2026-12-13",
+      "sourceAge": "recent",
       "source": "LocService",
       "title": "Studio, 20 m²",
       "titleEn": "Studio, 20 m²",
@@ -591,6 +614,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2568203",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Studio, 21 m²",
       "titleEn": "Studio, 21 m²",
@@ -614,6 +638,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2545221",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Studio, 24 m²",
       "titleEn": "Studio, 24 m²",
@@ -637,6 +662,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2537338",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Studio, 21 m²",
       "titleEn": "Studio, 21 m²",
@@ -660,6 +686,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-312386",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Studio, 17 m²",
       "titleEn": "Studio, 17 m²",
@@ -683,6 +710,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-270921",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Studio, 27 m²",
       "titleEn": "Studio, 27 m²",
@@ -706,6 +734,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2483953",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Studio, 23 m²",
       "titleEn": "Studio, 23 m²",
@@ -729,6 +758,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-108962",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T1, 31 m²",
       "titleEn": "1-room flat, 31 m²",
@@ -752,6 +782,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2411643",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "Studio, 17 m²",
       "titleEn": "Studio, 17 m²",
@@ -775,6 +806,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-425671",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "T2, 45 m²",
       "titleEn": "2-room flat, 45 m²",
@@ -798,6 +831,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-346699",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "T2, 40 m²",
       "titleEn": "2-room flat, 40 m²",
@@ -821,6 +856,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-177444",
+      "catalogued": "2026-12-13",
+      "sourceAge": "week",
       "source": "LocService",
       "title": "T2, 26 m²",
       "titleEn": "2-room flat, 26 m²",
@@ -844,6 +881,8 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-142721",
+      "catalogued": "2026-12-13",
+      "sourceAge": "recent",
       "source": "LocService",
       "title": "T1 bis, 27 m²",
       "titleEn": "2-room flat, 27 m²",
@@ -867,6 +906,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2620720",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T1, 29 m²",
       "titleEn": "1-room flat, 29 m²",
@@ -890,6 +930,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-252171",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T2, 34 m²",
       "titleEn": "2-room flat, 34 m²",
@@ -913,6 +954,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2593673",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T2, 33 m²",
       "titleEn": "2-room flat, 33 m²",
@@ -936,6 +978,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2588781",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T2, 53 m²",
       "titleEn": "2-room flat, 53 m²",
@@ -959,6 +1002,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2580795",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T2, 46 m²",
       "titleEn": "2-room flat, 46 m²",
@@ -982,6 +1026,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2546425",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T2, 47 m²",
       "titleEn": "2-room flat, 47 m²",
@@ -1005,6 +1050,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2364578",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T1 bis, 34 m²",
       "titleEn": "1-room flat, 34 m²",
@@ -1028,6 +1074,7 @@ window.CLEO_CATALOGUE = {
     },
     {
       "id": "ls-2530415",
+      "catalogued": "2026-12-13",
       "source": "LocService",
       "title": "T3, 57 m²",
       "titleEn": "3-room flat, 57 m²",

@@ -2,6 +2,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.wide = new Set();
     this.state = { lang: window.__cleoLang || 'fr', slides: {}, missing: {}, limit: 9 };
   }
   renderVals() {
@@ -37,10 +38,18 @@ class Component extends DCLogic {
         const error = () => {
           if (photo && !failed) this.setState({missing:{...this.state.missing,[photo]:true}});
         };
-        return { title, where:en?h.whereEn:h.where, url:h.url,source:h.source || 'Place Privée',
+        const format = iso => new Date(iso+'T12:00:00').toLocaleDateString(en?'en-GB':'fr-FR',{day:'numeric',month:'short',year:'numeric'});
+        const stamp = h.published ? T('Publié le ','Published on ')+format(h.published)
+          : T('Relevé Cléo du ','Recorded by Cléo on ')+format(h.catalogued);
+        const age = h.sourceAge==='week' ? T('Moins de 7 jours au relevé','Under 7 days old when recorded')
+          : h.sourceAge==='recent' ? T('Annoncé comme récent au relevé','Marked as recent when recorded')
+          : T('Date de publication non communiquée','Publication date unavailable');
+        return { title, stamp, age:h.published?'':age,
+          orient:e=>{const img=e.currentTarget; if(!art && img.naturalWidth>img.naturalHeight){this.wide.add(photo);img.classList.add('wide');}},
+          where:en?h.whereEn:h.where, url:h.url,source:h.source || 'Place Privée',
           type:(furniture[h.meuble.toLowerCase()] || T('Mobilier non précisé','Furnishing not specified'))+
             (h.student?T(' · Étudiants uniquement',' · Students only'):''),
-          image:src(art?h.img:photo), pixel:art?'px':'photo', alt,error,
+          image:src(art?h.img:photo), pixel:art?'px':this.wide.has(photo)?'photo wide':'photo', alt,error,
           counter:failed?T('Photo indisponible · Illustration','Photo unavailable · Illustration'):
             art?T('Illustration · Pixel art','Pixel art illustration'):'Photo '+(slide+1)+' / '+count,
           prev:()=>go(-1), next:()=>go(1), zoom:()=>this.zoom(h,title,en),

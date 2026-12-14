@@ -129,6 +129,31 @@ for(const c of CLEO_CATALOGUE.cats) for(const o of c.offers) {
   assert(fs.existsSync(__dirname+'/../'+c.icon));
 }
 for(const h of CLEO_CATALOGUE.homes) for(const file of [h.img,...h.photos]) if(!file.startsWith('https://')) assert(fs.existsSync(__dirname+'/../'+file));
+const original = P.get();
+const beforeTrial = [...storage];
+P.startTrial();
+assert.equal(P.get().toi.prenom,'Inès');
+P.update(p=>{p.toi.prenom='Test';p.savedAid=['rent'];});
+assert.equal(P.get().toi.prenom,'Test');
+assert.deepEqual([...storage],beforeTrial);
+P.exitTrial();
+assert.deepEqual(P.get(),original);
+const Aid = page('aides').constructor;
+const programmes = criteria=>Aid.programmes(criteria,fr=>fr);
+const score = (id,f)=>programmes(f).find(a=>a.id===id).score;
+const apprentice = {situation:'alternant',age:19,sector:'private',relocate:'yes',gross:1300};
+assert.equal(new Set(programmes({}).map(a=>a.id)).size,24);
+assert(programmes({}).every(a=>a.url.startsWith('https://')));
+assert.equal(score('mobili',apprentice),2);
+for(const change of [{age:30},{gross:2600},{situation:'etudiant'},{sector:'agri'},{relocate:'no'}])
+  assert.equal(score('mobili',{...apprentice,...change}),0);
+assert.equal(score('driver',{age:25,licence:'yes'}),2);
+assert.equal(score('driver',{age:26,licence:'yes'}),0);
+assert.equal(score('erasmus',{situation:'etudiant',abroad:'no'}),0);
+assert.equal(score('ami',{situation:'etudiant',abroad:'yes',boursier:'oui'}),2);
+assert.equal(score('stan25',{}),1);
+assert.equal(score('stan25',{age:26}),0);
 P.clear();
 assert(!P.done());
-console.log('OK — profil, accès, filtres, comparateurs, tarifs, choix, commissions et images.');
+assert(__cleoGate('Aides.dc.html'));
+console.log('OK — profil, mode test, aides, accès, filtres, comparateurs, tarifs, choix, commissions et images.');

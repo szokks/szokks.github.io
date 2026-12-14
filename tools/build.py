@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 PRE = sys.argv[2] if len(sys.argv) > 2 else ''
-PAGES = [('main', 'Main.dc.html'), ('logement', 'Logement.dc.html'), ('contrats', 'Contrats.dc.html'), ('demarches', 'Demarches.dc.html')]
+PAGES = [('main', 'Main.dc.html'), ('logement', 'Logement.dc.html'), ('contrats', 'Contrats.dc.html'), ('aides', 'Aides.dc.html'), ('demarches', 'Demarches.dc.html')]
 
 
 def decls(style):
@@ -230,7 +230,6 @@ def main():
     open(OUT + '/assets/css/app.css', 'w').write(app)
     print('classes', len(classes), 'app.css', len(app.encode()))
     idx = open(SRC + '/index.html').read().replace('{{PRE}}', PRE)
-    idx = idx.replace('{{COMPONENT}}', open(SRC + '/component.js').read())
     open(OUT + '/index.html', 'w').write(idx)
 
 

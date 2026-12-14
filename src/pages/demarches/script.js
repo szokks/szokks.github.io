@@ -75,7 +75,7 @@ class Component extends DCLogic {
       return Object.assign({}, t, {
         op: on ? 1 : 0, tf: on ? 'none' : 'translateY(16px)', delay: (pd + 0.25 + ti * 0.08).toFixed(2),
         tag: ok ? T('Terminé','Done') : T('À faire','To do'), ai: now ? AI[t.id] : '',
-        mark: ok ? '✓' : String(n),
+        benefits:t.id==='apl', mark: ok ? '✓' : String(n),
         aria: ok ? T('Marquer comme à faire','Mark as incomplete') : T('Marquer comme faite','Mark as done'),
         border: now ? '2px solid #FF8243' : '1px solid #1C4A46',
         bg: ok ? '#072826' : (now ? '#0F3936' : '#0A2E2C'),
@@ -88,11 +88,8 @@ class Component extends DCLogic {
         toggle: () => { const tasks = {...done,[t.id]:!ok}; window.CleoProfil.update(p=>{p.tasks=tasks;}); this.setState({done:tasks}); }
       });
     }) }); });
-    const teeth = all.map((t, i) => {
-      const ok = i < count, now = i === count;
-      return { x: 76 + i * 28, fill: ok ? '#FFC858' : (now ? '#FF8243' : '#123F3B'), hi: ok ? '#FFE3A1' : (now ? '#FFB089' : '#1E6F66'), stroke: ok || now ? '#FCF5ED' : '#2A9D8F', pulse: now ? ', nowpulse 1.1s 2.2s steps(2) infinite' : '' };
-    });
-    const k = {}; teeth.forEach((t, i) => { k['k' + i] = t; });
+    const marks = all.map((task,i)=>({x:83+i*27,color:i<count?'#fff2b4':'#35605c'}));
+    const k = { marks, keyWidth:72+28*count };
     const expanded = !!this.state.showEstimate;
     const rows = summary.groups.filter(g=>g.eligible).map(g=>({label:g.label,name:g.active.name}));
     const estimate = unit => window.CleoProfil.euro(rows.length*unit,en);

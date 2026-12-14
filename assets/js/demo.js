@@ -64,8 +64,8 @@
       'Le budget, avant de signer', 'Loyer et contrats s’additionnent à chaque choix : on voit tout de suite ce qu’il reste pour vivre. Exemple avec Inès, 900 € par mois.',
       'The budget, before signing', 'Rent and contracts add up with every choice, so you instantly see what is left to live on. Example: Inès, €900 a month.'],
     [sel(['section#ia']),
-      'Les avis de Cléo', 'Compare tes contrats actuels aux autres offres et repère l’écart de prix mensuel.',
-      'Cléo’s advice', 'See how much more or less you would pay each month if you switched plans.'],
+      'Les avis de Cléo - (IA)', 'Compare tes contrats actuels aux autres offres et repère l’écart de prix mensuel.',
+      'Cléo’s advice - (AI)', 'See how much more or less you would pay each month if you switched plans.'],
     [either(btnByText('Commencer', 'Get started'), sel(['.configure'])),
       'À vous de jouer', 'Ce bouton lance le parcours. Le menu donne accès aux pages Logement, Contrats et Démarches.',
       'Your turn', 'This button starts the journey. The menu links to Housing, Contracts and Paperwork.']
