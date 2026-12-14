@@ -3,8 +3,9 @@
 - assets/pages/<page>.js : une page = gabarit (texte français), script, dictionnaire anglais
 Usage : python3 tools/build.py <dossier de sortie> <préfixe vers la racine du site>
   ex. python3 tools/build.py v2 ../   (aperçu dans /v2/) ; python3 tools/build.py . ""   (site à la racine)"""
-import html, json, os, re, sys
+import hashlib, html, json, os, re, sys
 from html.parser import HTMLParser
+from pathlib import Path
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
@@ -184,7 +185,16 @@ def mobile_rules(classes_names):
     return '@media (max-width: 699px){\n' + '\n'.join(out) + '\n}' if out else ''
 
 
+def versioned(path, content):
+    """Une URL stable tant que le contenu du fichier ne change pas."""
+    return path + '?v=' + hashlib.sha256(content).hexdigest()[:12]
+
+
 def main():
+    root = Path(SRC).parent
+    mascot = 'assets/img/chat.svg'
+    mascot_url = versioned(mascot, (root / mascot).read_bytes())
+    page_urls = {}
     os.makedirs(OUT + '/assets/pages', exist_ok=True); os.makedirs(OUT + '/assets/css', exist_ok=True)
     common, seen, built = [], set(), {}
     menu = open(SRC + '/profile-menu.html').read().strip()
@@ -212,6 +222,7 @@ def main():
         body = re.sub(r'\0(\d+)\0', lambda m: names[pending[int(m.group(1))]], body)
         # images : chargées quand elles approchent de l'écran, décodées sans bloquer l'affichage
         body = re.sub(r'<img(?![^>]*\sloading=)', '<img loading="lazy" decoding="async"', body)
+        body = body.replace(mascot, mascot_url)
         body = body.replace('="assets/', '="' + PRE + 'assets/').replace("'assets/", "'" + PRE + 'assets/').replace('="carte.html', '="' + PRE + 'carte.html')
         script = open(d + '/script.js').read().replace('"assets/', '"' + PRE + 'assets/').replace("'assets/", "'" + PRE + 'assets/').replace("'carte.html", "'" + PRE + 'carte.html')
         meta = json.load(open(d + '/meta.json'))
@@ -220,7 +231,9 @@ def main():
         en = {k: v for k, v in en.items() if k in plain}  # entrées encore utilisées par le gabarit
         page = {'name': name, 'title': meta['title'], 'props': meta.get('props', {}), 'body': body, 'en': en}
         js = '/* Cléo · page ' + name.replace('.dc.html', '') + ' (générée par tools/build.py depuis src/pages/' + key + '/) */\nwindow.__cleoDef(' + json.dumps(page, ensure_ascii=False).replace('</', '<\\/') + ', function(DCLogic) {\n' + script + '\nreturn Component;\n});\n'
-        open(OUT + '/assets/pages/' + key + '.js', 'w').write(js)
+        path = 'assets/pages/' + key + '.js'
+        (Path(OUT) / path).write_bytes(js.encode())
+        page_urls[name] = versioned(path, js.encode())
         print(key, 'body', len(body), 'js', len(js.encode()))
     gen = '\n'.join('.' + names[k] + '{' + css_url(';'.join(re.sub(r'\s*:\s*', ':', d, count=1) for d in k.split(';'))) + '}' for k in sorted(classes, key=lambda k: names[k]))
     base = open(SRC + '/css/base.css').read() if os.path.exists(SRC + '/css/base.css') else ''
@@ -233,6 +246,10 @@ def main():
     open(OUT + '/assets/css/app.css', 'w').write(app)
     print('classes', len(classes), 'app.css', len(app.encode()))
     idx = open(SRC + '/index.html').read().replace('{{PRE}}', PRE)
+    idx = idx.replace('{{MASCOT}}', mascot_url).replace('{{STYLES}}', versioned('assets/css/app.css', app.encode()))
+    idx = idx.replace('{{HOME_SCRIPT}}', page_urls['Main.dc.html']).replace('{{PAGE_SCRIPTS}}', json.dumps(page_urls))
+    idx = re.sub(r'assets/(?:js|data)/[\w-]+\.js(?=")', lambda m: versioned(m[0], (root / m[0]).read_bytes()), idx)
+    idx = idx.replace('{{BUILD}}', hashlib.sha256(idx.encode()).hexdigest()[:12])
     open(OUT + '/index.html', 'w').write(idx)
 
 

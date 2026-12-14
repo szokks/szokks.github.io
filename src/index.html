@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="{{PRE}}assets/img/chat.svg?v=pixel">
+<link rel="icon" type="image/svg+xml" href="{{PRE}}{{MASCOT}}">
 <meta name="theme-color" content="#04201F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,8 +32,8 @@
 <link rel="preload" href="{{PRE}}assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/app.css">
-<link rel="preload" href="assets/pages/main.js" as="script">
+<link rel="stylesheet" href="{{STYLES}}">
+<link rel="preload" href="{{HOME_SCRIPT}}" as="script">
 </head>
 <body>
 <div id="fond" aria-hidden="true"><i></i><i></i><i></i><b class="points"></b><b class="glyphes"></b><b class="balayage"></b></div>
@@ -81,7 +81,7 @@
   cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
   tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
-  tel.querySelector('iframe').src = './?embed' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
+  tel.querySelector('iframe').src = './?embed&v={{BUILD}}' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
   document.body.insertBefore(tel, document.body.firstChild); document.body.insertBefore(cap, tel);
   var frame = tel.firstChild;
   function fit() {
@@ -101,7 +101,7 @@
 (function () {
   if (window.__cleoView.cadre) return;
   var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
-  var FILE = { 'Main.dc.html': 'main', 'Logement.dc.html': 'logement', 'Contrats.dc.html': 'contrats', 'Aides.dc.html': 'aides', 'Demarches.dc.html': 'demarches' };
+  var FILE = {{PAGE_SCRIPTS}};
   var root = document.getElementById('app');
 
   var pending = Object.create(null);
@@ -115,7 +115,7 @@
     if (pending[name]) return pending[name];
     pending[name] = new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = 'assets/pages/' + FILE[name] + '.js';
+      script.src = FILE[name];
       function finish() {
         delete pending[name];
         script.remove();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="../assets/img/chat.svg?v=pixel">
+<link rel="icon" type="image/svg+xml" href="../assets/img/chat.svg?v=c63c7b2ce6ce">
 <meta name="theme-color" content="#04201F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,8 +32,8 @@
 <link rel="preload" href="../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/app.css">
-<link rel="preload" href="assets/pages/main.js" as="script">
+<link rel="stylesheet" href="assets/css/app.css?v=27d1971fe354">
+<link rel="preload" href="assets/pages/main.js?v=92e3b4815728" as="script">
 </head>
 <body>
 <div id="fond" aria-hidden="true"><i></i><i></i><i></i><b class="points"></b><b class="glyphes"></b><b class="balayage"></b></div>
@@ -81,7 +81,7 @@
   cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
   tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
-  tel.querySelector('iframe').src = './?embed' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
+  tel.querySelector('iframe').src = './?embed&v=e88af05a4c00' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
   document.body.insertBefore(tel, document.body.firstChild); document.body.insertBefore(cap, tel);
   var frame = tel.firstChild;
   function fit() {
@@ -91,17 +91,17 @@
   addEventListener('resize', fit); fit();
 })();
 </script>
-<script src="../assets/data/cleo-data.js"></script>
-<script src="../assets/data/catalogue.js"></script>
-<script src="../assets/js/nancy.js"></script>
-<script src="../assets/js/profil.js"></script>
+<script src="../assets/data/cleo-data.js?v=854462d48ed3"></script>
+<script src="../assets/data/catalogue.js?v=cdb6d1165696"></script>
+<script src="../assets/js/nancy.js?v=7780344f83aa"></script>
+<script src="../assets/js/profil.js?v=344022fe0fd7"></script>
 <script src="../src/component.js"></script>
 <script>/* Mini-moteur : affiche les pages de assets/pages/ (gabarits {{ }}, sc-for, sc-if, onClick, ref), chargées à la demande.
    Les gabarits sont en français ; en anglais, le texte et les attributs aria-label, alt, placeholder et title passent par le dictionnaire de la page. */
 (function () {
   if (window.__cleoView.cadre) return;
   var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
-  var FILE = { 'Main.dc.html': 'main', 'Logement.dc.html': 'logement', 'Contrats.dc.html': 'contrats', 'Aides.dc.html': 'aides', 'Demarches.dc.html': 'demarches' };
+  var FILE = {"Main.dc.html": "assets/pages/main.js?v=92e3b4815728", "Logement.dc.html": "assets/pages/logement.js?v=c8eaf937d715", "Contrats.dc.html": "assets/pages/contrats.js?v=666ade2c29a9", "Aides.dc.html": "assets/pages/aides.js?v=6e18eb23d4bd", "Demarches.dc.html": "assets/pages/demarches.js?v=61042d22eb8c"};
   var root = document.getElementById('app');
 
   var pending = Object.create(null);
@@ -115,7 +115,7 @@
     if (pending[name]) return pending[name];
     pending[name] = new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = 'assets/pages/' + FILE[name] + '.js';
+      script.src = FILE[name];
       function finish() {
         delete pending[name];
         script.remove();
@@ -355,7 +355,7 @@
   window.__go = go;
 })();
 </script>
-<script src="../assets/js/configurateur.js"></script>
-<script src="../assets/js/demo.js"></script>
+<script src="../assets/js/configurateur.js?v=76fc941b1814"></script>
+<script src="../assets/js/demo.js?v=80fddcd7b942"></script>
 </body>
 </html>
