@@ -33,7 +33,7 @@
 <link rel="preload" href="assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=70add0d64735">
+<link rel="stylesheet" href="assets/css/app.css?v=41a0773bbd61">
 <link rel="preload" href="assets/pages/main.js?v=d5c9bff34fdd" as="script">
 </head>
 <body>
@@ -82,7 +82,7 @@
   cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
   tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
-  tel.querySelector('iframe').src = './?embed&v=edda6aa5fcef' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
+  tel.querySelector('iframe').src = './?embed&v=31b7368b7a81' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
   document.body.insertBefore(tel, document.body.firstChild); document.body.insertBefore(cap, tel);
   var frame = tel.firstChild;
   function fit() {
@@ -102,7 +102,7 @@
 (function () {
   if (window.__cleoView.cadre) return;
   var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
-  var FILE = {"Main.dc.html": "assets/pages/main.js?v=d5c9bff34fdd", "Logement.dc.html": "assets/pages/logement.js?v=4a18b38f2fec", "Contrats.dc.html": "assets/pages/contrats.js?v=bcd3d6ec6d97", "Aides.dc.html": "assets/pages/aides.js?v=b89019cd256e", "Demarches.dc.html": "assets/pages/demarches.js?v=483688299ce8"};
+  var FILE = {"Main.dc.html": "assets/pages/main.js?v=d5c9bff34fdd", "Logement.dc.html": "assets/pages/logement.js?v=4a18b38f2fec", "Contrats.dc.html": "assets/pages/contrats.js?v=bcd3d6ec6d97", "Aides.dc.html": "assets/pages/aides.js?v=fbe7d5302b96", "Demarches.dc.html": "assets/pages/demarches.js?v=483688299ce8"};
   var root = document.getElementById('app');
 
   var pending = Object.create(null);

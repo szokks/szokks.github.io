@@ -488,6 +488,7 @@ img[src*="img/chat.svg"] { image-rendering:pixelated; object-fit:contain; }
 .aid-filter button:hover,.aid-tabs button:hover { border-color:#ffc858; }
 .aid-grid .panel { display:flex; flex-direction:column; background:linear-gradient(146deg,#123c39,#082826 60%); }
 .aid-grid article h2 { font-size:25px; margin:14px 0 8px; }
+.aid-official { font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--muted); margin:-4px 0 10px; }
 .aid-grid article>b { color:#ffc858; font-size:19px; }
 .aid-grid article>p { font-size:15px; line-height:1.6; margin:13px 0 18px; }
 .aid-grid article>small { margin-top:auto; padding-top:12px; border-top:1px solid #2d524f; }

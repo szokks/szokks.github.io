@@ -21,27 +21,30 @@ class Component extends DCLogic {
     const isStudent=role?student:null;
     const items=[];
     function add(id,cat,score,title,value,body,action,url) {
-      items.push({id,cat,score,title,value,body,action,url});
+      // Nom officiel en français gardé sous le titre anglais, pour retrouver le dispositif
+      const official=Array.isArray(title)?T('',title[0]):'';
+      if(Array.isArray(title)) title=T(title[0],title[1]);
+      items.push({id,cat,score,title,official,value,body,action,url});
     }
     add('rent','housing',2,T('Aides au logement','Housing benefits'), 'APL · ALS · ALF',
       T('La CAF tient compte de ton logement, du loyer et des ressources du foyer. Prépare ton bail et ton RIB. Fais une simulation avant de signer, puis la demande dès ton entrée dans les lieux.',
         'CAF considers your home, rent and household income. Get your lease and bank details ready. Estimate your benefit before signing and apply when you move in.'),
       T('Simuler avec la CAF','Check with CAF'),'https://www.caf.fr/allocataires/aides-et-demarches/droits-et-prestations/logement/les-aides-personnelles-au-logement');
     add('mobili','housing',check(role?work:null,range(1,29),salary==null?null:Math.round(salary*100)<=maxGross,f.sector?f.sector==='private':null,yes('relocate')),
-      'MOBILI-JEUNE®',T('10 à 100 € / mois','€10–100 / month'),
+      ['MOBILI-JEUNE®','Rent aid for apprentices'],T('10 à 100 € / mois','€10–100 / month'),
       T('Alternance dans le privé hors agriculture, moins de 30 ans et salaire brut au plus égal à 120 % du SMIC. Rapprochement et double loyer ou déménagement de plus de 70 km ou 40 min. Demande de 3 mois avant à 5 mois après le début du contrat ou son anniversaire. Dérogation d’âge possible en cas de handicap.',
         'For work-study employees under 30 in the private non-farm sector earning up to 120% of the gross minimum wage. Move closer and pay two rents or move over 70 km or 40 minutes away. Apply from 3 months before to 5 months after starting or on renewal. Disability exceptions may apply.'),
       T('Tester chez Action Logement','Check with Action Logement'),'https://www.actionlogement.fr/l-aide-mobili-jeune');
-    add('visale','housing',check(range(18,30)),'Visale',T('Garant gratuit','Free rent guarantee'),
+    add('visale','housing',check(range(18,30)),['Visale','State rent guarantor'],T('Garant gratuit','Free rent guarantee'),
       T('De 18 à 30 ans inclus, demande ton visa en ligne avant de signer le bail. Le bailleur doit ensuite valider la garantie. Au-delà de 30 ans, des cas particuliers existent. Tu dois rembourser les impayés avancés.',
         'Aged 18–30? Request a certificate before signing your lease. Your landlord then activates the guarantee. Exceptions exist over 30. You must repay any arrears covered.'),
       T('Vérifier mon dossier','Check my application'),'https://www.visale.fr/vos-questions/faq-locataires/locataire-de-30-ans-ou-moins-suis-je-eligible/');
-    add('deposit','housing',check(range(1,29),bursary||work||role==='recherche'||salary>0?true:null),'Avance LOCA-PASS®',T('Prêt jusqu’à 1 200 €','Loan up to €1,200'),
+    add('deposit','housing',check(range(1,29),bursary||work||role==='recherche'||salary>0?true:null),['Avance LOCA-PASS®','Security deposit loan'],T('Prêt jusqu’à 1 200 €','Loan up to €1,200'),
       T('Avance sans intérêts pour le dépôt de garantie. Sous conditions pour les moins de 30 ans, dont les boursiers de l’État et certains étudiants salariés, ainsi que pour les salariés du privé. Prépare le bail et le justificatif de statut.',
         'Interest-free loan for the security deposit. Under-30s including state grant recipients and some working students may qualify, as may private employees. Prepare your lease and proof of status.'),
       T('Demander l’avance','Apply for the loan'),'https://www.actionlogement.fr/l-avance-loca-pass');
     add('dse','study',check(role?study:null,age&&age>=28&&!bursary?null:true),
-      T('Bourse sur critères sociaux','Means-tested student grant'),bursary?T('Renouvellement annuel','Renew each year'):'Dossier social étudiant',
+      T('Bourse sur critères sociaux','Means-tested student grant'),bursary?T('Renouvellement annuel','Renew each year'):T('Dossier social étudiant','Apply through the DSE'),
       T('En formation initiale, la première demande se fait en général avant 28 ans. Le Crous examine les revenus familiaux de l’année N−2, la fratrie et la distance. Prépare l’avis fiscal familial et dépose ton DSE chaque année.',
         'Usually for full-time students applying before 28. Crous checks family income from two years earlier, siblings and distance from home. Prepare the family tax notice and file a DSE each year.'),
       T('Préparer le DSE','Prepare my DSE'),'https://www.etudiant.gouv.fr/fr/bourse-et-logement-constituez-votre-dossier-social-etudiant-dse-409');
@@ -65,7 +68,7 @@ class Component extends DCLogic {
       T('Bourse sociale ou allocation annuelle, diplôme national et séjour d’études ou stage à l’étranger. L’établissement sélectionne les dossiers et fixe le nombre de mois financés. Présente ton projet avant le départ.',
         'For national degree students with a means-tested grant or annual allowance studying or interning abroad. Your institution selects applicants and funds specific months. Submit your proposal before leaving.'),
       T('Vérifier les critères AMI','Check AMI criteria'),'https://www.etudiant.gouv.fr/fr/bourses-erasmus-et-aide-la-mobilite-internationale-ami-67');
-    add('cap','abroad',check(isStudent,yes('abroad'),f.erasmus==='yes'?false:null),'Cap Mobilité Internationale',T('Région Grand Est','Grand Est region'),
+    add('cap','abroad',check(isStudent,yes('abroad'),f.erasmus==='yes'?false:null),['Cap Mobilité Internationale','Regional study abroad grant'],T('Région Grand Est','Grand Est region'),
       T('Vérifie la filière et la durée auprès de la Région. Séjour validé par ton établissement du Grand Est, loyer à l’étranger et absence de bourse Erasmus ou équivalente. Prépare convention et justificatifs de loyer.',
         'Check course and duration requirements. Your Grand Est institution must approve your stay, you must pay rent abroad and you cannot receive an equivalent or Erasmus grant. Gather your agreement and rent receipts.'),
       T('Voir le règlement régional','Read regional rules'),'https://www.grandest.fr/vos-aides-regionales/mobilite-internationale-etudiants/');
@@ -77,11 +80,11 @@ class Component extends DCLogic {
       T('Pour des trajets réguliers dans le Grand Nancy. Compare avec le paiement au voyage et vérifie si tu bénéficies d’un tarif solidaire. Prépare ta pièce d’identité.',
         'For regular trips around Greater Nancy. Compare the monthly fare with single trips and check reduced fares. Bring ID.'),
       T('Comparer les titres','Compare passes'),'https://www.reseau-stan.com/titres-tarifs/tous-les-titres');
-    add('primo','travel',check(range(1,25)),'TER Fluo · Primo',T('Moins de 26 ans','Under 26'),
+    add('primo','travel',check(range(1,25)),['TER Fluo · Primo','Regional train fares for under-26s'],T('Moins de 26 ans','Under 26'),
       T('Si tu prends souvent le TER, compare les abonnements Primo sur ton trajet entre domicile et campus. Renseigne tes deux gares pour connaître le prix.',
         'For frequent regional train journeys, compare Primo passes for your trip to campus. Enter both stations for a quote.'),
       T('Tarifer mon trajet','Price my route'),'https://www.ter.sncf.com/grand-est/abonnements/tous-les-abonnements/abonnements-moins-26-ans');
-    add('fluo','travel',2,'Carte Fluo · Grand Est',T('−50 % sur les trajets éligibles','50% off eligible routes'),
+    add('fluo','travel',2,['Carte Fluo · Grand Est','Grand Est rail discount card'],T('−50 % sur les trajets éligibles','50% off eligible routes'),
       T('Carte annuelle pour les trajets occasionnels en trains et cars Fluo éligibles. Vérifie les exceptions, notamment les cars du Bas-Rhin. Garde la carte avec ton billet.',
         'Annual discount card for occasional journeys on eligible Fluo trains and coaches. Check exclusions including Bas-Rhin coaches. Carry it with your ticket.'),
       T('Consulter la carte','Check the card'),'https://www.ter.sncf.com/grand-est/tarifs-cartes/cartes-reduction/carte-fluo');
@@ -109,15 +112,15 @@ class Component extends DCLogic {
       T('Retrouve les épiceries et distributions alimentaires près de ton campus. Vérifie les permanences et les documents demandés par chaque association.',
         'Find low-cost groceries and food distributions near campus. Check opening hours and what proof each organisation requires.'),
       T('Trouver une épicerie','Find a food pantry'),'https://www.univ-lorraine.fr/la-vie-a-luniversite-de-lorraine/aide-alimentaire-pour-les-etudiants-en-lorraine/');
-    add('psy','health',check(isStudent),'Santé Psy Étudiant',T('12 séances gratuites','12 free sessions'),
+    add('psy','health',check(isStudent),['Santé Psy Étudiant','Student mental health scheme'],T('12 séances gratuites','12 free sessions'),
       T('Par année universitaire, sans avance de frais. Trouve un psychologue partenaire et prépare ton justificatif d’inscription pour le rendez-vous.',
         'Per academic year, with no upfront payment. Choose a participating psychologist and bring proof of enrolment.'),
       T('Trouver un psychologue','Find a psychologist'),'https://santepsy.etudiant.gouv.fr/');
-    add('css','health',1,'Complémentaire santé solidaire',T('Selon les ressources','Means-tested'),
+    add('css','health',1,['Complémentaire santé solidaire','Low-income health cover'],T('Selon les ressources','Means-tested'),
       T('Vérifie les ressources et la composition du foyer avec l’Assurance Maladie. Avant 25 ans, le rattachement aux parents peut changer la demande. Prépare les avis fiscaux du foyer.',
         'Health coverage depends on household income and composition. Under 25, whether you are still a dependent can affect the application. Gather household tax notices.'),
       T('Vérifier avec Ameli','Check with Ameli'),'https://www.ameli.fr/assure/droits-demarches/difficultes-acces-droits-soins/complementaire-sante/complementaire-sante-beneficiaires');
-    add('culture','daily',check(range(15,29)),'Jeun’Est',T('15–29 ans','Ages 15–29'),
+    add('culture','daily',check(range(15,29)),['Jeun’Est','Grand Est youth pass'],T('15–29 ans','Ages 15–29'),
       T('Si tu résides dans le Grand Est, crée ton compte pour retrouver les avantages culture, livres, sport et premiers secours associés à ton profil.',
         'If you live in Grand Est, create a free account to check discounts for culture, books, sport and first aid training.'),
       T('Découvrir Jeun’Est','Explore Jeun’Est'),'https://www.grandest.fr/vos-aides-regionales/jeunest-15-29-ans/');
@@ -173,7 +176,7 @@ class Component extends DCLogic {
         requestAnimationFrame(()=>document.querySelector('.aid-tabs')?.scrollIntoView({block:'start',behavior:this.motion()}));
       },
       filters:tabs(cats,'category'),scopes:tabs(scope,'scope'),empty:!list.length,
-      emptyText:s.scope==='saved'&&!s.saved.length?T('Sélectionne une étoile pour retrouver une aide ici.','Star a programme to save it here.'):T('Aucun résultat. Essaie un autre thème ou consulte le catalogue.','No results. Try another topic or browse all support.'),
+      emptyText:s.scope==='saved'&&!s.saved.length?T('Sélectionne une étoile pour retrouver une aide ici.','Star a programme to save it here.'):T('Aucun résultat. Essaie un autre thème ou consulte le catalogue.','No results. Try another topic or browse all aid.'),
       count:list.length+T(' fiche',' result')+(list.length===1?'':'s'),
       cards:list.map(a=>{
         const saved=s.saved.includes(a.id);

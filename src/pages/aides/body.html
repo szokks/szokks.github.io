@@ -58,6 +58,7 @@
             <button type="button" aria-pressed="{{ a.saved }}" onclick="{{ a.toggle }}" aria-label="{{ a.toggleLabel }}">{{ a.star }}</button>
           </div>
           <h2>{{ a.title }}</h2>
+          <sc-if value="{{ a.official }}"><span class="aid-official" lang="fr">{{ a.official }}</span></sc-if>
           <b>{{ a.value }}</b>
           <p>{{ a.body }}</p>
           <small>{{ a.status }}</small>
