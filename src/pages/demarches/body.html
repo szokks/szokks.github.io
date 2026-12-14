@@ -55,40 +55,19 @@
 
 
 
-  <!-- Récapitulatif des commissions de Cléo, par catégorie -->
-  <section ref="{{ setRecap }}" id="commissions" aria-label="Commissions de Cléo" style="max-width: 1280px; margin: 64px auto 0; padding: 0 40px"><sc-if value="{{ comClosed }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ toggleCom }}" aria-expanded="false" aria-controls="com-box-fr" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: auto; margin: 0 auto; min-height: 56px; padding: 0 22px; border-radius: 999px; cursor: pointer; border: 1px solid #FFC858; background: rgba(255,200,88,0.08); color: #FCF5ED; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; box-shadow: 0 0 24px rgba(255,200,88,0.14)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC858" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.8 9.2a3.4 3.4 0 1 0 0 5.6M8 11h5M8 13.2h5"></path></svg>Voir la commission que touche Cléo<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; transform: rotate(0deg); transition: transform 0.3s"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ comOpen }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleCom }}" aria-expanded="true" aria-controls="com-box-fr" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: auto; margin: 0 auto; min-height: 56px; padding: 0 22px; border-radius: 999px; cursor: pointer; border: 1px solid #FFC858; background: rgba(255,200,88,0.08); color: #FCF5ED; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; box-shadow: 0 0 24px rgba(255,200,88,0.14); margin-bottom: 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC858" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.8 9.2a3.4 3.4 0 1 0 0 5.6M8 11h5M8 13.2h5"></path></svg>Masquer la commission de Cléo<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; transform: rotate(180deg); transition: transform 0.3s"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ comOpen }}" hint-placeholder-val="{{ false }}"><div id="com-box-fr" style="animation: fadeUp 0.4s both">
-    <div style="border: 1px solid #1C4A46; border-radius: 26px; background: rgba(2,22,21,0.86); padding: 34px 38px 28px; box-shadow: 0 30px 60px -40px rgba(0,0,0,0.9)">
-      <p class="eyebrow" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #2A9D8F">RÉCAPITULATIF · COMMISSIONS DE CLÉO</p>
-      <div style="margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-        <div style="max-width: 760px">
-          <h2 id="recap-titre" style="margin: 0; font-size: 46px; line-height: 1.05; letter-spacing: -0.03em">Commissions simulées</h2>
-          <p style="margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: #B9D3CF">Uniquement pour le logement et les nouvelles offres que tu sélectionnes via Cléo.</p>
-        </div>
-        <div style="text-align: right">
-          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B9D3CF">TOTAL POUR CLÉO</p>
-          <p style="margin: 6px 0 0; font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: #FFC858">{{ comSum }}</p>
-        </div>
-      </div>
-      <div role="table" aria-label="Commissions de Cléo par catégorie" style="margin-top: 26px">
-        <div role="row" style="display: grid; grid-template-columns: 230px minmax(0, 1fr) 300px 80px; gap: 24px; padding: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3C2BD">
-          <span role="columnheader">CATÉGORIE</span><span role="columnheader">PART</span><span role="columnheader">TON CHOIX</span><span role="columnheader" style="text-align: right">CLÉO</span>
-        </div>
-        <sc-for list="{{ comRows }}" as="r" hint-placeholder-count="6">
-          <div role="row" style="display: grid; grid-template-columns: 230px minmax(0, 1fr) 300px 80px; gap: 24px; align-items: center; padding: 14px 0; border-top: 1px solid #1C4A46">
-            <span role="cell" style="font-size: 17px; font-weight: 700"><span aria-hidden="true" style="color: {{ r.color }}">■</span> {{ r.cat }}</span>
-            <span role="cell" aria-hidden="true" style="display: block; height: 22px; padding: 4px; border-radius: 8px; box-sizing: border-box; background-color: #041D1C; background-image: radial-gradient(circle, #16403C 1px, transparent 1.6px); background-size: 7px 7px"><span class="combar" style="transition-delay: {{ r.d }}s; display: block; height: 100%; width: {{ r.w }}; border-radius: 5px; background-color: {{ r.fill }}; background-image: radial-gradient(circle, rgba(4,32,31,0.55) 1.2px, transparent 1.7px); background-size: 7px 7px"></span></span>
-            <span role="cell" style="font-size: 15px; line-height: 1.35"><b>{{ r.name }}</b><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B9D3CF">{{ r.src }}</span></span>
-            <b role="cell" style="text-align: right; font-size: 22px; letter-spacing: -0.01em">{{ r.amt }}</b>
-          </div>
-        </sc-for>
-      </div>
-      <div style="margin-top: 6px; padding-top: 16px; border-top: 1px solid #2A9D8F; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 15px; color: #B9D3CF">
-        <span style="max-width: 820px; line-height: 1.5"><span style="color: #FFC858">◆</span> Revenu moyen prévu dans notre business plan : 57 € par utilisateur, car tout le monde ne signe pas son bail ni tous ses contrats via Cléo.</span>
-        <a href="Contrats.dc.html" style="text-decoration: none; padding: 10px 18px; border-radius: 10px; border: 1px solid #2A9D8F; color: #FCF5ED; font-family: 'JetBrains Mono', monospace; font-size: 14px">Modifier mes contrats</a>
-      </div>
-    </div>
-  </div></sc-if>
-  </section>
+  <sc-if value="{{ completed }}">
+    <section id="commissions">
+      <details>
+        <summary>Voir l’estimation des commissions de Cléo</summary>
+        <h2>{{ range }}</h2>
+        <p>Hypothèse de simulation pour Cléo, entre 20 et 40 € par nouveau contrat validé par le fournisseur. Aucun partenariat ni revenu garanti.</p>
+        <sc-for list="{{ rows }}" as="r"><p class="final-plan"><b>{{ r.label }}</b> {{ r.name }}</p></sc-for>
+        <sc-if value="{{ none }}"><p>Aucun nouveau contrat éligible sélectionné via Cléo.</p></sc-if>
+        <p>Seules les nouvelles offres d’assurance, d’électricité, d’internet et de mobile choisies via Cléo sont comptées. Les contrats conservés, les suggestions, les souscriptions en direct, le logement et la banque sont exclus.</p>
+        <a href="https://www.latribune.fr/technos-medias/innovation-et-start-up/la-croissance-folle-de-papernest-la-startup-qui-simplifie-les-demenagements-810237.html" target="_blank" rel="noopener noreferrer">Repère historique · Papernest dans La Tribune (2019) ↗</a>
+      </details>
+    </section>
+  </sc-if>
     </div>
   </div>
 
@@ -103,14 +82,14 @@
           <p style="margin: 6px 0 0; font-size: 16px; color: #F3D6C2">Ton premier chez-toi, clé en main.</p>
         </div>
         <nav aria-label="Société" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">SOCIÉTÉ</b><a href="#" style="color: #FCF5ED; text-decoration: none">À propos</a><a href="#" style="color: #FCF5ED; text-decoration: none">Devenir partenaire</a><a href="#" style="color: #FCF5ED; text-decoration: none">Contact</a></nav>
-        <nav aria-label="Légal" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">LÉGAL</b><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Mentions légales</a><a href="#" style="color: #FCF5ED; text-decoration: none">Politique de confidentialité</a><a href="#" style="color: #FCF5ED; text-decoration: none">Conditions d'utilisation</a><a href="#" style="color: #FCF5ED; text-decoration: none">Cookies</a><a href="Main.dc.html#paye" style="color: #FCF5ED; text-decoration: none">Classement et commissions</a></nav>
+        <nav aria-label="Légal" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">LÉGAL</b><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Mentions légales</a><a href="#" style="color: #FCF5ED; text-decoration: none">Politique de confidentialité</a><a href="#" style="color: #FCF5ED; text-decoration: none">Conditions d'utilisation</a><a href="#" style="color: #FCF5ED; text-decoration: none">Cookies</a><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Classement des offres</a></nav>
       </div>
       <div id="mentions" style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(252,245,237,0.26); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; font-size: 13px; line-height: 1.6; color: #F3D6C2">
         <p style="margin: 0"><b style="color: #FCF5ED">Éditeur.</b> Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par Abdoul Karim Kante, Francesca Russo, Arianna Usai et Marco Vergon Kowalska.</p>
         <p style="margin: 0"><b style="color: #FCF5ED">Hébergement.</b> GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <b style="color: #FCF5ED">Intermédiation en assurance.</b> Immatriculation ORIAS n° [EN COURS].</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Classement des offres.</b> Selon le prix total payé par l'utilisateur, puis la qualité de service. Les commissions perçues sont récapitulées par catégorie à la fin du parcours (art. L111-7 du Code de la consommation).</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Données personnelles.</b> Utilisées uniquement pour proposer des offres adaptées, jamais revendues. Droits d'accès, de rectification et d'effacement (RGPD) : marco.vergon-kowalska8@etu.univ-lorraine.fr.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Contenus.</b> Les personas et les commissions de cette maquette sont fictifs. Les prix des offres et des logements sont exacts à la date du 6 décembre 2026. Les chiffres du départ proviennent des sources indiquées.</p>
+        <p style="margin: 0"><b style="color: #FCF5ED">Classement des offres.</b> Cléo tient compte de tes critères et compare les prix mensuels.</p>
+        <p style="margin: 0"><b style="color: #FCF5ED">Données personnelles.</b> Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.</p>
+        <p style="margin: 0"><b style="color: #FCF5ED">Contenus.</b> Les profils sont fictifs. Vérifie les loyers et tarifs de décembre 2026 auprès des annonceurs et fournisseurs.</p>
         <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px">© 2026 Cléo · Maquette pédagogique</p>
       </div>
     </div>

@@ -64,7 +64,7 @@
     const money = v => /^\d+(?:[.]\d{1,2})?$/.test(v) && +v > 0 && Number.isSafeInteger(cents(v));
     if (!money(l.budget)) return 'budget';
     if (!money(l.loyer)) return 'loyer';
-    if (!['egal','studio','t1','coloc','residence'].includes(l.type)) return 'type';
+    if (!['egal','studio','t1','t3','coloc','residence'].includes(l.type)) return 'type';
     if (!['oui','non','egal'].includes(l.meuble)) return 'meuble';
     if (l.minutes || l.mode || String(l.destination || '').trim()) {
       if (!destination(l.destination)) return 'destination';
@@ -77,16 +77,18 @@
     if (!p || issue(p)) return [];
     const l = p.logement, end = destination(l.destination);
     return homes.filter(h => h.rent <= Math.min(+l.loyer, +l.budget)
+      && (!h.student || !['actif','recherche'].includes((p.toi || {}).situation))
       && (l.type === 'egal' || h.type === l.type)
       && (l.meuble === 'egal' || h.meuble.toLowerCase() === l.meuble))
       .map(h => {
         if (!end) return h;
-        const a = window.CLEO_DATA.logements.find(x => x.id === h.coordId);
+        const a = h.lat != null ? h : window.CLEO_DATA.logements.find(x => x.id === h.coordId);
         // Distance à vol d’oiseau autour de Nancy, sans itinéraire en temps réel.
         const km = Math.hypot((end.lat - a.lat)*111.2, (end.lon - a.lon)*73.4);
         const minutes = Math.ceil(km * 60 / speeds[l.mode]) + (l.mode === 'transports' ? 5 : 0);
         return { ...h, minutes, km };
-      }).filter(h => !end || h.minutes <= +l.minutes);
+      }).filter(h => !end || h.minutes <= +l.minutes)
+      .sort((a,b) => a.rent-b.rent || (a.minutes || 0)-(b.minutes || 0));
   }
   let fallback, volatile = false;
   function get() {
@@ -139,7 +141,7 @@
     const legacyPrice = c.prix != null && c.prix !== '' && Number.isFinite(+c.prix) && +c.prix >= 0 ? +c.prix : null;
     // Une ancienne saisie au tarif différent ne suffit pas à identifier une offre.
     const match = offers.find(o => c.id ? c.id === o.id : name === o.name && legacyPrice != null && cents(o.price) === cents(legacyPrice));
-    return match || { id:k+'-other', name:name || (en ? 'Other plan' : 'Autre offre'), price:legacyPrice, com:0,
+    return match || { id:k+'-other', name:name || (en ? 'Other plan' : 'Autre offre'), price:legacyPrice,
       kind:'Hors catalogue', kindEn:'Outside catalogue', why:'', whyEn:'' };
   }
   function group(k,p,en) {
@@ -148,7 +150,7 @@
     const label = CAT_NAMES[k][en ? 1 : 0];
     if (included(k,p)) {
       const text = k === 'internet' && b.internet === 'aucun' ? T('Pas de box souhaitée','No broadband needed') : T('Inclus dans le logement','Included in rent');
-      return { ...cat,label,skip:true,text,current:owned(k,p,en),offers:[],cost:0,commission:0 };
+      return { ...cat,label,skip:true,text,current:owned(k,p,en),offers:[],cost:0,eligible:false };
     }
     let current = owned(k,p,en);
     const needsCash = k === 'banque' && (b.banque || []).includes('especes');
@@ -175,7 +177,7 @@
     const active = picked || current || best;
     const keeping = active === current;
     const via = (p.withC || {})[k] !== false;
-    const commission = picked && !keeping && via ? active.com : 0;
+    const eligible = !!picked && !keeping && via && k !== 'banque';
     const money = n => euro(Math.abs(n)/100,en);
     function compare(o,ref) {
       if (ref.price == null && o.price != null) return T('Comparaison impossible avec ton contrat hors catalogue.', 'Your current price is unknown, so savings cannot be calculated.');
@@ -200,7 +202,7 @@
       return T('Le tarif le plus bas de la sélection.', 'Lowest price among these plans.');
     }
     const status = keeping && !picked ? T('Contrat actuel','Current plan') : keeping ? T('Contrat conservé','Keeping your plan') : picked ? T('Choisi dans Cléo','Selected in Cléo') : T('Suggestion','Suggested plan');
-    return { ...cat,label,current,active,status,keeping,via,commission,offers,picked,best,advice,
+    return { ...cat,label,current,active,status,keeping,via,eligible,offers,picked,best,advice,
       cost:active.price == null ? null : cents(active.price), text:status + ' · ' + active.name + ' · ' + rate(active,en) + '. ' + advice(active) };
   }
   function summary(p,en) {

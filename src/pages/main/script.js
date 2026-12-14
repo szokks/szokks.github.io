@@ -106,7 +106,7 @@ class Component extends DCLogic {
     const S = [
       { tag: 'Profil', title: 'Ton budget et tes trajets', text: 'Indique ton budget mensuel, ton lieu d’études ou de travail et la durée maximale de ton trajet.', tip: 'Tu peux choisir de marcher, de pédaler ou de prendre les transports ou la voiture.' },
       { tag: 'Logement', title: 'Trouve un logement qui te correspond', text: 'Cléo filtre les annonces selon le loyer, le mobilier, le type de logement et la durée du trajet.', tip: 'Sélectionne une annonce pour intégrer son loyer à ton budget.' },
-      { tag: 'Contrats', title: 'Choisis tes contrats, classés pour toi', text: 'Énergie, internet, assurance, mobile, banque : classés selon ce que tu paies. Les commissions de Cléo sont récapitulées à la fin.', tip: 'Ton forfait actuel est déjà bon ? Cléo te dit de le garder.' },
+      { tag: 'Contrats', title: 'Choisis tes contrats, classés pour toi', text: 'Compare les offres d’énergie, d’internet, d’assurance, de téléphonie et de banque avec tes contrats actuels.', tip: 'Ton forfait actuel est déjà bon ? Cléo te dit de le garder.' },
       { tag: 'Démarches', title: 'Prépare ton emménagement', text: 'Du bail au changement d’adresse, coche chaque étape à ton rythme.', tip: 'Ton avancement est enregistré sur cet appareil.' }
     ];
     const steps = S.map((s, i) => ({

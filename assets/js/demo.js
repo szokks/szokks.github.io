@@ -66,9 +66,6 @@
     [sel(['section#ia']),
       'Les avis de Cléo', 'Compare tes contrats actuels aux autres offres et repère l’écart de prix mensuel.',
       'Cléo’s advice', 'See how much more or less you would pay each month if you switched plans.'],
-    [sel(['section#paye']),
-      'Le modèle économique', 'Gratuit pour l’utilisateur : le fournisseur verse une commission à Cléo à chaque souscription, sans hausse de prix. Les montants sont affichés en toute transparence.',
-      'How Cléo is funded', 'Cléo is free to use. The demo shows what a provider would pay Cléo if you signed up.'],
     [either(btnByText('Commencer', 'Get started'), sel(['.configure'])),
       'À vous de jouer', 'Ce bouton lance le parcours. Le menu donne accès aux pages Logement, Contrats et Démarches.',
       'Your turn', 'This button starts the journey. The menu links to Housing, Contracts and Paperwork.']

@@ -17,7 +17,6 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener('storage', this.__onLang);
     clearTimeout(this.t0);
-    if (this.recapObserver) this.recapObserver.disconnect();
   }
   renderVals() {
     const base = this.__vals();
@@ -94,21 +93,11 @@ class Component extends DCLogic {
       return { x: 76 + i * 28, fill: ok ? '#FFC858' : (now ? '#FF8243' : '#123F3B'), hi: ok ? '#FFE3A1' : (now ? '#FFB089' : '#1E6F66'), stroke: ok || now ? '#FCF5ED' : '#2A9D8F', pulse: now ? ', nowpulse 1.1s 2.2s steps(2) infinite' : '' };
     });
     const k = {}; teeth.forEach((t, i) => { k['k' + i] = t; });
-    const rows = summary.groups.map(g => ({
-      cat:g.label, color:g.color, name:g.skip ? g.text : g.active.name, amount:g.commission,
-      src:g.commission ? T('Fournisseur','Provider') : g.skip ? '—' : g.keeping ? T('Contrat actuel','Current plan') : !g.picked ? T('Suggestion','Suggestion') : T('En direct','Direct')
-    }));
-    if (summary.home) rows.unshift({cat:T('Logement','Housing'), color:'#5CC4B5', name:en?summary.home.titleEn:summary.home.title, amount:summary.home.com, src:T('Agence','Agency')});
-    const comRows = rows.map((r,i) => ({...r, fill:r.color, amt:window.CleoProfil.euro(r.amount,en), w: this.state.comAnim ? Math.round(r.amount/30*100)+'%' : '0%', d:(i*.1)+'s'}));
-    const comSum = window.CleoProfil.euro(rows.reduce((n,r)=>n+r.amount,0),en);
-    const setRecap = (el) => {
-      if (!el || el.__io || typeof IntersectionObserver === 'undefined') { if (el && !this.state.comOn && typeof IntersectionObserver === 'undefined') this.setState({ comOn: true }); return; }
-      el.__io = true;
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); this.setState({ comOn: true }); } }, { threshold: 0.35 });
-      this.recapObserver = io;
-      io.observe(el);
-    };
-    return Object.assign(k, { comRows, comOpen: !!this.state.comOpen, comClosed: !this.state.comOpen, toggleCom: this.__toggleCom || (this.__toggleCom = () => { const op = !this.state.comOpen; this.setState({ comOpen: op, comAnim: false }); if (op) setTimeout(() => this.setState({ comAnim: true, comOn: true }), 90); }), comSum, setRecap, phases, done:count,
+    const completed = count === all.length;
+    const rows = completed ? summary.groups.filter(g=>g.eligible).map(g=>({label:g.label,name:g.active.name})) : [];
+    const estimate = unit => window.CleoProfil.euro(rows.length*unit,en);
+    return Object.assign(k, { completed, rows, none:!rows.length, phases, done:count,
+      range:rows.length ? estimate(20)+' – '+estimate(40) : estimate(0),
       keyText: en ? count+' of 8 tasks complete' : count+' démarches sur 8 terminées' });
   }
 }

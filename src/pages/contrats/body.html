@@ -10,47 +10,64 @@
     </div>
   </nav>
   <div><!-- PROFILE_MENU --></div>
-  <div class="workspace">
+  <div class="workspace contracts">
     <sc-if value="{{ volatile }}"><p role="alert">{{ storageAlert }}</p></sc-if>
     <div class="work-head">
-      <div><p class="eyebrow">02 · Contrats</p><h1>Mes contrats</h1><p>Compare tes contrats actuels avec les offres du catalogue. Tes choix ici simulent ton budget sans engager de souscription.</p></div>
+      <div><p class="eyebrow">02 · Contrats</p><h1>Tes contrats, classés pour toi.</h1>
+      <p>Compare tes contrats actuels avec les offres du catalogue. Tes choix ici simulent ton budget sans engager de souscription.</p></div>
       <button class="action" onclick="{{ edit }}">Modifier mes contrats actuels</button>
     </div>
-    <div class="plan-strip" aria-live="polite">
-      <div><small>Budget mensuel</small><b>{{ budget }}</b></div>
-      <div><small>Loyer mensuel</small><b>{{ rent }}</b></div>
-      <div><small>Contrats estimés</small><b>{{ total }}</b></div>
-      <div><small>Solde mensuel estimé</small><b>{{ rest }}</b></div>
+    <section class="quick" aria-labelledby="choix-titre">
+      <div class="choice-head">
+        <div><h2 id="choix-titre">Quels contrats veux-tu gérer avec Cléo ?</h2>
+        <p>Décoche une catégorie pour passer directement par le fournisseur.</p></div>
+        <div><button onclick="{{ allOn }}">Tout cocher</button><button onclick="{{ allOff }}">Tout décocher</button></div>
+      </div>
+      <div class="contract-choices">
+        <sc-for list="{{ groups }}" as="g">
+          <div>
+            <button role="checkbox" aria-checked="{{ g.via }}" disabled="{{ g.skip }}" onclick="{{ g.toggle }}">
+              <span aria-hidden="true">{{ g.mark }}</span>
+              <img class="px" src="{{ g.icon }}" alt=""><b>{{ g.label }}</b><small>{{ g.channel }}</small>
+            </button>
+            <a href="#{{ g.key }}">{{ g.status }} ↓<strong>{{ g.plan }}</strong></a>
+          </div>
+        </sc-for>
+      </div>
+      <p class="fine">Tarifs du catalogue de décembre 2026, hors frais ponctuels. Électricité estimée pour 1 100 kWh/an. Les promotions et conditions figurent sous chaque offre.</p>
+    </section>
+    <div class="contract-budget" aria-live="polite">
+      <div class="plan-strip">
+        <div><small>Budget mensuel</small><b>{{ budget }}</b></div>
+        <div><small>Loyer mensuel</small><b>{{ rent }}</b></div>
+        <div><small>Contrats estimés</small><b>{{ total }}</b></div>
+        <div><small>Solde mensuel estimé</small><b>{{ rest }}</b></div>
+      </div>
+      <div class="dots" aria-hidden="true"><sc-for list="{{ segments }}" as="seg"><i style="width: {{ seg.w }}; background-color: {{ seg.color }}"></i></sc-for></div>
+      <p>{{ note }}</p>
     </div>
-    <p class="fine">{{ note }}</p>
-    <div class="overview panel">
-      <div class="summary-row column-labels"><b>Catégorie</b><b>Contrat actuel</b><b>Dans ton budget</b></div>
-      <sc-for list="{{ groups }}" as="g">
-        <a href="#{{ g.key }}" class="summary-row">
-          <strong><img src="{{ g.icon }}" alt="">{{ g.label }}</strong>
-          <span><small>Contrat actuel</small>{{ g.current }}</span>
-          <span><small>{{ g.status }}</small>{{ g.plan }}</span>
-        </a>
-      </sc-for>
-    </div>
-    <p class="fine">Tarifs du catalogue de décembre 2026, hors frais ponctuels. Électricité estimée pour 1 100 kWh/an. Les promotions et conditions figurent sous chaque offre.</p>
     <sc-for list="{{ groups }}" as="g">
       <section class="comparison" id="{{ g.key }}">
-        <h2>{{ g.label }}</h2>
-        <div class="decision" aria-live="polite"><b>Avis de Cléo</b><p>{{ g.text }}</p></div>
+        <div class="category">
+          <img class="px" src="{{ g.icon }}" alt="">
+          <div><p class="eyebrow">{{ g.channel }}</p><h2>{{ g.label }}</h2></div>
+          <div class="held"><small>Contrat actuel</small><b>{{ g.current }}</b></div>
+          <p aria-live="polite">{{ g.text }}</p>
+          <sc-if value="{{ g.show }}"><div class="pager"><button aria-label="Offre précédente" onclick="{{ g.prev }}">←</button><button aria-label="Offre suivante" onclick="{{ g.next }}">→</button></div></sc-if>
+        </div>
         <sc-if value="{{ g.show }}">
-          <div class="plans">
+          <div class="offers" ref="{{ g.bind }}" tabindex="0" role="group" aria-label="{{ g.label }}">
             <sc-for list="{{ g.offers }}" as="o">
               <article class="panel stack" data-picked="{{ o.pressed }}">
-                <p class="flag">{{ o.badge }}</p><h3>{{ o.name }}</h3><p>{{ o.kind }}</p>
+                <p class="flag"><span>{{ o.rank }}</span> {{ o.badge }}</p>
+                <h3>{{ o.name }}</h3><p>{{ o.kind }}</p>
                 <b class="price">{{ o.rate }}</b>
                 <p class="fine">{{ o.why }}</p>
-                <p class="advice">{{ o.advice }}</p>
+                <div class="opinion"><b>✦ L’avis de Cléo</b><p>{{ o.advice }}</p></div>
                 <button class="action" aria-pressed="{{ o.pressed }}" onclick="{{ o.choose }}">{{ o.btn }}</button>
               </article>
             </sc-for>
           </div>
-          <sc-if value="{{ g.canChange }}"><button type="button" class="action via" aria-pressed="{{ g.via }}" onclick="{{ g.toggle }}">{{ g.channel }}</button></sc-if>
         </sc-if>
       </section>
     </sc-for>
@@ -64,14 +81,14 @@
           <p style="margin: 6px 0 0; font-size: 16px; color: #F3D6C2">Ton premier chez-toi, clé en main.</p>
         </div>
         <nav aria-label="Société" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">SOCIÉTÉ</b><a href="#" style="color: #FCF5ED; text-decoration: none">À propos</a><a href="#" style="color: #FCF5ED; text-decoration: none">Devenir partenaire</a><a href="#" style="color: #FCF5ED; text-decoration: none">Contact</a></nav>
-        <nav aria-label="Légal" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">LÉGAL</b><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Mentions légales</a><a href="#" style="color: #FCF5ED; text-decoration: none">Politique de confidentialité</a><a href="#" style="color: #FCF5ED; text-decoration: none">Conditions d'utilisation</a><a href="#" style="color: #FCF5ED; text-decoration: none">Cookies</a><a href="Main.dc.html#paye" style="color: #FCF5ED; text-decoration: none">Classement et commissions</a></nav>
+        <nav aria-label="Légal" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">LÉGAL</b><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Mentions légales</a><a href="#" style="color: #FCF5ED; text-decoration: none">Politique de confidentialité</a><a href="#" style="color: #FCF5ED; text-decoration: none">Conditions d'utilisation</a><a href="#" style="color: #FCF5ED; text-decoration: none">Cookies</a><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Classement des offres</a></nav>
       </div>
       <div id="mentions" style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(252,245,237,0.26); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; font-size: 13px; line-height: 1.6; color: #F3D6C2">
         <p style="margin: 0"><b style="color: #FCF5ED">Éditeur.</b> Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par Abdoul Karim Kante, Francesca Russo, Arianna Usai et Marco Vergon Kowalska.</p>
         <p style="margin: 0"><b style="color: #FCF5ED">Hébergement.</b> GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <b style="color: #FCF5ED">Intermédiation en assurance.</b> Immatriculation ORIAS n° [EN COURS].</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Classement des offres.</b> Selon le prix total payé par l'utilisateur, puis la qualité de service. Les commissions perçues sont récapitulées par catégorie à la fin du parcours (art. L111-7 du Code de la consommation).</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Données personnelles.</b> Utilisées uniquement pour proposer des offres adaptées, jamais revendues. Droits d'accès, de rectification et d'effacement (RGPD) : marco.vergon-kowalska8@etu.univ-lorraine.fr.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Contenus.</b> Les personas et les commissions de cette maquette sont fictifs. Les prix des offres et des logements sont exacts à la date du 6 décembre 2026. Les chiffres du départ proviennent des sources indiquées.</p>
+        <p style="margin: 0"><b style="color: #FCF5ED">Classement des offres.</b> Cléo tient compte de tes critères et compare les prix mensuels.</p>
+        <p style="margin: 0"><b style="color: #FCF5ED">Données personnelles.</b> Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.</p>
+        <p style="margin: 0"><b style="color: #FCF5ED">Contenus.</b> Les profils sont fictifs. Vérifie les loyers et tarifs de décembre 2026 auprès des annonceurs et fournisseurs.</p>
         <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px">© 2026 Cléo · Maquette pédagogique</p>
       </div>
     </div>

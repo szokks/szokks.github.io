@@ -4,9 +4,11 @@
 
 Une interface commune pour ordinateur, tablette et téléphone. Dès 1 100 px, le menu se trouve dans l’en-tête. En dessous, les quatre pages se trouvent dans la barre du bas. Le bouton du profil permet de configurer ou modifier le parcours. La démonstration est accessible dès l’accueil. Sans préférences validées, les autres pages ouvrent le profil puis reprennent la page demandée après enregistrement. L’exemple d’Inès préremplit le formulaire sans le valider.
 
-Les cinq annonces et les 24 offres du relevé de décembre 2026 sont dans `assets/data/catalogue.js`. Les identifiants enregistrés sont indépendants du classement. Le loyer est plafonné au plus petit montant entre budget et loyer maximal. Les logements au mobilier inconnu ne sont visibles qu’avec « Peu importe ». Les trajets sont facultatifs et estimés à vol d’oiseau depuis les coordonnées du catalogue, sans calcul d’itinéraire.
+Les 35 annonces et les 24 offres du relevé de décembre 2026 sont dans `assets/data/catalogue.js`. Les identifiants enregistrés sont indépendants du classement. Le loyer est plafonné au plus petit montant entre budget et loyer maximal. Les logements au mobilier inconnu ne sont visibles qu’avec « Peu importe ». Les trajets sont facultatifs et estimés à vol d’oiseau depuis les coordonnées du catalogue, sans calcul d’itinéraire.
 
-Dans chaque catégorie, le budget utilise le choix explicite, à défaut le contrat détenu, puis la suggestion. Les prestations incluses et les tarifs inconnus sont exclus. Les montants sont additionnés en centimes. Le montant mensuel de Nickel est arrondi à 2,08 € pour 25 € par an. Les simulations d’électricité utilisent 1 100 kWh par an. Les commissions simulées et les avis sont calculés localement.
+Dans chaque catégorie, le budget utilise le choix explicite, à défaut le contrat détenu, puis la suggestion. Les prestations incluses et les tarifs inconnus sont exclus. Les montants sont additionnés en centimes. Le montant mensuel de Nickel est arrondi à 2,08 € pour 25 € par an. Les simulations d’électricité utilisent 1 100 kWh par an. Les avis sont calculés localement. Après les huit démarches, le volet facultatif estime 20 à 40 € de commission brute par nouveau contrat sélectionné via Cléo (assurance, électricité, internet ou mobile). Les choix en direct et les contrats conservés sont exclus. Cette fourchette est une hypothèse de démonstration inspirée des ordres de grandeur [évoqués par Papernest en 2019](https://www.latribune.fr/technos-medias/innovation-et-start-up/la-croissance-folle-de-papernest-la-startup-qui-simplifie-les-demenagements-810237.html). Aucune rémunération n’est acquise.
+
+Les 30 annonces supplémentaires renvoient vers LocService. Chaque galerie utilise cinq photos hébergées par LocService, chargées à la demande. Les annonces et les images peuvent disparaître. Une illustration générique en pixel art prend le relais en cas d’erreur. Les coordonnées de quartier sont approximatives.
 
 ## Développement
 
@@ -34,7 +36,7 @@ Ouvrir [le site local](http://localhost:8000/). Les fichiers générés sont ver
 
 1. Ouvrir le site en navigation privée. Contrôler les largeurs 320, 375, 768, 1 100 et 1 440 px, les deux langues et le zoom.
 2. Choisir chacune des quatre étapes sur l’accueil. Vérifier le texte et l’exemple affiché.
-3. Ouvrir Logement, essayer le profil d’Inès et parcourir les photos et les logements. Modifier un choix dans Contrats puis cocher une démarche et ouvrir les commissions.
+3. Ouvrir Logement, essayer le profil d’Inès et parcourir les photos et les logements. Modifier un choix dans Contrats puis cocher les huit démarches et ouvrir le volet des commissions.
 4. Vérifier Précédent et Suivant, les flèches du clavier dans le menu, Échap et le retour du focus. Ouvrir le configurateur depuis l’avatar.
 5. Vérifier `?choix`, `?demo`, `?vue=mobile` sur grand écran et les liens `#/Logement`, `#/Contrats`, `#/Demarches`.
 
