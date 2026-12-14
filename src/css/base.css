@@ -51,12 +51,3 @@ html{background:#04201F}
 @keyframes cturn{0%,100%{transform:none}40%{transform:translateX(1px)}}
 h1:hover .cleo-logo .cleo-px{animation:cturn .5s ease-in-out}
 @media (prefers-reduced-motion: reduce){.cleo-logo *{animation:none!important}}
-
-/* Sur les écrans étroits, prolonger le ciel sans étirer la place ou recouvrir les étapes. */
-@media(max-width:1500px){
-  #parcours::before {
-    content:""; position:absolute; inset:0 0 auto; height:min(19vw, 32%);
-    background:url(assets/img/stanislas-hd.webp) center top / 100% auto no-repeat;
-    mask-image:linear-gradient(transparent,#000 42%,transparent);
-  }
-}

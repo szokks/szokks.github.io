@@ -2,43 +2,14 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { open:{}, lang: window.__cleoLang || 'fr' };
-  }
-  dragOffers(el) {
-    if(el.__drag) return;
-    el.__drag=true;
-    let start;
-    el.addEventListener('pointerdown',e=>{
-      if(e.pointerType!=='mouse' || e.button!==0 || e.target.closest('.action,.opinion')) return;
-      start={x:e.clientX,left:el.scrollLeft,id:e.pointerId};
-    });
-    el.addEventListener('pointermove',e=>{
-      if(!start || e.pointerId!==start.id || !(e.buttons&1)) return;
-      const dx=e.clientX-start.x;
-      if(!start.dragging && Math.abs(dx)<6) return;
-      if(!start.dragging) {
-        start.dragging=true;
-        el.setPointerCapture(start.id);
-        el.classList.add('is-dragging');
-      }
-      el.scrollLeft=start.left-dx;
-    });
-    const stop=()=>{start=null;el.classList.remove('is-dragging');};
-    for(const event of ['pointerup','pointercancel','lostpointercapture']) el.addEventListener(event,stop);
-  }
-  // Une consultation seule ne modifie pas le budget.
-  inspect(key,id) {
-    const open=this.state.open;
-    this.reveal=open[key]===id ? null : id;
-    this.setState({open:{...open,[key]:open[key]===id ? null : id}});
+    this.state = { lang: window.__cleoLang || 'fr' };
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.frame);
   }
   present(el,id,advice) {
-    const typing=this.pending===id;
-    if(!typing && this.reveal!==id) return;
-    this.reveal=this.pending=null;
+    if(this.pending!==id) return;
+    this.pending=null;
     const panel=el.closest('.opinion');
     const rail=el.closest('.offers');
     const card=el.closest('article');
@@ -48,7 +19,7 @@ class Component extends DCLogic {
     const maxY=innerHeight-(document.querySelector('#proto-nav')?.offsetHeight||0)-14;
     const diff=panel.getBoundingClientRect().bottom-maxY;
     if(diff>0) window.scrollBy({top:diff,behavior:this.motion()});
-    if(!typing || this.motion()==='instant') return;
+    if(this.motion()==='instant') return;
     // Le lecteur d'écran dispose du texte complet dès la sélection.
     cancelAnimationFrame(this.frame);
     const start=performance.now(), duration=Math.min(3600,advice.length*15);
@@ -87,7 +58,7 @@ class Component extends DCLogic {
           rail.scrollTo({left,behavior:this.motion()});
         };
         return {
-          bind:el=>{rail=el; this.dragOffers(el);}, prev:()=>move(-1),next:()=>move(1),
+          bind:el=>{rail=el; this.dragify(el);}, prev:()=>move(-1),next:()=>move(1),
           key:k, label:g.label, icon:window.__cleoBase+g.icon, show:!g.skip,
           current:g.current ? line(g.current) : T('Aucun','None'),
           status:g.status || T('Non facturé','No extra charge'),plan:g.skip?g.text:line(g.active),text:g.text,
@@ -100,20 +71,16 @@ class Component extends DCLogic {
               o===g.best && !g.picked && (!g.current || g.current.price > o.price) ? T('Suggestion','Suggested plan') : T('Alternative','Alternative');
             const btn = active ? (held ? T('✓ Dans mon budget','✓ In my budget') : T('✓ Annuler ce choix','✓ Undo selection')) :
               held ? T('Garder mon contrat','Keep this plan') : T('Choisir cette offre','Choose this plan');
-            const opened=this.state.open[k]===o.id;
-            const advice=opened ? g.advice(o) : '';
-            return {id:o.id,expanded:String(opened),closed:!opened,
-              prompt:T('L’avis de Cléo IA sur ','Cléo’s AI take on ')+o.name,
-              inspect:()=>this.inspect(k,o.id), present:el=>this.present(el,o.id,advice),
+            // Seule une sélection explicite donne lieu à un avis, jamais une suggestion.
+            const selected=g.picked===o && !held;
+            const advice=selected ? g.advice(o) : '';
+            return {id:o.id,selected,present:el=>this.present(el,o.id,advice),
               rank:String(i+1).padStart(2,"0"),badge,btn,name:o.name,kind:en?o.kindEn:o.kind,why:en?o.whyEn:o.why,
               rate:P.rate(o,en),advice,pressed:String(active),
               choose:()=>{
-                const undo=active && !held;
-                this.reveal=null;
-                this.pending=undo?null:o.id;
-                this.setState({open:{...this.state.open,[k]:undo?null:o.id}});
+                this.pending=selected || held ? null : o.id;
                 refresh(profile=>{
-                  if(undo) delete profile.picks[k]; else profile.picks[k]=o.id;
+                  if(selected) delete profile.picks[k]; else profile.picks[k]=o.id;
                 });
               }
             };

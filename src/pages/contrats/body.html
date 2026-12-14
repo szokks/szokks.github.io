@@ -58,16 +58,16 @@
                 <h3>{{ o.name }}</h3><p class="kind">{{ o.kind }}</p>
                 <b class="price">{{ o.rate }}</b>
                 <p class="fine">{{ o.why }}</p>
-                <button class="ask" type="button" onclick="{{ o.inspect }}" aria-controls="advice-{{ o.id }}" aria-expanded="{{ o.expanded }}" aria-label="{{ o.prompt }}">
-                  <img src="assets/img/chat.svg" class="mascot" width="36" height="36" alt="">
-                  L’avis de Cléo IA
-                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-                </button>
                 <button class="action" type="button" aria-pressed="{{ o.pressed }}" onclick="{{ o.choose }}">{{ o.btn }}</button>
-                <div class="opinion" id="advice-{{ o.id }}" data-for="{{ o.id }}" hidden="{{ o.closed }}">
-                  <p class="speech" role="status">{{ o.advice }}</p>
-                  <p aria-hidden="true" ref="{{ o.present }}">{{ o.advice }}</p>
-                </div>
+                <sc-if value="{{ o.selected }}">
+                  <div class="opinion" data-for="{{ o.id }}">
+                    <b class="advice-title"><img src="assets/img/chat.svg" class="mascot" width="32" height="32" alt="">L’avis de Cléo IA</b>
+                    <div class="answer">
+                      <p class="speech" role="status">{{ o.advice }}</p>
+                      <p aria-hidden="true" ref="{{ o.present }}">{{ o.advice }}</p>
+                    </div>
+                  </div>
+                </sc-if>
               </article>
             </sc-for>
           </div>

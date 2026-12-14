@@ -53,15 +53,6 @@ html{background:#04201F}
 h1:hover .cleo-logo .cleo-px{animation:cturn .5s ease-in-out}
 @media (prefers-reduced-motion: reduce){.cleo-logo *{animation:none!important}}
 
-/* Sur les écrans étroits, prolonger le ciel sans étirer la place ou recouvrir les étapes. */
-@media(max-width:1500px){
-  #parcours::before {
-    content:""; position:absolute; inset:0 0 auto; height:min(19vw, 32%);
-    background:url(../../assets/img/stanislas-hd.webp) center top / 100% auto no-repeat;
-    mask-image:linear-gradient(transparent,#000 42%,transparent);
-  }
-}
-
 /* styles communs des pages */
 body{margin:0}
 a{color:#FCF5ED}
@@ -474,21 +465,27 @@ button, a { touch-action: manipulation; }
 /* Le ciel fait partie du sélecteur d’étapes, la statue reste dans la gouttière centrale. */
 #parcours {
   position:relative; isolation:isolate; overflow:hidden; scroll-margin-top:var(--top-height,72px);
-  padding:clamp(25px,3vw,56px) var(--gutter) clamp(125px,14vw,300px);
-  background:linear-gradient(#061e2b,#00303d 30%);
+  padding:clamp(25px,3vw,56px) var(--gutter) clamp(172px,18.1vw,435px);
+  background:linear-gradient(#061e2b,#002134 32%);
 }
 .stanislas {
-  position:absolute; bottom:0; left:0; width:100%; height:100%;
-  object-fit:cover; object-position:center bottom; mask-image:linear-gradient(transparent,#000 23%);
+  position:absolute; bottom:0; left:0; width:100%; height:auto;
+  object-fit:cover; object-position:center bottom;
+  mask-image:linear-gradient(transparent,#000 22%);
+}
+/* Garder les tours et réverbères en retrait derrière les consignes. */
+.journey-copy { position:relative; isolation:isolate; }
+.journey-copy::before {
+  content:""; position:absolute; inset:-28px -16px 2px -24px; z-index:-1; pointer-events:none;
+  background:linear-gradient(transparent 15%,#002134ed 72%,#00213400 100%);
+  mask-image:linear-gradient(to right,transparent,#000 5%,#000 90%,transparent);
 }
 /* Les deux scènes se rejoignent sur la même teinte de nuit. */
 .hero::after {
   content:""; position:absolute; inset:auto 0 -1px; height:9%; pointer-events:none;
   background:linear-gradient(transparent,#061e2bb5 63%,#061e2b 99%);
 }
-@media(min-width:901px) and (max-width:1500px){
-  #parcours .stanislas { height:min(100%,49vw); }
-}
+
 .journey-inner { position:relative; max-width:1280px; margin:auto; }
 .mascot { flex:none; object-fit:contain; vertical-align:middle; }
 .journey-tip { display:flex; align-items:center; gap:12px; }
@@ -883,8 +880,8 @@ body:has(.photo-viewer[open]) { overflow:hidden; }
   .journey-copy p { margin-block:14px; }
 }
 @media(max-width:900px){
-  #parcours { padding-bottom:clamp(155px,22vw,205px); }
-  #parcours .stanislas { height:clamp(296px,42vw,410px); }
+  #parcours { padding-bottom:clamp(180px,24vw,220px); }
+  #parcours .stanislas { height:clamp(288px,40vw,360px); }
   #journey-detail { grid-template-columns:minmax(0,1fr); gap:18px; }
   .journey-copy button { width:100%; }
   .journey-copy p { margin-block:12px; }
@@ -894,8 +891,8 @@ body:has(.photo-viewer[open]) { overflow:hidden; }
 
 .journey-short { display:none; }
 @media(max-width:699px){
-  #parcours { padding-bottom:145px; }
-  #parcours .stanislas { height:280px; }
+  #parcours { padding-bottom:170px; }
+  #parcours .stanislas { height:270px; }
   #journey-detail { min-height:0; }
   .parcours-tel { display:none; }
   .journey-copy .journey-short {
@@ -916,44 +913,41 @@ body:has(.photo-viewer[open]) { overflow:hidden; }
 .cleo-key { display:block; overflow:visible; }
 footer .cleo-key { width:clamp(190px,21vw,262px); max-width:100%; }
 .cleo-key .key-glint { opacity:0; }
-.cleo-key .ribbon { transform-origin:40px 30px; }
+.cleo-key .ribbon { transform-origin:18px 19px; }
+.cleo-key .cat-tail { transform-origin:32px 32px; }
 .cleo-key .gold-key { transform-origin:4430px 472px; }
 html[data-cleo-theme=light] .cleo-key :is(.gold-key,.key-dot,.key-glint), html[data-cleo-theme=light] .cleo-key > g[transform] { filter:invert(1) hue-rotate(180deg); }
 @media (prefers-reduced-motion:no-preference) {
-  .cleo-key .ribbon { animation:wind 1.9s ease-in-out infinite alternate; }
+  .cleo-key .ribbon { animation:wind 1.6s steps(5) infinite alternate; }
+  .cleo-key .cat-tail { animation:tail 3.2s steps(4) infinite alternate; }
+  @keyframes tail { from {transform:rotate(0)} to {transform:rotate(-16deg)} }
   .cleo-key .gold-key { animation:unlock 5.2s ease-in-out infinite; }
   .cleo-key .key-glint { animation:spark 5.2s ease-in-out infinite; }
-  @keyframes wind { from {transform:rotate(-10deg)} to {transform:rotate(11deg)} }
+  @keyframes wind { from {transform:rotate(-7deg)} to {transform:rotate(10deg)} }
   @keyframes unlock { 0%,50%,100% {transform:scaleX(1)} 19% {transform:scaleX(.83)} 33% {transform:scaleX(1.015)} }
   @keyframes spark { 0%,28%,58%,100% {opacity:0} 39% {opacity:1} }
 }
 
-/* Le bouton d’avis couvre la fiche. L’action de choix reste indépendante. */
+/* Avis révélé sous l’offre choisie, avec la hauteur du texte final dès le départ. */
 .offers { align-items:flex-start; }
 .offers .panel { position:relative; }
 .offers .kind { min-height:3em; }
 #ia .eyebrow, .tasks .mascot + p b { white-space:nowrap; text-transform:none; }
 .offers .fine { min-height:4.5em; margin-bottom:4px; }
-.offers .ask {
-  display:flex; align-items:center; gap:8px; padding:7px 0; min-height:48px;
-  border:0; border-top:1px solid #34625c; color:var(--mint); background:none;
-  font:700 clamp(12px,1.07vw,14px)/1.3 'JetBrains Mono',monospace; white-space:nowrap; cursor:pointer;
+.offers .opinion { margin-top:16px !important; cursor:text; }
+.advice-title {
+  display:flex; align-items:center; gap:8px; margin-bottom:7px; color:var(--mint);
+  font:700 clamp(12px,1.07vw,14px)/1.3 'JetBrains Mono',monospace; white-space:nowrap;
 }
-.offers .ask::after { position:absolute; inset:0; content:""; }
-.offers .ask:hover { color:#ffdc8c; }
-.offers .ask svg { margin-left:auto; transition:transform .18s; }
-.offers .ask[aria-expanded=true] svg { transform:rotate(180deg); }
-.offers .ask[aria-expanded=true] { color:#ffdb83; }
-.offers .action { position:relative; }
-.offers .opinion:not([hidden]) { display:grid; margin-top:16px !important; cursor:text; position:relative; }
+.offers .answer { display:grid; }
 .offers .opinion p { grid-area:1/1; margin:0; }
 .offers .speech { opacity:0; pointer-events:none; user-select:none; }
 .offers .typing::after { content:""; display:inline-block; height:1em; width:2px; margin-left:2px; background:#ffca39; vertical-align:middle; }
-.offers .panel:has(.ask[aria-expanded=true]) { border-color:#64d1bf; }
 .offers .panel[data-picked=true] { border-color:#ffc858; }
 @media(max-width:374px){
   .offers .panel { flex-basis:97%; padding:14px; }
+  .offers .opinion { padding-inline:10px 18px; }
   .tasks .mascot { width:26px; height:26px; }
-  .offers .ask { gap:5px; }
-  .offers .ask img { width:30px; height:30px; }
+  .advice-title { gap:5px; }
+  .advice-title img { width:26px; height:26px; }
 }

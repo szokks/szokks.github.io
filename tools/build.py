@@ -189,13 +189,7 @@ def main():
     common, seen, built = [], set(), {}
     menu = open(SRC + '/profile-menu.html').read().strip()
     nav = open(SRC + '/nav.html').read().strip()
-    # Partager le dessin sans dupliquer ses identifiants ni les styles du fichier autonome.
-    sprite = open(SRC + '/../assets/img/chat.svg').read()
-    cat = re.search(r'<g id="cat"(.*</g>)', sprite, re.S)
-    if not cat:
-        raise ValueError("Groupe cat manquant dans chat.svg")
-    cat = '<g' + cat.group(1)
-    logo = open(SRC + '/logo.svg').read().strip().replace('<!-- CAT -->', cat)
+    logo = open(SRC + '/logo.svg').read().strip()
     for key, name in PAGES:
         active = nav.replace('class="todo" href="' + name + '"', 'class="now" aria-current="page" href="' + name + '"')
         d = SRC + '/pages/' + key
