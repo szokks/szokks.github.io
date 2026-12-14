@@ -17,6 +17,7 @@
 (function () {
   var de = document.documentElement, q = location.search;
   window.__cleoBase = '../';  // chemin vers les fichiers communs (images, données)
+  window.__cleoMascot = document.querySelector('link[rel="icon"]').getAttribute('href');
   var embed = /[?&]embed\b/.test(q);
   window.__cleoView = { embed: embed, cadre: !embed && /[?&]vue=mobile\b/.test(q) && innerWidth > 520 };
   if (window.__cleoView.cadre) de.className += ' cadre';
@@ -32,8 +33,8 @@
 <link rel="preload" href="../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/app.css?v=27d1971fe354">
-<link rel="preload" href="assets/pages/main.js?v=92e3b4815728" as="script">
+<link rel="stylesheet" href="assets/css/app.css?v=5b865aa16261">
+<link rel="preload" href="assets/pages/main.js?v=7fa384fff2e2" as="script">
 </head>
 <body>
 <div id="fond" aria-hidden="true"><i></i><i></i><i></i><b class="points"></b><b class="glyphes"></b><b class="balayage"></b></div>
@@ -81,7 +82,7 @@
   cap.querySelector('a').href = './' + location.hash;
   var tel = document.createElement('div'); tel.id = 'tel';
   tel.innerHTML = '<div><iframe title="Cléo sur téléphone"></iframe></div>';
-  tel.querySelector('iframe').src = './?embed&v=e88af05a4c00' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
+  tel.querySelector('iframe').src = './?embed&v=8f7dddd7b1b6' + (/\bdemo\b/.test(location.search) ? '&demo' : '') + location.hash;
   document.body.insertBefore(tel, document.body.firstChild); document.body.insertBefore(cap, tel);
   var frame = tel.firstChild;
   function fit() {
@@ -91,17 +92,17 @@
   addEventListener('resize', fit); fit();
 })();
 </script>
-<script src="../assets/data/cleo-data.js?v=854462d48ed3"></script>
+<script src="../assets/data/cleo-data.js?v=79c7eae48482"></script>
 <script src="../assets/data/catalogue.js?v=cdb6d1165696"></script>
 <script src="../assets/js/nancy.js?v=7780344f83aa"></script>
-<script src="../assets/js/profil.js?v=344022fe0fd7"></script>
-<script src="../src/component.js"></script>
+<script src="../assets/js/profil.js?v=3caca76b7c71"></script>
+<script src="../src/component.js?v=ec21f52c74fa"></script>
 <script>/* Mini-moteur : affiche les pages de assets/pages/ (gabarits {{ }}, sc-for, sc-if, onClick, ref), chargées à la demande.
    Les gabarits sont en français ; en anglais, le texte et les attributs aria-label, alt, placeholder et title passent par le dictionnaire de la page. */
 (function () {
   if (window.__cleoView.cadre) return;
   var PAGES = {}, ORDER = ['Main.dc.html', 'Logement.dc.html', 'Contrats.dc.html', 'Aides.dc.html', 'Demarches.dc.html'];
-  var FILE = {"Main.dc.html": "assets/pages/main.js?v=92e3b4815728", "Logement.dc.html": "assets/pages/logement.js?v=c8eaf937d715", "Contrats.dc.html": "assets/pages/contrats.js?v=666ade2c29a9", "Aides.dc.html": "assets/pages/aides.js?v=6e18eb23d4bd", "Demarches.dc.html": "assets/pages/demarches.js?v=61042d22eb8c"};
+  var FILE = {"Main.dc.html": "assets/pages/main.js?v=7fa384fff2e2", "Logement.dc.html": "assets/pages/logement.js?v=475fd01243c4", "Contrats.dc.html": "assets/pages/contrats.js?v=44499caa9042", "Aides.dc.html": "assets/pages/aides.js?v=777ad30d281d", "Demarches.dc.html": "assets/pages/demarches.js?v=fe8baf151f18"};
   var root = document.getElementById('app');
 
   var pending = Object.create(null);
@@ -348,14 +349,16 @@
   }
   window.addEventListener('popstate', followLocation);
   window.addEventListener('storage', function(e) {
-    if ((e.key === 'cleo-profil' || !e.key) && current && current.name !== ORDER[0])
-      go(window.CleoProfil.done() ? current.name : ORDER[0], '', true);
+    if ((e.key === 'cleo-profil' || !e.key) && current && !CleoProfil.testing()) {
+      if (current.name === ORDER[0]) current.logic.__schedule();
+      else go(window.CleoProfil.done() || current.name === 'Aides.dc.html' ? current.name : ORDER[0], '', true);
+    }
   });
   followLocation();
   window.__go = go;
 })();
 </script>
-<script src="../assets/js/configurateur.js?v=76fc941b1814"></script>
-<script src="../assets/js/demo.js?v=80fddcd7b942"></script>
+<script src="../assets/js/configurateur.js?v=27e8ba99d90f"></script>
+<script src="../assets/js/demo.js?v=3ade09c03904"></script>
 </body>
 </html>

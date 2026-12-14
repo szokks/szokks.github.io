@@ -200,6 +200,7 @@ def main():
     menu = open(SRC + '/profile-menu.html').read().strip()
     nav = open(SRC + '/nav.html').read().strip()
     logo = open(SRC + '/logo.svg').read().strip()
+    footer = open(SRC + '/footer.html').read().strip()
     for key, name in PAGES:
         active = nav.replace('class="todo" href="' + name + '"', 'class="now" aria-current="page" href="' + name + '"')
         d = SRC + '/pages/' + key
@@ -208,7 +209,7 @@ def main():
         for r in split_rules(css):
             r = r.replace('span[style*="height: 1em; overflow: hidden"]', '.roll')
             if r not in seen: seen.add(r); common.append(r)
-        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read().replace('<!-- NAV -->',active).replace('<!-- LOGO -->',logo).replace('<!-- PROFILE_MENU -->', menu).replace('<!-- CHOIX -->', open(SRC + '/choix.html').read())))
+        body, pending = rewrite(re.sub(r'\s(?:hint|scroll-hint)-[\w-]+="[^"]*"', '', open(d + '/body.html').read().replace('<!-- FOOTER -->',footer).replace('<!-- NAV -->',active).replace('<!-- LOGO -->',logo).replace('<!-- PROFILE_MENU -->', menu).replace('<!-- CHOIX -->', open(SRC + '/choix.html').read())))
         built[key] = (name, body, pending, d)
     # noms de classes courts, les plus utilisées d'abord
     names = {}
@@ -248,7 +249,7 @@ def main():
     idx = open(SRC + '/index.html').read().replace('{{PRE}}', PRE)
     idx = idx.replace('{{MASCOT}}', mascot_url).replace('{{STYLES}}', versioned('assets/css/app.css', app.encode()))
     idx = idx.replace('{{HOME_SCRIPT}}', page_urls['Main.dc.html']).replace('{{PAGE_SCRIPTS}}', json.dumps(page_urls))
-    idx = re.sub(r'assets/(?:js|data)/[\w-]+\.js(?=")', lambda m: versioned(m[0], (root / m[0]).read_bytes()), idx)
+    idx = re.sub(r'(?:assets/(?:js|data)/[\w-]+|src/component)\.js(?=")', lambda m: versioned(m[0], (root / m[0]).read_bytes()), idx)
     idx = idx.replace('{{BUILD}}', hashlib.sha256(idx.encode()).hexdigest()[:12])
     open(OUT + '/index.html', 'w').write(idx)
 

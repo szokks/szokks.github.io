@@ -17,6 +17,7 @@
 (function () {
   var de = document.documentElement, q = location.search;
   window.__cleoBase = '{{PRE}}';  // chemin vers les fichiers communs (images, données)
+  window.__cleoMascot = document.querySelector('link[rel="icon"]').getAttribute('href');
   var embed = /[?&]embed\b/.test(q);
   window.__cleoView = { embed: embed, cadre: !embed && /[?&]vue=mobile\b/.test(q) && innerWidth > 520 };
   if (window.__cleoView.cadre) de.className += ' cadre';
@@ -348,8 +349,10 @@
   }
   window.addEventListener('popstate', followLocation);
   window.addEventListener('storage', function(e) {
-    if ((e.key === 'cleo-profil' || !e.key) && current && current.name !== ORDER[0])
-      go(window.CleoProfil.done() ? current.name : ORDER[0], '', true);
+    if ((e.key === 'cleo-profil' || !e.key) && current && !CleoProfil.testing()) {
+      if (current.name === ORDER[0]) current.logic.__schedule();
+      else go(window.CleoProfil.done() || current.name === 'Aides.dc.html' ? current.name : ORDER[0], '', true);
+    }
   });
   followLocation();
   window.__go = go;

@@ -30,7 +30,7 @@
   var C = function (v, fr, e) { return [v, fr, e]; };
   var STEPS = [
     { fr: 'Toi', en: 'You', q: [
-      ['text', 'toi.prenom', 'Ton prénom', 'Your first name', { ph: ['Par exemple : Inès', 'For example: Inès'], auto: 'given-name' }],
+      ['text', 'toi.prenom', 'Ton prénom', 'Your first name', { ph: ['Par exemple : Camille', 'For example: Camille'], auto: 'given-name' }],
       ['num', 'toi.age', 'Ton âge', 'Your age', { min: 1, max: 120, suf: ['ans', 'years'] }],
       ['chips', 'toi.situation', 'Ta situation à la rentrée', 'What will you be doing this academic year?', [C('etudiant', 'Étudiant·e', 'Student'), C('alternant', 'En alternance', 'Apprenticeship'), C('actif', 'Jeune actif·ve', 'Young professional'), C('recherche', 'En recherche d’emploi', 'Job hunting')]],
       ['chips', 'toi.boursier', 'Tu es boursier·e du Crous ?', 'Do you get a Crous grant?', [C('oui', 'Oui', 'Yes'), C('non', 'Non', 'No'), C('nsp', 'Je ne sais pas encore', 'Not sure yet')]],
@@ -173,7 +173,7 @@
       field = '<div class="row"><select id="'+id+'" data-plan="'+k+'" aria-label="'+esc(catName(k))+'"><option value="">'+T('Aucun contrat','No current plan')+'</option>'+options+other+'</select></div>';
     }
     const detail = g.skip ? g.text : (now ? plan(now) : T('Aucun contrat','No current plan'))+
-      (preview ? '' : T(' · L’avis de Cléo IA · ',' · Cléo’s AI take · ')+(now ? g.advice(now) : g.text));
+      (preview ? '' : ' · '+g.heading(now || g.active)+' '+(now ? g.advice(now) : g.text));
     return '<div class="ct"><img src="'+(window.__cleoBase || '')+'assets/img/'+ICON[k]+'.webp" alt=""><h3>'+esc(catName(k))+'</h3>'+field+
       '<p class="rec" aria-live="polite" data-rec="'+k+'">'+esc(detail)+'</p></div>';
   }
@@ -201,7 +201,7 @@
       const names = (Array.isArray(value)?value:[value]).filter(Boolean).map(v=>label(item[1],v));
       if(names.length) cells.push([T(item[2],item[3]),names.join(', ')]);
     }
-    var h = preview ? '<div class="ines-intro"><img class="px" alt="" src="'+(window.__cleoBase||'')+'assets/img/eb742a3be4e6.webp"><p>'+T('Inès, 19 ans, arrive d’Épinal pour sa première année de licence à Nancy. Teste le site avec ses choix fictifs. Aucune saisie nécessaire.','Inès is 19 and moving from Épinal to Nancy for her first year at university. Try the site with her fictional profile. No personal details needed.')+'</p></div><p class="lead">'+T('Son profil est temporaire. Tes données personnelles et ton brouillon restent intacts. Recharge la page ou quitte le test pour revenir à ton profil.', 'Her profile is temporary. Your own profile and draft stay untouched. Reload or exit the demo to return to your profile.')+'</p>' : '<p class="lead">'+T('Vérifie tes critères et tes contrats avant d’enregistrer.', 'Review your preferences and current plans before saving.')+'</p>';
+    var h = preview ? '<div class="demo-intro"><img class="px" alt="" src="'+window.__cleoMascot+'"><p>'+T('Cléo, notre chat au ruban rouge, joue le rôle d’une étudiante de 19 ans qui quitte Épinal pour étudier à Nancy. Teste le site avec son profil fictif.','Meet Cléo, our cat with the red ribbon. In this demo, she’s a 19-year-old student moving from Épinal to Nancy. Try the site without entering any personal details.')+'</p></div><p class="lead">'+T('Son profil est temporaire. Tes données personnelles et ton brouillon restent intacts. Recharge la page ou quitte le test pour revenir à ton profil.', 'Her profile is temporary. Your own profile and draft stay untouched. Reload or exit the demo to return to your profile.')+'</p>' : '<p class="lead">'+T('Vérifie tes critères et tes contrats avant d’enregistrer.', 'Review your preferences and current plans before saving.')+'</p>';
     h += '<dl class="sum">' + cells.map(function (c) { return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>';
     h += '<h3>'+T('Contrats actuels','Current plans')+'</h3>';
     h += CATS.map(k => contractsRow(k,true)).join('');
@@ -219,7 +219,7 @@
   function render(focusSel) {
     en = lang() === 'en';
     var s = STEPS[step], last = STEPS.length - 1;
-    var title = preview ? T('Le profil d’Inès','Inès’s profile') : saved ? T('Profil enregistré', 'Profile saved') : step === 0 ? T('Configure ton profil', 'Set up your profile') : T(s.fr, s.en);
+    var title = preview ? T('Le profil de Cléo','Cléo’s profile') : saved ? T('Profil enregistré', 'Profile saved') : step === 0 ? T('Configure ton profil', 'Set up your profile') : T(s.fr, s.en);
     var h = '<div class="box"><header><p class="tag">' + T('CONFIGURATEUR CLÉO', 'CLÉO PROFILE') + (saved || preview ? '' : ' · ' + T('ÉTAPE ', 'STEP ') + (step + 1) + '/' + STEPS.length) + '</p>' +
       '<h2 id="cfg-title">' + esc(title) + '</h2><button type="button" class="x" data-act="close" aria-label="' + T('Fermer', 'Close') + '">×</button>';
     if (!saved && !preview) h += '<ol class="steps" aria-label="' + T('Étapes du configurateur', 'Set-up steps') + '">' + STEPS.map(function (x, i) {
@@ -237,13 +237,13 @@
     }
     h += '</div><div class="cfg-error" role="alert"></div><footer>';
     if (preview) {
-      h += '<button class="btn" type="button" data-act="close">'+T('Retour','Back')+'</button><span class="sp"></span><button class="btn go" type="button" data-act="try">'+T('Tester avec Inès →','Try with Inès →')+'</button>';
+      h += '<button class="btn" type="button" data-act="close">'+T('Retour','Back')+'</button><span class="sp"></span><button class="btn go" type="button" data-act="try">'+T('Tester avec Cléo →','Try with Cléo →')+'</button>';
     } else if (saved) {
       h += '<button type="button" class="lnk" data-act="clear">' + (P.testing()?T('Quitter le test','Exit demo'):T('Effacer mon profil', 'Delete my profile')) + '</button><span class="sp"></span>' +
         '<button type="button" class="btn" data-act="goto" data-page="Logement.dc.html">' + T('Mes logements', 'View homes') + '</button>' +
         '<button type="button" class="btn go" data-act="goto" data-page="Contrats.dc.html">' + T('Voir mes contrats →', 'See my contracts →') + '</button>';
     } else {
-      if (step === 0) h += P.testing() ? '' : '<button type="button" class="lnk" data-act="exemple">' + T('Voir le profil d’Inès', 'View Inès’s profile') + '</button>';
+      if (step === 0) h += P.testing() ? '' : '<button type="button" class="lnk" data-act="exemple">' + T('Voir le profil de Cléo', 'View Cléo’s profile') + '</button>';
       else h += '<button type="button" class="btn" data-act="prev">← ' + T('Retour', 'Back') + '</button>';
       if (P.done() && step === 0) h += '<button type="button" class="lnk" data-act="clear">' + (P.testing()?T('Quitter le test','Exit demo'):T('Effacer mon profil', 'Delete my profile')) + '</button>';
       h += '<span class="sp"></span>';
@@ -354,17 +354,20 @@
   function save(p) {
     if (!validate(5)) return;
     if (p.logement.minutes) p.logement.destination = P.destination(p.logement.destination).n;
-    if (p.exemple && p.toi.prenom !== 'Inès') p.exemple = false;
+    if (p.exemple && p.toi.prenom !== 'Cléo') p.exemple = false;
     p.done = true; p.date = new Date().toISOString().slice(0, 10);
     P.save(p); if(!P.testing()) try { sessionStorage.removeItem(DRAFT); } catch (e) {}
     if(P.testing()) { close(); window.__go(window.__cleoPage); return; }
     saved = true;
     if (wanted) { close(); return; }
     if (window.__cleoPage !== 'Main.dc.html') { close(); refresh(); return; }
+    refresh();
     render('footer .go');
   }
   // la page affichée tient compte du nouveau profil
-  function refresh() { var pg = window.__cleoPage; if (pg && pg !== 'Main.dc.html' && window.__go) window.__go(pg); }
+  function refresh() {
+    if (window.__cleoPage && window.__go) window.__go(window.__cleoPage);
+  }
 
   function open(at, sample) {
     if (window.__endDemo) window.__endDemo();

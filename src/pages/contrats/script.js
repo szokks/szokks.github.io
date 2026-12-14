@@ -2,10 +2,11 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: window.__cleoLang || 'fr' };
+    this.state = { lang: window.__cleoLang || 'fr', reviews:{} };
+    this.frames = new Map();
   }
   componentWillUnmount() {
-    cancelAnimationFrame(this.frame);
+    this.frames.forEach(frame=>cancelAnimationFrame(frame));
   }
   present(el,id,advice) {
     if(this.pending!==id) return;
@@ -21,7 +22,7 @@ class Component extends DCLogic {
     if(diff>0) window.scrollBy({top:diff,behavior:this.motion()});
     if(this.motion()==='instant') return;
     // Le lecteur d'écran dispose du texte complet dès la sélection.
-    cancelAnimationFrame(this.frame);
+    cancelAnimationFrame(this.frames.get(id));
     const start=performance.now(), duration=Math.min(3600,advice.length*15);
     const draw=now=>{
       if(!el.isConnected || panel.dataset.for!==id || panel.hidden ||
@@ -29,7 +30,8 @@ class Component extends DCLogic {
       const n=Math.floor(advice.length*Math.min(1,Math.max(0,(now-start-180)/duration)));
       el.textContent=advice.slice(0,n);
       el.classList.toggle('typing',n<advice.length);
-      if(n<advice.length) this.frame=requestAnimationFrame(draw);
+      if(n<advice.length) this.frames.set(id,requestAnimationFrame(draw));
+      else this.frames.delete(id);
     };
     draw(start);
   }
@@ -66,19 +68,23 @@ class Component extends DCLogic {
           channel:g.skip ? g.text : g.via ? T('Via Cléo','Through Cléo') : T('En direct','Direct'),
           toggle:()=>refresh(profile=>{ profile.withC[k]=!g.via; }),
           offers:g.offers.map((o,i)=>{
-            const held = o === g.current, active = o === g.active && (held || !!g.picked);
-            const badge = held ? T('Contrat actuel','Current plan') : active ? T('Mon choix','Selected') :
-              o===g.best && !g.picked && (!g.current || g.current.price > o.price) ? T('Suggestion','Suggested plan') : T('Alternative','Alternative');
-            const btn = active ? (held ? T('✓ Dans mon budget','✓ In my budget') : T('✓ Annuler ce choix','✓ Undo selection')) :
-              held ? T('Garder mon contrat','Keep this plan') : T('Choisir cette offre','Choose this plan');
-            // Seule une sélection explicite donne lieu à un avis, jamais une suggestion.
-            const selected=g.picked===o && !held;
+            const held = o === g.current;
+            const selected = held ? g.keeping && !!this.state.reviews[k] : g.picked === o;
+            const active = o === g.active && (held || selected);
+            const badge = held ? T('Contrat actuel','Current plan') : selected ? T('Mon choix','Selected') :
+              o === g.recommended ? T('Suggestion','Suggested plan') : T('Alternative','Alternative');
+            const btn = held ? (selected ? T('Masquer l’avis','Hide advice') :
+              active ? T('Voir l’avis de Cléo','Get Cléo’s advice') : T('Garder mon contrat','Keep this plan')) :
+              selected ? T('✓ Annuler ce choix','✓ Undo selection') : T('Choisir cette offre','Choose this plan');
             const advice=selected ? g.advice(o) : '';
-            return {id:o.id,selected,present:el=>this.present(el,o.id,advice),
+            return {id:o.id,selected,heading:g.heading(o),active:String(active),present:el=>this.present(el,o.id,advice),
               rank:String(i+1).padStart(2,"0"),badge,btn,name:o.name,kind:en?o.kindEn:o.kind,why:en?o.whyEn:o.why,
-              rate:P.rate(o,en),advice,pressed:String(active),
+              rate:P.rate(o,en),advice,pressed:String(selected),
               choose:()=>{
-                this.pending=selected || held ? null : o.id;
+                this.pending=selected ? null : o.id;
+                // Consulter un avis ne doit ni modifier le budget ni valider un contrat.
+                this.setState({reviews:{...this.state.reviews,[k]:held && !selected}});
+                if (held && active) return;
                 refresh(profile=>{
                   if(selected) delete profile.picks[k]; else profile.picks[k]=o.id;
                 });

@@ -87,7 +87,18 @@ pick('Free');
 assert.deepEqual(showsOpinion(),[]);
 pick('Lebara');
 pick('NRJ Mobile');
+assert.deepEqual(showsOpinion(),['mobile-nrjmobile']);
+assert.equal(inspectPlan('mobile','NRJ Mobile').heading,'Mon avis sur ton contrat :');
+assert.match(inspectPlan('mobile','NRJ Mobile').advice,/Je te recommande Lebara.*1,00 € de moins/);
+assert.equal(group('mobile').eligible,false);
+pick('NRJ Mobile');
 assert.deepEqual(showsOpinion(),[]);
+const beforeOpinion=JSON.stringify(P.get());
+inspectPlan('banque','BoursoBank').choose();
+assert.equal(JSON.stringify(P.get()),beforeOpinion);
+assert.match(inspectPlan('banque','BoursoBank').advice,/^C'est déjà la meilleure offre/);
+inspectPlan('banque','BoursoBank').choose();
+assert.equal(inspectPlan('mobile','Lebara').heading,'Pourquoi je te le recommande :');
 pick('Lebara');
 assert.match(group('energie').advice(group('energie').offers.find(o=>o.name==='ENGIE')),/sans garantie/);
 assert.match(group('internet').advice(group('internet').offers.find(o=>o.name==='RED by SFR')),/fixes/);
@@ -132,8 +143,14 @@ P.update(p=>{p.contrats.mobile={fournisseur:'nrj mobile',prix:9.99};});
 assert.equal(group('mobile').current.id,'mobile-nrjmobile');
 P.update(p=>{p.contrats.mobile={fournisseur:'nrj mobile',prix:5};});
 assert.equal(group('mobile').current.price,5);
+assert.doesNotMatch(group('mobile').advice(group('mobile').current),/meilleure offre/);
 assert.equal(group('mobile').eligible,false);
 P.save(P.exemple());
+P.update(p=>{p.picks.mobile='mobile-byou';});
+assert.equal(group('internet').active.id,'internet-byou');
+assert.equal(group('mobile').active.price,10.99);
+P.update(p=>{p.picks.internet='internet-redbysfr';});
+assert.equal(group('mobile').active.price,13.99);
 P.update(p=>{p.picks.internet='internet-byou'; p.picks.mobile='mobile-byou';});
 assert.equal(group('mobile').active.price,10.99);
 P.update(p=>{p.besoins.data='gros';});
@@ -141,6 +158,18 @@ assert.equal(P.get().picks.mobile,undefined);
 assert.equal(group('mobile').active.name,'NRJ Mobile');
 P.update(p=>{p.besoins.banque=['voyage'];});
 assert.equal(group('banque').best.name,'Fortuneo');
+assert.match(group('banque').advice(group('banque').current),/Fortuneo/);
+assert.match(group('mobile').advice(group('mobile').current),/100 Go ne suffisent pas/);
+for (const cat of CLEO_CATALOGUE.cats) for (const offer of cat.offers) {
+  const profile=P.exemple();
+  profile.contrats[cat.key]={id:offer.id};
+  for(const en of [false,true]) {
+    const g=P.group(cat.key,profile,en);
+    assert.equal(g.heading(g.current),en?'My take on your current plan:':'Mon avis sur ton contrat :');
+    assert.equal(g.advice(g.current).startsWith(en?'You already have':"C'est déjà la meilleure offre"),g.current===g.recommended);
+    for (const o of g.offers) assert.doesNotMatch(g.advice(o),/undefined|NaN/);
+  }
+}
 for(const c of CLEO_CATALOGUE.cats) for(const o of c.offers) {
   assert(o.kindEn && o.whyEn && Number.isFinite(o.price));
   assert(fs.existsSync(__dirname+'/../'+c.icon));
@@ -149,7 +178,7 @@ for(const h of CLEO_CATALOGUE.homes) for(const file of [h.img,...h.photos]) if(!
 const original = P.get();
 const beforeTrial = [...storage];
 P.startTrial();
-assert.equal(P.get().toi.prenom,'Inès');
+assert.equal(P.get().toi.prenom,'Cléo');
 P.update(p=>{p.toi.prenom='Test';p.savedAid=['rent'];});
 assert.equal(P.get().toi.prenom,'Test');
 assert.deepEqual([...storage],beforeTrial);

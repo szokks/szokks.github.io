@@ -133,7 +133,7 @@
   }
   function exemple() {
     return { done: true, exemple: true,
-      toi: { prenom: 'Inès', age: 19, situation: 'etudiant', boursier: 'oui', garant:'parents', date: '2027-09-01' },
+      toi: { prenom: 'Cléo', age: 19, situation: 'etudiant', boursier: 'oui', garant:'parents', date: '2027-09-01' },
       aides: {level:'licence',abroad:'yes',licence:'yes',gross:'0',moving:'no',sector:'none'},
       logement: { budget: 900, loyer: 500, type: 'studio', meuble: 'oui', destination: 'Campus Lettres et Sciences humaines', mode: 'velo', minutes: 20, adresse: 'Épinal' },
       besoins: { data: 'moyen', etranger: 'non', internet: 'box', energie: 'contrat', banque: ['gratuite'], assurance: 'souscrire' },
@@ -231,7 +231,7 @@
     const priority = needsCash && !free ? 'Nickel' : travel ? 'Fortuneo' : '';
     const highData = k === 'mobile' && b.data === 'gros';
     const bundled = k === 'mobile' && !included('internet',p) &&
-      ((p.picks || {}).internet || (owned('internet',p,en) || {}).id) === 'internet-byou';
+      group('internet',p,en).active.id === 'internet-byou';
     const plans = cat.offers.map(o => {
       if (!bundled || o.id !== 'mobile-byou') return o;
       const discount = {...o,price:10.99};
@@ -240,10 +240,19 @@
     });
     const age = +(p.toi || {}).age;
     const suitable = o => (!highData || !['mobile-nrjmobile','mobile-byou'].includes(o.id))
-      && (!free || o.id !== 'banque-nickel');
-    const offers = plans.filter(o => suitable(o) || o === current).filter(o => o.name !== 'Orange' || !age || (age >= 18 && age <= 26) || o === current)
-      .sort((a,b) => Number(b.name === priority) - Number(a.name === priority) || a.price - b.price);
+      && (!free || o.id !== 'banque-nickel')
+      && (o.id !== 'internet-orange' || !age || (age >= 18 && age <= 26));
+    // Si le client a le forfait B&YOU, le coût du changement de box inclut la remise mobile.
+    const mobileId = k === 'internet' && ((p.picks || {}).mobile || owned('mobile',p,en)?.id);
+    const discount = o => mobileId === 'mobile-byou' && o.id === 'internet-byou' ? 300 : 0;
+    const costForComparison = o => cents(o.price) - discount(o);
+    const offers = plans.filter(o => suitable(o) || o === current)
+      .sort((a,b) => Number(b.name === priority) - Number(a.name === priority) || costForComparison(a) - costForComparison(b));
     const best = offers.find(suitable);
+    const known = current && plans.includes(current);
+    const bestHeld = known && suitable(current) && (current === best ||
+      (!priority && costForComparison(current) <= costForComparison(best)));
+    const recommended = bestHeld ? current : best;
     if (current && !offers.includes(current)) offers.unshift(current);
     const picked = offers.find(o => o.id === (p.picks || {})[k]);
     const active = picked || current || best;
@@ -254,32 +263,58 @@
     function compare(o,ref) {
       if (ref.price == null && o.price != null) return T('Comparaison impossible avec ton contrat hors catalogue.', 'Your current price is unknown, so savings cannot be calculated.');
       if (ref.price == null || o.price == null) return T('Tarif hors catalogue, exclu du calcul.','The price is unavailable and excluded from the total.');
-      const d = cents(o.price) - cents(ref.price);
+      const d = costForComparison(o) - costForComparison(ref);
+      if (discount(o) !== discount(ref)) {
+        const diff = d === 0 ? T('le même total','the same total') : money(d) +
+          (d > 0 ? T(' de plus par mois',' more per month') : T(' de moins par mois',' less per month'));
+        return T('Avec ton forfait B&YOU, tu paies ', 'With your B&YOU mobile plan, you pay ') + diff +
+          T(' pour la box et le mobile qu’avec ', ' for broadband and mobile than with ') + ref.name + '.';
+      }
       if (!d) return T('Même prix que ', 'Same price as ') + ref.name + '.';
       return money(d) + (d > 0 ? T(' de plus par mois que ',' more per month than ') : T(' de moins par mois que ',' less per month than ')) + ref.name + '.';
     }
-    function comparison(o) {
-      if (o === current) {
-        if (o.price == null) return compare(o,best);
-        if (!suitable(o)) return highData ? T('Ton forfait de 100 Go ne couvre pas ton besoin. Compare avec Lebara 200 Go.', 'Your 100 GB plan falls short of your data needs. Compare it with Lebara’s 200 GB plan.') : T('Ce compte est payant. Tu as demandé un compte gratuit.', 'This account has a fee. You asked for a free account.');
-        if (o === best && priority) return T('Ton compte correspond à ta priorité bancaire.','Your current account matches your banking preference.');
-        if (o === best || (!priority && o.price <= best.price)) return T('Garde ton contrat. Aucune offre comparée n’est moins chère.', 'Keep your plan. None of the alternatives costs less.');
-        return compare(o,best) + (priority ? T(' Ta préférence bancaire est prise en compte.',' This reflects your banking preferences.') : '');
-      }
-      if (current) return compare(o,current);
-      if (needsCash && free) return T('Aucun compte gratuit du catalogue ne garantit le dépôt d’espèces.', 'None of these free accounts guarantees cash deposits.');
-      if (o !== best) return compare(o,best);
-      if(priority) return T('Cette offre correspond à ta priorité bancaire.', 'This matches your banking preference.');
-      return T('C’est le tarif le plus bas de ta sélection.', 'This is the lowest rate in your selection.');
+    function heading(o) {
+      if (o === current) return T('Mon avis sur ton contrat :','My take on your current plan:');
+      if (o === recommended) return T('Pourquoi je te le recommande :','Why I recommend it:');
+      return T('Mon avis sur ton choix :','My take on your choice:');
     }
     function advice(o) {
-      const lines=[comparison(o), insight(o,p,en,bundled)];
-      if (k==='mobile' && b.etranger==='oui' && o.id!=='mobile-lebara')
+      const lines = [];
+      if (o === current && bestHeld) {
+        lines.push(T("C'est déjà la meilleure offre pour ton profil parmi celles que j’ai comparées.",
+          'You already have the best match for your profile among the plans I compared.'));
+      } else if (o === current && !known) {
+        lines.push(o.price == null ? T('Je ne connais pas le prix de ton contrat. Je ne peux pas calculer tes économies.',
+          'I don’t know your current price, so I can’t calculate your savings.') :
+          T('Je peux comparer les prix, mais je ne connais pas les conditions de ton contrat. ', 'I can compare prices, but I don’t know the terms of your plan. ') + compare(o,best));
+      } else if (o === current) {
+        if (!suitable(o)) {
+          if (highData) lines.push(T('Tes 100 Go ne suffisent pas pour ton usage.', 'Your 100 GB plan falls short of your data needs.'));
+          else if (free) lines.push(T('Tu cherches un compte gratuit et le tien est payant.', 'You asked for a free account and your current one has a fee.'));
+          else lines.push(T('Cette offre est réservée aux 18–26 ans. Vérifie ton tarif actuel.', 'This plan is for 18–26 year olds. Check your current rate.'));
+        }
+        lines.push(T('Je te recommande ', 'I recommend ') + best.name + ' (' + rate(best,en) + '). ' + compare(best,o));
+      } else {
+        if (current) lines.push(compare(o,current));
+        if (o !== recommended) {
+          lines.push(recommended === current ?
+            T('Je te conseille de garder ton contrat chez ', 'I suggest keeping your plan with ') + current.name + '.' :
+            T('Je te conseille plutôt ', 'I would choose ') + recommended.name + '. ' + compare(recommended,o));
+        } else if (!current && !priority) {
+          lines.push(T('C’est le tarif le plus bas parmi les offres qui correspondent à tes critères.', 'This is the lowest rate among the plans that match your preferences.'));
+        }
+      }
+      if (o === current && known && !bestHeld && o.id === 'mobile-nrjmobile')
+        lines.push(T('Si tu profites des deux mois offerts, attends la fin de la promotion avant de changer.', 'If you still have free months left, wait until the promotion ends before switching.'));
+      if (needsCash && free) lines.push(T('Aucun compte gratuit du catalogue ne garantit le dépôt d’espèces.', 'None of these free accounts guarantees cash deposits.'));
+      const focus = o === current && known ? recommended : o;
+      lines.push(insight(focus,p,en,bundled));
+      if (k==='mobile' && b.etranger==='oui' && focus.id!=='mobile-lebara')
         lines.push(T('Pour tes appels internationaux, vérifie les destinations incluses depuis la France.','Check which international calls are included from France.'));
       return lines.filter(Boolean).join(' ');
     }
     const status = keeping && !picked ? T('Contrat actuel','Current plan') : keeping ? T('Contrat conservé','Keeping your plan') : picked ? T('Choisi dans Cléo','Selected in Cléo') : T('Suggestion','Suggested plan');
-    return { ...cat,label,current,active,status,keeping,via,eligible,offers,picked,best,advice,
+    return { ...cat,label,current,active,status,keeping,via,eligible,offers,picked,best,recommended,heading,advice,
       cost:active.price == null ? null : cents(active.price), text:status + ' · ' + active.name + ' · ' + rate(active,en) + '. ' + advice(active) };
   }
   function summary(p,en) {

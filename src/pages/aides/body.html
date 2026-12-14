@@ -4,7 +4,7 @@
 <span ref="{{ themeRef }}" hidden></span>
   <!-- NAV -->
   <div><!-- PROFILE_MENU --></div>
-  <sc-if value="{{ trial }}"><div class="trial"><span>Profil test · Inès</span><button onclick="{{ exitTrial }}">Quitter le test</button></div></sc-if>
+  <sc-if value="{{ trial }}"><div class="trial"><span>Profil test · Cléo</span><button onclick="{{ exitTrial }}">Quitter le test</button></div></sc-if>
   <div class="workspace aid-page">
     <div class="aid-head">
       <div>
@@ -67,26 +67,7 @@
     </div>
     <a class="action primary" href="Demarches.dc.html">Voir mes démarches →</a>
   </div>
-  <footer style="position: relative; overflow: hidden; background: #B8501E; color: #FCF5ED; padding: 40px 40px 48px"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden"><div style="position: absolute; inset: -40px; background-image: radial-gradient(rgba(4,32,31,0.22) 1.2px, transparent 1.7px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(transparent, #000 160px); mask-image: linear-gradient(transparent, #000 160px); animation: footDots 6s linear infinite"></div><div style="position: absolute; width: 60vw; height: 60vw; left: -15vw; top: -4vw; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,88,0.3), rgba(255,200,88,0) 62%); animation: footGlowA 18s ease-in-out infinite alternate"></div><div style="position: absolute; width: 50vw; height: 50vw; right: -12vw; bottom: -28vw; border-radius: 50%; background: radial-gradient(circle, rgba(90,30,8,0.55), rgba(90,30,8,0) 65%); animation: footGlowB 22s ease-in-out infinite alternate"></div></div>
-    <div style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto">
-      <div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
-        <div style="flex: 1 1 280px">
-          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; letter-spacing: -0.02em"><!-- LOGO --></p>
-          <p style="margin: 6px 0 0; font-size: 16px; color: #F3D6C2">Ton premier chez-toi, clé en main.</p>
-        </div>
-        <nav aria-label="Société" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">SOCIÉTÉ</b><a href="#" style="color: #FCF5ED; text-decoration: none">À propos</a><a href="#" style="color: #FCF5ED; text-decoration: none">Devenir partenaire</a><a href="#" style="color: #FCF5ED; text-decoration: none">Contact</a></nav>
-        <nav aria-label="Légal" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">LÉGAL</b><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Mentions légales</a><a href="#" style="color: #FCF5ED; text-decoration: none">Politique de confidentialité</a><a href="#" style="color: #FCF5ED; text-decoration: none">Conditions d'utilisation</a><a href="#" style="color: #FCF5ED; text-decoration: none">Cookies</a><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Classement des offres</a></nav>
-      </div>
-      <div id="mentions" style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(252,245,237,0.26); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; font-size: 13px; line-height: 1.6; color: #F3D6C2">
-        <p style="margin: 0"><b style="color: #FCF5ED">Éditeur.</b> Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Hébergement.</b> GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <b style="color: #FCF5ED">Intermédiation en assurance.</b> Immatriculation ORIAS n° [EN COURS].</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Classement des offres.</b> Cléo tient compte de tes critères et compare les prix mensuels.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Données personnelles.</b> Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Contenus.</b> Les profils sont fictifs. Vérifie les loyers et tarifs de décembre 2026 auprès des annonceurs et fournisseurs.</p>
-        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px">© 2026 Cléo · Maquette pédagogique</p>
-      </div>
-    </div>
-  </footer>
+  <!-- FOOTER -->
 
 <button ref="{{ toTop }}" type="button" class="cleo-top" aria-label="Remonter en haut de la page · Back to top" title="Haut de page · Top" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 52px; height: 52px; border-radius: 14px; border: 1px solid #2A9D8F; background: rgba(2,22,21,0.92); box-shadow: 0 0 22px rgba(42,157,143,0.3); display: grid; place-items: center; padding: 0; cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.3s, transform 0.3s, border-color 0.2s, box-shadow 0.2s"><svg class="cleo-top-ar" width="21" height="24" viewBox="0 0 7 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="2" y="1" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="3" y="1" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="4" y="1" width="1.02" height="1.02" fill="#C98F2E"></rect><rect x="1" y="2" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="2" y="2" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="3" y="2" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="4" y="2" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="5" y="2" width="1.02" height="1.02" fill="#C98F2E"></rect><rect x="0" y="3" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="1" y="3" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="2" y="3" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="3" y="3" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="4" y="3" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="5" y="3" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="6" y="3" width="1.02" height="1.02" fill="#C98F2E"></rect><rect x="2" y="4" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="3" y="4" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="4" y="4" width="1.02" height="1.02" fill="#C98F2E"></rect><rect x="2" y="5" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="3" y="5" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="4" y="5" width="1.02" height="1.02" fill="#C98F2E"></rect><rect x="2" y="6" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="3" y="6" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="4" y="6" width="1.02" height="1.02" fill="#C98F2E"></rect><rect x="2" y="7" width="1.02" height="1.02" fill="#FFE3A1"></rect><rect x="3" y="7" width="1.02" height="1.02" fill="#FFC858"></rect><rect x="4" y="7" width="1.02" height="1.02" fill="#C98F2E"></rect></svg></button>
 </div>

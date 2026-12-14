@@ -123,7 +123,7 @@ class Component extends DCLogic {
     ].map((s, i) => Object.assign({}, s, { num: roll(s.v, st.statsOn, i * 0.15), barW: st.statsOn ? '100%' : '0%', barDelay: (i * 0.25).toFixed(2) }));
     // personas fictifs
     const P = [
-      { code: 'PREMIER DÉPART', name: 'Inès, 19 ans', who: 'L1 à Nancy, arrive d’Épinal', img: 'assets/img/eb742a3be4e6.webp', alt: 'Portrait pixel art d’Inès', need: 'tout mettre en place pour la première fois, sans savoir par où commencer.', does: 'un studio meublé rue d’Arlon à Vandœuvre, quatre contrats et une checklist datée.', kpis: [['490 €', 'Loyer / mois', '#FCF5ED'], ['8/8', 'démarches faites', '#FFC858']] },
+      { code: 'PREMIER DÉPART', name: 'Cléo, 19 ans', who: 'L1 à Nancy, arrive d’Épinal', img: window.__cleoMascot, alt: 'Portrait pixel art de Cléo', need: 'tout mettre en place pour la première fois, sans savoir par où commencer.', does: 'un studio meublé rue d’Arlon à Vandœuvre, quatre contrats et une checklist datée.', kpis: [['490 €', 'Loyer / mois', '#FCF5ED'], ['8/8', 'démarches faites', '#FFC858']] },
       { code: 'ÉTUDIANTE INTERNATIONALE', name: 'Amara, 22 ans', who: 'Master en échange, arrive de Dakar', img: 'assets/img/ceb8e308c8a8.webp', alt: 'Portrait pixel art d’Amara', need: 'un garant et un compte bancaire alors qu’elle n’a aucun historique en France.', does: 'la garantie Visale à la place d’un garant, et un compte en ligne ouvert à distance.', kpis: [['0 €', 'de garant à trouver', '#5CC4B5'], ['48 h', 'pour ouvrir le compte', '#FFC858']] },
       { code: 'JEUNE ACTIF', name: 'Théo, 24 ans', who: 'Premier CDI dans l’agglomération nancéienne', img: 'assets/img/157fe61ca5f4.webp', alt: 'Portrait pixel art de Théo', need: 'habiter à moins de 15 minutes en voiture de son travail, avec la fibre pour télétravailler.', does: 'un secteur calculé autour de son bureau et un budget fixé à partir de son salaire.', kpis: [['15 min', 'jusqu’au travail', '#FF8243'], ['1 750 €', 'salaire saisi', '#FCF5ED']] },
       { code: 'COLOCATION', name: 'Chloé, 20 ans', who: 'Colocation à trois, quartier gare', img: 'assets/img/19f96235d534.webp', alt: 'Portrait pixel art de Chloé', need: 'partager les contrats et les factures sans que tout repose sur elle.', does: 'des contrats au nom des trois colocataires et les factures réparties automatiquement.', kpis: [['3', 'colocataires', '#5CC4B5'], ['37 €', 'de contrats chacun', '#FFC858']] }
@@ -138,12 +138,12 @@ class Component extends DCLogic {
     return {
       steps, stats, personas, activeStep: S[st.step],
       summary:(st.lang==='en' ?
-        ['Inès, 19 · €900 a month · 20 min by bike','Inès · Furnished studio · €490 a month','Inès · Four contracts · €71.31 a month','Inès · 5 of 8 tasks done'] :
-        ['Inès, 19 ans · 900 €/mois · 20 min à vélo','Inès · Studio meublé · 490 €/mois','Inès · 4 contrats · 71,31 €/mois','Inès · 5 démarches sur 8 terminées'])[st.step],
+        ['Cléo, 19 · €900 a month · 20 min by bike','Cléo · Furnished studio · €490 a month','Cléo · Four paid plans · €71.31 a month','Cléo · 5 of 8 tasks done'] :
+        ['Cléo, 19 ans · 900 €/mois · 20 min à vélo','Cléo · Studio meublé · 490 €/mois','Cléo · 4 contrats payants · 71,31 €/mois','Cléo · 5 démarches sur 8 terminées'])[st.step],
       show0: st.step === 0, show1: st.step === 1, show2: st.step === 2, show3: st.step === 3,
       n0: roll('900 €', on(0), 0.2), n1: roll('490 €', on(1), 0.2), n2: roll('71,31 €', on(2), 0.2), n3: roll('5/8', on(3), 0.2),
       nb: roll('561,31 €', st.budgetOn, 0.1),
-      ...(() => { const on = st.budgetOn, V = [[490, '0px'], [33, '22px'], [23, '18px'], [6, '14px'], [10, '14px']]; const out = {}; let t = 0.2;
+      ...(() => { const on = st.budgetOn, V = [[490, '0px'], [32.70, '22px'], [22.99, '18px'], [5.63, '14px'], [9.99, '14px']]; const out = {}; let t = 0.2;
         V.forEach(([g, mw], i) => { out['b' + i] = { g: on ? g : 0, mw: on ? mw : '0px', o: on ? 1 : 0, d: t.toFixed(2) }; t += i === 0 ? 0.6 : 0.2; }); return out; })(),
       sample: () => window.CleoConfig.preview(),
       scene: el => {

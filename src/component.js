@@ -1,4 +1,4 @@
-/* Comportements partagés par les quatre pages. */
+/* Comportements partagés par les cinq pages. */
 class DCLogic {
   constructor(props) {
     this.props = props || {};
@@ -141,16 +141,20 @@ class DCLogic {
     const bodyP = T('Entreprise :\nSecteur (logement, énergie, assurance, banque…) :\nContact :\nVotre proposition :\n', 'Company:\nSector (housing, energy, insurance, bank…):\nContact:\nYour proposal:\n');
     const chip = (on) => ({ bg: on ? '#FFC858' : 'transparent', fg: on ? '#04201F' : '#FCF5ED', bd: on ? '#FFC858' : '#1C4A46', pr: on ? 'true' : 'false' });
     return Object.assign({}, this.__pm, {
-      pmName: profile && profile.toi && profile.toi.prenom || T('Ton profil', 'Your profile'),
-      pmLabel: profile && profile.exemple ? T('Profil de démonstration', 'Demo profile') : T('Profil local', 'Local profile'),
+      pmName: profile ? profile.toi?.prenom || T('Ton profil', 'Your profile') : 'Cléo',
+      pmLabel: !profile ? T('Ton guide pour emménager', 'Your moving guide') : profile.exemple ? T('Profil de démonstration', 'Demo profile') : T('Profil local', 'Local profile'),
       pmEditLabel: profile ? T('Modifier mon profil', 'Edit my profile') : T('Configurer mon profil', 'Set up my profile'),
-      pmOpen: !!st.pmOpen, pmExp: st.pmOpen ? 'true' : 'false', pmAvatar: window.__cleoBase + 'assets/img/eb742a3be4e6.webp',
+      pmOpen: !!st.pmOpen, pmExp: st.pmOpen ? 'true' : 'false', pmAvatar: window.__cleoMascot,
       pmRing: st.pmOpen ? '0 0 0 3px rgba(255,200,88,0.55)' : 'none',
       pmMenu: v === 'menu', pmHelpV: v === 'help', pmReviewV: v === 'review', pmPartnerV: v === 'partner',
       pmNoteOn: !!note,
       pmNoteText: note === 'dash' ? T('Le tableau de bord sera disponible dans la version finale de Cléo !', 'The dashboard will be available in the final version of Cléo!')
         : T('Il sera possible de se connecter dans la version finale de Cléo !', 'Logging in will be possible in the final version of Cléo!'),
       pmStarList,
+      contactHref: 'mailto:' + mail,
+      storageLink: T('Stockage local', 'Browser storage'),
+      storageNote: T('Le profil et le thème sont enregistrés dans ton navigateur. Le profil test disparaît quand tu quittes le test ou recharges la page.',
+        'Your profile and theme are saved in your browser. The demo profile disappears when you exit the demo or reload.'),
       pmReviewHref: 'mailto:' + mail + '?subject=' + encodeURIComponent(subjR) + '&body=' + encodeURIComponent(bodyR),
       pmPartnerHref: 'mailto:' + mail + '?subject=' + encodeURIComponent(subjP) + '&body=' + encodeURIComponent(bodyP),
       pmThD: chip(th === 'dark'), pmThL: chip(th === 'light'), pmThC: chip(th === 'contrast')

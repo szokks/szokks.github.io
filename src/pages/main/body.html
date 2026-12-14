@@ -6,15 +6,24 @@
   <!-- Navigation -->
   <!-- NAV -->
   <div><!-- PROFILE_MENU --></div>
-  <sc-if value="{{ trial }}"><div class="trial"><span>Profil test · Inès</span><button onclick="{{ exitTrial }}">Quitter le test</button></div></sc-if>
+  <sc-if value="{{ trial }}"><div class="trial"><span>Profil test · Cléo</span><button onclick="{{ exitTrial }}">Quitter le test</button></div></sc-if>
 
   <!-- CHOIX -->
 
+  <!-- Bloc continu : parcours, chiffres et personas, sur un seul arrière-plan animé -->
+  <div style="position: relative; overflow: hidden; background: linear-gradient(rgba(2,22,21,0.6), rgba(2,22,21,0.6) calc(100% - 300px), rgba(2,22,21,0))">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent)">
+      <div style="position: absolute; width: 50vw; height: 50vw; left: -12vw; top: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,88,0.12), rgba(255,200,88,0) 65%); animation: glowA 22s ease-in-out infinite alternate"></div>
+      <div style="position: absolute; width: 55vw; height: 55vw; right: -15vw; top: 25%; border-radius: 50%; background: radial-gradient(circle, rgba(255,130,67,0.14), rgba(255,130,67,0) 65%); animation: glowB 21s ease-in-out infinite alternate"></div>
+      <div style="position: absolute; width: 48vw; height: 48vw; left: -12vw; top: 50%; border-radius: 50%; background: radial-gradient(circle, rgba(42,157,143,0.2), rgba(42,157,143,0) 65%); animation: glowA 26s ease-in-out infinite alternate"></div>
+      <div style="position: absolute; left: 50%; top: 58%; width: 70vw; height: 70vw; margin: -35vw 0 0 -35vw; border-radius: 50%; border: 1px dashed rgba(255,200,88,0.18); animation: spin 80s linear infinite"></div>
+      <div style="position: absolute; left: 50%; top: 58%; width: 48vw; height: 48vw; margin: -24vw 0 0 -24vw; border-radius: 50%; border: 1px dotted rgba(92,196,181,0.25); animation: spin 60s linear infinite reverse"></div>
+    </div>
+
   <!-- Les quatre étapes et leurs exemples -->
   <section id="parcours" ref="{{ setSteps }}">
-    <img class="stanislas" width="1983" height="793" src="assets/img/nancy-stanislas.webp" alt="La place Stanislas à Nancy à la tombée de la nuit">
     <div class="journey-inner">
-      <p class="eyebrow">EXEMPLE · LE PARCOURS D’INÈS</p>
+      <p class="eyebrow">EXEMPLE · LE PARCOURS DE CLÉO</p>
       <h2>Ton installation en quatre étapes</h2>
       <div class="journey-tabs" role="group" aria-label="Étapes du parcours">
         <sc-for list="{{ steps }}" as="s">
@@ -28,14 +37,14 @@
             <p>{{ activeStep.text }}</p>
             <p class="journey-tip"><img src="assets/img/chat.svg" class="mascot" width="38" height="38" alt="">{{ activeStep.tip }}</p>
           </div>
-          <p class="journey-short"><img class="px" width="34" height="34" src="assets/img/eb742a3be4e6.webp" alt="">{{ summary }}</p>
+          <p class="journey-short"><img class="px" width="34" height="34" src="assets/img/chat.svg" alt="">{{ summary }}</p>
           <button type="button" onClick="{{ openModal }}">Configurer mon parcours</button>
         </div>
         <div class="parcours-tel">
           <div style="background: #021615; border: 1px solid #2A9D8F; border-radius: 30px; padding: 12px; box-shadow: 0 0 60px rgba(42,157,143,0.18)">
             <sc-if value="{{ show0 }}" hint-placeholder-val="{{ true }}">
               <div style="background: #FCF5ED; color: #04201F; border-radius: 22px; padding: 28px; animation: fadeUp 0.45s ease-out both">
-                <div style="display: flex; align-items: center; gap: 14px"><img class="px" src="assets/img/eb742a3be4e6.webp" alt="Portrait pixel art d'Inès" style="width: 56px; height: 56px; border-radius: 50%"><div><p style="margin: 0; font-size: 18px; font-weight: 700">Inès, 19 ans</p><p style="margin: 2px 0 0; font-size: 14px; color: #2E4C4A">L1 à Nancy · arrive d'Épinal</p></div></div>
+                <div style="display: flex; align-items: center; gap: 14px"><img class="px" src="assets/img/chat.svg" alt="Portrait pixel art de Cléo" style="width: 56px; height: 56px; border-radius: 50%"><div><p style="margin: 0; font-size: 18px; font-weight: 700">Cléo, 19 ans</p><p style="margin: 2px 0 0; font-size: 14px; color: #2E4C4A">L1 à Nancy · arrive d'Épinal</p></div></div>
                 <div style="margin-top: 22px; background: #EFE6DA; border-radius: 16px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center">
                   <div><p style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.02em"><sc-for list="{{ n0 }}" as="c" hint-placeholder-count="3"><sc-if value="{{ c.d }}" hint-placeholder-val="{{ true }}"><span style="display: inline-block; height: 1em; overflow: hidden; vertical-align: top"><span style="display: block; transform: translateY({{ c.y }}em); transition: transform 0.84s cubic-bezier(.2,.8,.2,1) {{ c.delay }}s"><span style="display: block; height: 1em">0</span><span style="display: block; height: 1em">1</span><span style="display: block; height: 1em">2</span><span style="display: block; height: 1em">3</span><span style="display: block; height: 1em">4</span><span style="display: block; height: 1em">5</span><span style="display: block; height: 1em">6</span><span style="display: block; height: 1em">7</span><span style="display: block; height: 1em">8</span><span style="display: block; height: 1em">9</span></span></span></sc-if><sc-if value="{{ c.nd }}" hint-placeholder-val="{{ false }}"><span>{{ c.ch }}</span></sc-if></sc-for></p><p style="margin: 6px 0 0; font-size: 14px; color: #2E4C4A">Bourse et soutien familial</p></div>
                   <span style="font-size: 14px; color: #2E4C4A">Budget / mois</span>
@@ -92,18 +101,8 @@
 
 
 
-  <!-- Bloc continu : chiffres + personas, sur un seul arrière-plan animé -->
-  <div style="position: relative; overflow: hidden; background: linear-gradient(rgba(2,22,21,0.6), rgba(2,22,21,0.6) calc(100% - 300px), rgba(2,22,21,0))">
-    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 80%, transparent)">
-      <div style="position: absolute; width: 50vw; height: 50vw; left: -12vw; top: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,88,0.12), rgba(255,200,88,0) 65%); animation: glowA 22s ease-in-out infinite alternate"></div>
-      <div style="position: absolute; width: 55vw; height: 55vw; right: -15vw; top: 25%; border-radius: 50%; background: radial-gradient(circle, rgba(255,130,67,0.14), rgba(255,130,67,0) 65%); animation: glowB 21s ease-in-out infinite alternate"></div>
-      <div style="position: absolute; width: 48vw; height: 48vw; left: -12vw; top: 50%; border-radius: 50%; background: radial-gradient(circle, rgba(42,157,143,0.2), rgba(42,157,143,0) 65%); animation: glowA 26s ease-in-out infinite alternate"></div>
-      <div style="position: absolute; left: 50%; top: 58%; width: 70vw; height: 70vw; margin: -35vw 0 0 -35vw; border-radius: 50%; border: 1px dashed rgba(255,200,88,0.18); animation: spin 80s linear infinite"></div>
-      <div style="position: absolute; left: 50%; top: 58%; width: 48vw; height: 48vw; margin: -24vw 0 0 -24vw; border-radius: 50%; border: 1px dotted rgba(92,196,181,0.25); animation: spin 60s linear infinite reverse"></div>
-    </div>
-
   <!-- Chiffres animés (sources réelles) -->
-  <section ref="{{ setStats }}" style="position: relative; z-index: 1; padding: 70px 40px 40px">
+  <section id="pourquoi" ref="{{ setStats }}" style="position: relative; z-index: 1; padding: 70px 40px 40px">
     <div style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto">
       <p class="eyebrow" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5CC4B5">POURQUOI CLÉO · Les chiffres du départ</p>
       <div class="chiffres" style="margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
@@ -168,7 +167,7 @@
     <div style="margin-top: 48px; background: #021615; border: 1px solid #1C4A46; border-radius: 22px; padding: 30px 32px 22px; font-family: 'JetBrains Mono', monospace">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
         <p style="margin: 0; font-size: 15px; color: #B9D3CF"><b style="font-family: 'DM Sans', sans-serif; font-size: 34px; line-height: 1; color: #FCF5ED; letter-spacing: -0.02em"><sc-for list="{{ nb }}" as="c" hint-placeholder-count="5"><sc-if value="{{ c.d }}" hint-placeholder-val="{{ true }}"><span style="display: inline-block; height: 1em; overflow: hidden; vertical-align: top"><span style="display: block; transform: translateY({{ c.y }}em); transition: transform 0.84s cubic-bezier(.2,.8,.2,1) {{ c.delay }}s"><span style="display: block; height: 1em">0</span><span style="display: block; height: 1em">1</span><span style="display: block; height: 1em">2</span><span style="display: block; height: 1em">3</span><span style="display: block; height: 1em">4</span><span style="display: block; height: 1em">5</span><span style="display: block; height: 1em">6</span><span style="display: block; height: 1em">7</span><span style="display: block; height: 1em">8</span><span style="display: block; height: 1em">9</span></span></span></sc-if><sc-if value="{{ c.nd }}" hint-placeholder-val="{{ false }}"><span>{{ c.ch }}</span></sc-if></sc-for></b> sur 900 € par mois</p>
-        <p style="margin: 0; font-size: 13px; color: #B9D3CF">Exemple · Inès, 19 ans, Nancy</p>
+        <p style="margin: 0; font-size: 13px; color: #B9D3CF">Exemple · Cléo, 19 ans, Nancy</p>
       </div>
       <div role="group" aria-label="Loyer 490 €, électricité 32,70 €, internet 22,99 €, assurance 5,63 €, mobile 9,99 €, reste à vivre 338,69 €" style="margin-top: 20px; display: flex; gap: 3px; height: 92px; padding: 6px; border-radius: 12px; background-color: #041D1C; background-image: radial-gradient(circle, #16403C 1px, transparent 1.6px); background-size: 7px 7px">
         <div class="seg" style="flex: {{ b0.g }} 1 0; min-width: {{ b0.mw }}; transition: flex-grow 0.66s cubic-bezier(.3,.7,.2,1) {{ b0.d }}s, min-width 0.66s cubic-bezier(.3,.7,.2,1) {{ b0.d }}s, opacity 0.3s {{ b0.d }}s; opacity: {{ b0.o }}; border-radius: 6px; background-color: rgba(42,157,143,0.22); background-image: radial-gradient(circle, #2A9D8F 1.4px, transparent 1.9px); background-size: 7px 7px; box-shadow: inset 0 0 0 1px #2A9D8F, 0 0 22px rgba(42,157,143,0.35); animation: scan 1.2s linear infinite"><div class="tip"><b>Loyer · 490 €</b><span>54 % du budget · studio, rue d’Arlon</span></div></div>
@@ -176,7 +175,7 @@
         <div class="seg" style="flex: {{ b2.g }} 1 0; min-width: {{ b2.mw }}; transition: flex-grow 0.66s cubic-bezier(.3,.7,.2,1) {{ b2.d }}s, min-width 0.66s cubic-bezier(.3,.7,.2,1) {{ b2.d }}s, opacity 0.3s {{ b2.d }}s; opacity: {{ b2.o }}; border-radius: 6px; background-color: rgba(255,200,88,0.2); background-image: radial-gradient(circle, #FFC858 1.4px, transparent 1.9px); background-size: 7px 7px; box-shadow: inset 0 0 0 1px #FFC858, 0 0 22px rgba(255,200,88,0.35); animation: scan 1.2s linear infinite"><div class="tip"><b>Internet · 22,99 €</b><span>3 % du budget · box fibre</span></div></div>
         <div class="seg" style="flex: {{ b3.g }} 1 0; min-width: {{ b3.mw }}; transition: flex-grow 0.66s cubic-bezier(.3,.7,.2,1) {{ b3.d }}s, min-width 0.66s cubic-bezier(.3,.7,.2,1) {{ b3.d }}s, opacity 0.3s {{ b3.d }}s; opacity: {{ b3.o }}; border-radius: 6px; background-color: rgba(169,197,195,0.2); background-image: radial-gradient(circle, #A9C5C3 1.4px, transparent 1.9px); background-size: 7px 7px; box-shadow: inset 0 0 0 1px #A9C5C3; animation: scan 1.2s linear infinite"><div class="tip"><b>Assurance habitation · 5,63 €</b><span>1 % du budget · obligatoire pour louer</span></div></div>
         <div class="seg" style="flex: {{ b4.g }} 1 0; min-width: {{ b4.mw }}; transition: flex-grow 0.66s cubic-bezier(.3,.7,.2,1) {{ b4.d }}s, min-width 0.66s cubic-bezier(.3,.7,.2,1) {{ b4.d }}s, opacity 0.3s {{ b4.d }}s; opacity: {{ b4.o }}; border-radius: 6px; background-color: rgba(252,245,237,0.14); background-image: radial-gradient(circle, #FCF5ED 1.4px, transparent 1.9px); background-size: 7px 7px; box-shadow: inset 0 0 0 1px #FCF5ED; animation: scan 1.2s linear infinite"><div class="tip"><b>Mobile · 9,99 €</b><span>1 % du budget · forfait actuel conservé</span></div></div>
-        <div class="seg rest" style="flex: 338 1 0"><div class="tip"><b>Reste à vivre · 338,69 €</b><span>38 % du budget · courses, transport, loisirs</span></div></div>
+        <div class="seg rest" style="flex: 338.69 1 0"><div class="tip"><b>Reste à vivre · 338,69 €</b><span>38 % du budget · courses, transport, loisirs</span></div></div>
       </div>
       <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 40px; font-size: 14px">
         <p style="margin: 0; display: flex; justify-content: space-between"><span><span style="color: #2A9D8F">●</span> Loyer</span><b style="color: #FCF5ED">490 €</b></p>
@@ -187,7 +186,7 @@
         <p style="margin: 0; display: flex; justify-content: space-between"><span><span style="color: #3D6E69">○</span> Reste à vivre</span><b style="color: #FCF5ED">338,69 €</b></p>
       </div>
       <div class="budget-pied" style="margin-top: 22px; padding-top: 16px; border-top: 1px solid #1C4A46; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: #B9D3CF">
-        <span><span style="color: #FFC858">◆</span> Inès conserve son forfait NRJ Mobile à 9,99 € par mois.</span>
+        <span><span style="color: #FFC858">◆</span> Cléo conserve son forfait NRJ Mobile à 9,99 € par mois.</span>
         <button onClick="{{ openModal }}" style="border: 0; cursor: pointer; font: inherit; padding: 10px 18px; border-radius: 10px; background: #FF8243; color: #04201F; font-weight: 700">Calculer mon budget</button>
       </div>
     </div>
@@ -201,7 +200,7 @@
     <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
       <div style="flex: 1 1 520px; display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; border: 1px solid #5CC4B5; background: rgba(92,196,181,0.08)">
         <img src="assets/img/chat.svg" class="mascot" width="38" height="38" alt="">
-        <p><b>Exemple pour Inès</b><br>Ton forfait NRJ Mobile coûte 9,99 € par mois. Avec Lebara à 8,99 €, tu paierais 1 € de moins par mois.</p>
+        <p><b>Exemple pour Cléo</b><br>Ton forfait NRJ Mobile coûte 9,99 € par mois. Avec Lebara à 8,99 €, tu paierais 1 € de moins par mois.</p>
       </div>
       <div style="flex: 1 1 420px; padding: 18px 20px; border-radius: 18px; border: 1px solid #1C4A46">
         <p>Dans cette démonstration, les avis sont calculés dans ton navigateur à partir du profil et des tarifs du catalogue.</p>
@@ -214,26 +213,7 @@
 
 
   <!-- Pied de page + mentions légales -->
-  <footer style="position: relative; overflow: hidden; background: #B8501E; color: #FCF5ED; padding: 40px 40px 48px"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden"><div style="position: absolute; inset: -40px; background-image: radial-gradient(rgba(4,32,31,0.22) 1.2px, transparent 1.7px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(transparent, #000 160px); mask-image: linear-gradient(transparent, #000 160px); animation: footDots 6s linear infinite"></div><div style="position: absolute; width: 60vw; height: 60vw; left: -15vw; top: -4vw; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,88,0.3), rgba(255,200,88,0) 62%); animation: footGlowA 18s ease-in-out infinite alternate"></div><div style="position: absolute; width: 50vw; height: 50vw; right: -12vw; bottom: -28vw; border-radius: 50%; background: radial-gradient(circle, rgba(90,30,8,0.55), rgba(90,30,8,0) 65%); animation: footGlowB 22s ease-in-out infinite alternate"></div></div>
-    <div style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto">
-      <div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
-        <div style="flex: 1 1 280px">
-          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; letter-spacing: -0.02em"><!-- LOGO --></p>
-          <p style="margin: 6px 0 0; font-size: 16px; color: #F3D6C2">Ton premier chez-toi, clé en main.</p>
-        </div>
-        <nav aria-label="Société" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">SOCIÉTÉ</b><a href="#" style="color: #FCF5ED; text-decoration: none">À propos</a><a href="#" style="color: #FCF5ED; text-decoration: none">Devenir partenaire</a><a href="#" style="color: #FCF5ED; text-decoration: none">Contact</a></nav>
-        <nav aria-label="Légal" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><b style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F3D6C2">LÉGAL</b><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Mentions légales</a><a href="#" style="color: #FCF5ED; text-decoration: none">Politique de confidentialité</a><a href="#" style="color: #FCF5ED; text-decoration: none">Conditions d'utilisation</a><a href="#" style="color: #FCF5ED; text-decoration: none">Cookies</a><a href="#mentions" style="color: #FCF5ED; text-decoration: none">Classement des offres</a></nav>
-      </div>
-      <div id="mentions" style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(252,245,237,0.26); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; font-size: 13px; line-height: 1.6; color: #F3D6C2">
-        <p style="margin: 0"><b style="color: #FCF5ED">Éditeur.</b> Cléo, projet étudiant fictif réalisé dans le cadre du Master LEA de l'Université de Lorraine (Nancy) par l’équipe Cléo.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Hébergement.</b> GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <b style="color: #FCF5ED">Intermédiation en assurance.</b> Immatriculation ORIAS n° [EN COURS].</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Classement des offres.</b> Cléo tient compte de tes critères et compare les prix mensuels.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Données personnelles.</b> Ton profil reste dans ce navigateur. Ouvre « Modifier mon profil » pour le corriger ou l’effacer. Pour contacter l’équipe, sélectionne « Laisser un avis » dans le menu du profil.</p>
-        <p style="margin: 0"><b style="color: #FCF5ED">Contenus.</b> Les profils sont fictifs. Vérifie les loyers et tarifs de décembre 2026 auprès des annonceurs et fournisseurs.</p>
-        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px">© 2026 Cléo · Maquette pédagogique · Master LEA, Université de Lorraine · Équipe Cléo</p>
-      </div>
-    </div>
-  </footer>
+  <!-- FOOTER -->
 
   
 
